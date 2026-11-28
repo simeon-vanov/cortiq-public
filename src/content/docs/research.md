@@ -124,6 +124,8 @@ Completed Topic studies open on `Results`; other execution states open on `Resea
 | `Research map` | Re-run ancestry, cited earlier studies, later follow-ups, and associated Learning drafts or saved Learnings. |
 | `Method & audit` | Frozen scope, prompts, coverage, retained setup-finder scripts, and technical diagnostics. |
 
+For a completed M5 question about a prior UTC date’s high or a frozen Asia low, open **Method & audit** and select **Day-level audit**. A no-touch date has verified coverage for the relevant window. The audit also shows dates with incomplete coverage, unavailable references, or zero bars. For frozen Asia ranges, check the cutoff and reference bar times in UTC and London time alongside the opening cohort.
+
 ### Understand the numbers
 
 Read the setup, horizon, units, and available count before interpreting a chart.
