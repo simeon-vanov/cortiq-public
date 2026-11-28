@@ -150,6 +150,12 @@ Task Copilot can inspect and reuse managed research data, or build a file for a 
 
 To measure a different horizon on the same saved setups, include the completed research run or draft reference and the requested measures in a planned step. For example, ask for closing change and upward and downward travel after eight observed bars. With automatic research approval and reuse of the same saved setups in scope, the Task saves a separate exploratory result on the source study. The original setups, measurements, and outcome cutoff are preserved. The step links to the source run, and the Task journal identifies the saved result.
 
+## Build a Playbook and replay it
+
+Ask Copilot to draft a Playbook from saved Reviews and Learnings for one instrument and backtest it over two separate periods. For example, enter `/task Build a GOLD intraday Playbook from my saved Reviews and Learnings, then backtest the same version over two separate weeks`. Include the replay account and date windows if you already have them.
+
+Review the account, dates, and cycle limits, then choose **Start Task**. Cortiq saves one inactive Playbook with a new data access policy. Each replay uses the same version and policy. Open the Task’s **Results** to see each window’s trade count, net P/L when costs are known, drawdown, and data limitations.
+
 ## Inspect charts and saved trading data
 
 On a mounted chart, ask Copilot to inspect the instrument and timeframe in its context, request historical candles for a named period, or annotate a level or zone. Chart annotations explain an idea; they don't place an order or establish a validated strategy.
