@@ -149,7 +149,7 @@ Open the run from Backtests and check its status, period, warnings, and recorded
 | `AI Cycles` | Autonomous decisions, execution outcomes, and reasons an intended trade didn't open. |
 | `Settings` | Autonomous run settings, selected packages, model, and saved instructions. |
 
-Autonomous chart decision markers open the corresponding decision details. Inspect the recorded evidence and rejection reason when the AI intended a trade but no position opened.
+Open **AI Cycles** to see each decision, its reason, and the recorded next check. Expand a group of repeated waits to inspect its individual decisions. A chart marker takes you to its exact decision. Select **Full decision record** for the recorded evidence and technical details.
 
 ### Request a review
 
