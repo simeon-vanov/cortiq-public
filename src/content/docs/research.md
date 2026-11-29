@@ -118,11 +118,13 @@ Completed Topic studies open on `Results`; other execution states open on `Resea
 
 | View | What to inspect |
 | --- | --- |
-| `Results` | The study's AI interpretation, the stop and target verdict, limitations, and the review decision. |
+| `Results` | Saved findings, measured setup counts and reasons outcomes were unavailable, plus any interpretation and stop and target verdict. |
 | `Research questions` | One question at a time: its setup-selection rules, saved closing-change and travel tables, reach table, stop and target explorer, horizon choices, and comparison with other questions. |
 | `Saved Knowledge` | Copilot Learning drafts and links to Learnings explicitly saved from this study. |
 | `Research map` | Re-run ancestry, cited earlier studies, later follow-ups, and associated Learning drafts or saved Learnings. |
 | `Method & audit` | Frozen scope, prompts, coverage, retained setup-finder scripts, and technical diagnostics. |
+
+Read each result at its stated bar window. The results show how many setups were measured and give the saved reasons for unavailable outcomes. An additional window measured on the same setups appears as an exploratory result. If a question could not run, the failure explains what blocked it. Expand **Technical details** for the saved error.
 
 For a completed M5 question about a prior UTC date’s high or a frozen Asia low, open **Method & audit** and select **Day-level audit**. A no-touch date has verified coverage for the relevant window. The audit also shows dates with incomplete coverage, unavailable references, or zero bars. For frozen Asia ranges, check the cutoff and reference bar times in UTC and London time alongside the opening cohort.
 
