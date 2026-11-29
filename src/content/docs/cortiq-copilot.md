@@ -152,7 +152,9 @@ Task Copilot can inspect and reuse managed research data, or build a file for a 
 
 To measure a different horizon on the same saved setups, include the completed research run or draft reference and the requested measures in a planned step. For example, ask for closing change and upward and downward travel after eight observed bars. With automatic research approval and reuse of the same saved setups in scope, the Task saves a separate exploratory result on the source study. The original setups, measurements, and outcome cutoff are preserved. The step links to the source run, and the Task journal identifies the saved result.
 
-Task Copilot can find saved backtests, session runs, published Reviews, and Learnings for the Task's instrument. Replay Tasks use evidence that ends before their first approved window. Ask Copilot to check the M1 feed before a replay. It uses the approved account and dates, and reports scheduled trading hours and missing minutes in UTC. The broker's current schedule may need separate confirmation for historical holidays or clock changes.
+Task Copilot can find saved backtests, session runs, published Reviews, and Learnings for the Task's instrument. Replay Tasks use evidence that ends before their first approved window.
+
+Before a replay, Task Copilot can read the exact saved Playbook's setup, entry, risk, and position-management rules and its user-local schedule. It can check those rules against the recorded M1 coverage in UTC for the approved account and dates. MT5 supplies the current weekly schedule. Broker notices can confirm historical exceptions when they affect the required intervals.
 
 ## Build a Playbook and replay it
 
