@@ -49,7 +49,7 @@ For a current report, add a public source URL to the custom instructions or a li
 
 With a linked data policy, `Historical levels` defaults to `Standard`. The first model prompt includes a compact map of trading-session highs and lows and the current and previous day, week, month, and year ranges. Cortiq uses the report’s instrument and effective time, including when you generate a report for a past date.
 
-If the map answers the recipe’s question, the model can finish immediately. When the report needs more detail, the model can request one bounded lookup across timeframes. For example, it can inspect whether confirmed swing highs cluster near the previous week’s high. Check which timeframes and dates the lookup covered before treating a price as a significant level. A partial result leaves earlier or missing history unknown.
+When the report needs more detail, the model can request one lookup on the linked Data Access Policy's timeframes. It can check whether highs cluster near last week's high, or see how price behaved on the last visit to a band separated by a confirmed swing. A swing comparison can include relative volume or policy indicator values where Cortiq has the matching data. Check the dates and timeframes searched. If a data gap obscures the separation between visits, Cortiq can report the older observed touch with separation unknown.
 
 Choose `Off` in the linked policy to generate the report from its configured inputs alone. A knowledge-only recipe without a linked policy continues to use its existing sources. See the [historical levels setting](/cortiq-public/trading-cycle/entities/data-packages/#historical-levels).
 
