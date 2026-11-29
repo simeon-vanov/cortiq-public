@@ -170,6 +170,20 @@ Replay results depend on the historical data and broker evidence available to Co
 - **Historical inputs have limits.** News depends on available historical sources, and indicators need historical-range support. Review the run's input and warning details.
 - **No-lookahead applies to supplied replay evidence.** Chart, candle, artifact, and Manual Copilot reads are bounded by the revealed cursor. This doesn't remove a model's pre-existing knowledge or turn an approximate replay into proof of future performance.
 
+### Record a verified broker holiday closure for a Task replay
+
+Use the broker's dated notice to verify when trading closed and reopened for the exact instrument. Record the interval in `replay-broker-closures.json` under the Cortiq desktop data directory (`%LOCALAPPDATA%\Cortiq.BlazorApp\Cortiq.BlazorApp\Data`). The file is a UTF-8 JSON array. Each entry contains these fields.
+
+| Field | Value |
+| --- | --- |
+| `mt5AccountId` | The Cortiq ID of the MT5 connection approved for the Task |
+| `brokerServer` | The server name reported by that terminal |
+| `symbol` | The exact broker symbol approved for the replay |
+| `fromUtc` and `toUtc` | UTC timestamps on minute boundaries, with the end excluded |
+| `sourceUrl` | The official broker notice URL, using HTTPS |
+
+Save file changes before restarting Cortiq. Task replay uses an interval only when the account, server, and symbol match. The coverage check reports accepted dated closures. Any missing minutes during open hours still need investigation.
+
 ## What to read next
 
 1. [Playbooks & data](/cortiq-public/playbooks-and-data/) — prepare the playbooks and policy for an autonomous replay.

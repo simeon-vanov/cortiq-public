@@ -162,6 +162,8 @@ Ask Copilot to draft a Playbook from saved Reviews and Learnings for one instrum
 
 Review the account, dates, and cycle limits, then choose **Start Task**. Cortiq saves one inactive Playbook with a new data access policy. Each replay uses the same version and policy. Open the Task’s **Results** to see each window’s trade count, net P/L when costs are known, drawdown, and data limitations.
 
+The Task closes out after all its steps end. **Results** includes the saved outcome of each replay, including failed and cancelled attempts.
+
 ## Inspect charts and saved trading data
 
 On a mounted chart, ask Copilot to inspect the instrument and timeframe in its context, request historical candles for a named period, or annotate a level or zone. Chart annotations explain an idea; they don't place an order or establish a validated strategy.
