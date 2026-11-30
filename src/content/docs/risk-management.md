@@ -93,6 +93,8 @@ Backtests capture replay-supported global and selected-account limits when they 
 
 Per-account loss-streak recovery reduces sizing when enabled; it is separate from the global stop-on-loss-streak entry block.
 
+When preflight or a risk check needs the MT5 account balance, Cortiq retries an unavailable balance twice. If it still cannot read a usable balance, Cortiq blocks the new entry and reports which balance it needs. Check that MT5 is connected to the intended account before retrying.
+
 The daily entry ledger is separate from closed-trade P/L and analytics counts. Broker history reconstruction restores recorded entries after recovery. Outstanding pending orders consume available entry capacity separately; unfilled orders are not already completed entries.
 
 ### What happens on a breach
