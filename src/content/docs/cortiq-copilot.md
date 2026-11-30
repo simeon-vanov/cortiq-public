@@ -60,13 +60,46 @@ Saved conversations restore their messages and recorded activity. A provider rec
 
 In `Library` → `Copilot chats`, Copilot can inspect your current filters, result counts and up to 50 visible chat headers. This page view contains no conversation messages and offers no actions to pin or delete chats.
 
+### Attach files
+
+Select the paperclip in the composer to attach up to 20 files to one message. Each file appears as a chip you can remove before sending.
+
+| File | Limit | How the model receives it |
+|---|---|---|
+| PNG or JPEG image | 4 MB | As an image |
+| Text, CSV, JSON, Markdown, log or code file | 30 MB | As text, marked as your data rather than instructions |
+
+Text chips show an estimated token count. The model's context window is the real limit: an API connection stops a request that doesn't fit, and a subscription connection shows the provider's own error. MT5 journal logs saved as UTF-16 are read correctly. PDFs, Office documents and other binary files aren't supported.
+
+Your saved message lists the attached file names. The file contents go with that message only, so attach a file again if a later chat needs it. Attachments aren't available with `/task`, `/debate` or in Review conversations.
+
+### Dictate a message
+
+Select the microphone, speak, then select it again to stop. Recording stops automatically after three minutes. Cortiq transcribes your speech in English on this computer and adds the text to the message box, so you can correct it before sending. Audio is never saved or uploaded.
+
+Dictation uses the NVIDIA Parakeet Unified EN 0.6B speech model. The first time you select the microphone, Cortiq offers a one-time 663 MB download. You can also download or delete the model under `Settings` → `Copilot` → `Voice input`.
+
+If Cortiq reports that the microphone is blocked, open Windows `Settings` → `Privacy & security` → `Microphone` and allow desktop apps to use it.
+
+## Keep notes
+
+`Knowledge` → `Notes` holds informal markdown notes: half-formed ideas, questions to check later, or a useful answer you want to keep. Notes are unverified. Cortiq never uses them as evidence and never shows them to Autonomous sessions or backtests.
+
+1. Select `New note`, or select the note icon under any finished chat message to start a note from its text. A note saved from a chat keeps a link back to it.
+2. Write in markdown. Add `#tags` to group notes, and type `[[` to link a note, chat or Learning. A link to a note that doesn't exist yet creates it when you open the link.
+3. Select `Save` or press `Ctrl+S`. Use `Preview` to see links as chips and the notes that link to this one.
+
+In a chat, you can ask Copilot to save something to your notes or to find and read a note, for example “save that to my notes” or “what did I note about London fakeouts?”. Copilot writes notes under its own name, links them to the chat, and can add to its own notes but never change yours. It treats note text as your unverified notes, not evidence. Notes aren't available to Copilot in Review conversations, Tasks, manual backtests or the standalone Chart.
+
+A link to something that was deleted stays as crossed-out text. Deleting a note is permanent. If a note changed while you were editing it, for example because an external MCP client added to it, Cortiq keeps your text and asks you to reload before saving.
+
 ## Check application logs
 
 1. Open the Dashboard, then open Copilot and start a new chat there. This gives Copilot access to the current desktop logs.
 2. Describe what failed, when it happened, and your time zone. For example, send “Research stopped at about 14:30 today, Sofia time. Check the Cortiq application logs from 14:20 to 14:40 for warnings or errors. Cite the relevant timestamps and log references and tell me what they show.”
 3. Check that the reply covers the time window you gave. If Copilot found matching entries, look for timestamps, log references, and which conclusions come directly from the evidence. If the search found no matches, ask what part of the logs it was able to check.
 
-Copilot reads selected excerpts from local desktop logs. The excerpts used in the answer go to your configured AI provider. Use a Dashboard chat if you were troubleshooting from replay, standalone Chart, or a read-only Research conversation.
+Copilot reads selected excerpts from local desktop logs. The excerpts it reads go to your configured AI provider. Use a Dashboard chat if you were troubleshooting from replay, standalone Chart, or a read-only Research conversation.
 
 If you want to report the issue, ask Copilot to prepare a bug report from the relevant entries. Review the draft for private information, then submit it yourself using the linked public GitHub form.
 
@@ -97,6 +130,28 @@ Use these requests for different outcomes:
 
 A recommendation, saved draft, measurement check, approved run, and saved Learning are separate outcomes. Opening a draft or completing a Copilot turn does not start research. See [Research](/cortiq-public/research/) for the full workflow and measurement limitations.
 
+## Plan several studies as a Task
+
+Open **Library → Tasks** to create or track a multi-step Task for one instrument. In an ordinary Copilot chat with an API or Subscription connection, use `/task` to request a proposal. For example, type `/task Plan three separate GOLD research runs` and include the question for each run and the date range.
+
+The number beside **Tasks** counts Tasks in **Running** or **Waiting**. A badge with an exclamation mark counts Tasks that need your input.
+
+If a proposal has invalid fields, Copilot receives the validation message and can correct the proposal in the same conversation.
+
+Check that **Planned work** has one research step per study. Use **Edit** if you need to change the plan or limits. Choose **Start Task** to approve the displayed limits and queue the first step. Open the Task to see each step’s progress and respond to items under **Needs you**.
+
+The **Journal** shows milestones, questions, results, and failures. Expand **Copilot turn details** to see routine start and completion events.
+
+Task Copilot can inspect and reuse managed research data, or build a file for a planned study within the approved dates. The Task journal shows the build result. Copilot checks the preview before using the file to prepare the study.
+
+To measure a different horizon on the same saved setups, include the completed research run or draft reference and the requested measures in a planned step. For example, ask for closing change and upward and downward travel after eight observed bars. With automatic research approval and reuse of the same saved setups in scope, the Task saves a separate exploratory result on the source study. The original setups, measurements, and outcome cutoff are preserved. The step links to the source run, and the Task journal identifies the saved result.
+
+Task Copilot can find saved backtests, session runs, published Reviews, and Learnings for the Task's instrument. Replay Tasks use evidence that ends before their first approved window.
+
+Before a replay, ask Task Copilot to check recorded M1 coverage for the approved account and dates. The report shows scheduled trading hours and missing minutes in UTC. MT5 supplies the current weekly schedule. Replay can use a verified historical closure that matches the account, server, and instrument.
+
+A Task closes out after its steps and final Copilot turn settle. **Results** includes the saved outcomes, including failed and cancelled attempts.
+
 ## Inspect charts and saved trading data
 
 On a mounted chart, ask Copilot to inspect the instrument and timeframe in its context, request historical candles for a named period, or annotate a level or zone. Chart annotations explain an idea; they don't place an order or establish a validated strategy.
@@ -104,6 +159,12 @@ On a mounted chart, ask Copilot to inspect the instrument and timeframe in its c
 The standalone chart remains an analytical workspace without trade execution even when Copilot draws on it. To discuss a particular session or historical backtest, open that source first and start a chat there. Tools and execution boundaries differ between those contexts.
 
 For saved trading history, ask for a concrete period and comparison, such as “Compare my closed-trade results by day this week.” Copilot can use recorded trade analytics and inline charts where those tools are available. Check the included accounts, time range, and source before interpreting a total.
+
+In a live chat, paste a public URL and ask Copilot to read it. For market data, ask for the source's observation date as well as the value. Historical replay uses evidence bounded by the replay time.
+
+### Request an independent debate
+
+Start your message with `/debate` and a question, such as `/debate What supports entering now, and what supports waiting?` Copilot sends the same captured evidence to two separate analyses and uses a third model call to compare their conclusions. The result is advisory. If a stage fails, Copilot shows that the debate is incomplete.
 
 ## Review changes and approvals
 

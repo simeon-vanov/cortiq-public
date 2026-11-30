@@ -49,6 +49,10 @@ Open `Tools` → `Risk Management` and select the `Global` tab. Set conservative
 
 Set limits for the exposure you intend to authorize. Monitoring and broker execution introduce delay, so a configured threshold is not a guaranteed loss ceiling.
 
+Use **Entry risk tolerance** to set how much the projected stop-loss risk can rise between sizing and submission for market, limit, and stop orders. The default is 10%. If Cortiq sized the order for a projected loss of $10, it can accept up to $11 when the approved risk and exposure limits have room. Set 0% to allow no increase. Cortiq still checks the entry window, stop, target, and broker rules before sending the order.
+
+When the final quote supports fewer lots for a market order that an Autonomous session can send without approval, Cortiq can submit the smaller size if it passes the original risk limits and current broker checks.
+
 ### Configure per-account limits
 
 Switch to the `Per-Account` tab and configure rules for each MT5 account independently. Use this to encode account-specific mandates: prop-firm challenge limits, a personal account's daily drawdown, a secondary account's max exposure.
@@ -83,11 +87,13 @@ Backtests capture replay-supported global and selected-account limits when they 
 | Maximum total open trades | Global, per-account | Concurrent open positions reach the limit. |
 | Maximum trades per symbol | Global | Concurrent positions on one symbol reach the limit. |
 | Maximum symbol exposure | Global | Combined risk exposure on one symbol exceeds the configured percentage of balance. |
-| Default risk per trade | Global, per-account | Supplies the base percentage for risk-based sizing, subject to account, playbook, and recovery adjustments. It is not a universal ceiling on manually entered lots. |
+| Default risk per trade | Global, per-account | Supplies the base percentage for risk-based sizing. Playbook and Trade Idea multipliers scale this base. Enabled risk limits and recovery rules also apply. |
 | Stop-on-loss-streak | Global | Consecutive losing trades reach the configured count. |
 | Include manual trades | Global setting | Controls whether outside/manual MT5 trades enter the managed risk scope. |
 
 Per-account loss-streak recovery reduces sizing when enabled; it is separate from the global stop-on-loss-streak entry block.
+
+When preflight or a risk check needs the MT5 account balance, Cortiq retries an unavailable balance twice. If it still cannot read a usable balance, Cortiq blocks the new entry and reports which balance it needs. Check that MT5 is connected to the intended account before retrying.
 
 The daily entry ledger is separate from closed-trade P/L and analytics counts. Broker history reconstruction restores recorded entries after recovery. Outstanding pending orders consume available entry capacity separately; unfilled orders are not already completed entries.
 

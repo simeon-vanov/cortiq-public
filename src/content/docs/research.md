@@ -67,6 +67,8 @@ Choosing a research action creates a saved draft. Work through **Intent**, **Sco
 
 Launch checks the instrument, build, readable data, and coverage of each required file. Resolve missing required coverage and review any disjoint-coverage warning; Cortiq doesn't invent missing candles. Saved-evidence follow-ups use the retained source evidence rather than running a new occurrence search.
 
+For a study using prior-day levels, check whether the question means the previous UTC calendar date or the last completed UTC date with candles. The second rule can cross verified market closures, including stock weekends and holidays. A shortened date can qualify when the data verifies the session boundaries. An unexplained gap or incomplete trading date leaves the reference unavailable.
+
 ### Review questions and approve the study
 
 1. Open **Questions** and select **Discuss/change in Copilot**. Ask for the changes you need. Copilot saves the ordered questions to this draft; wait for **Draft saved** and inspect the updated wording.
@@ -76,7 +78,9 @@ Launch checks the instrument, build, readable data, and coverage of each require
 5. Select **Review study**. Inspect the exact questions, evidence basis, primary input, session clocks, and any enabled comparison policy.
 6. Select **Approve and start research** yourself. Confirm that the result page shows the queued, running, or completed saved-evidence study.
 
-Copilot cannot approve or start a Research draft. **Suggest next research** prepares a recommendation; **Prepare research file** helps build its inputs. Neither a sent composer request nor an AI's readiness statement replaces your approval in the draft.
+For a standalone study, choose **Approve and start research** after checking the measurements. **Suggest next research** prepares a recommendation, and **Prepare research file** helps build its inputs.
+
+For a study assigned to a Task, Cortiq follows the Task's approved limits. With automatic approval, Cortiq queues the checked study when it can run. With **Ask before each research run**, open the checked draft from the Task's **Needs you** section and choose **Approve for Task**.
 
 ### Save a draft for later
 
@@ -106,17 +110,23 @@ For Topic and Gather research, use the action that matches the work you want to 
 
 After reopening Cortiq, interrupted Topic and Gather runs wait in `Paused` for `Continue`. Startup doesn't automatically restart AI calls. Closing the app stops local execution; continuing later uses the retained checkpoints.
 
+If Cortiq reports that the bundled Python sandbox is missing, use a desktop build that includes it. Then open the saved study and choose **Continue**. For an active Task with the same approved plan and no newer retry, Cortiq records the outcome on the existing Task without spending a retry slot.
+
 ## Read the saved results
 
 Completed Topic studies open on `Results`; other execution states open on `Research questions`. Your original intent remains visible across the five views:
 
 | View | What to inspect |
 | --- | --- |
-| `Results` | The study's AI interpretation, the stop and target verdict, limitations, and the review decision. |
+| `Results` | Saved findings, measured setup counts and reasons outcomes were unavailable, plus any interpretation and stop and target verdict. |
 | `Research questions` | One question at a time: its setup-selection rules, saved closing-change and travel tables, reach table, stop and target explorer, horizon choices, and comparison with other questions. |
 | `Saved Knowledge` | Copilot Learning drafts and links to Learnings explicitly saved from this study. |
 | `Research map` | Re-run ancestry, cited earlier studies, later follow-ups, and associated Learning drafts or saved Learnings. |
 | `Method & audit` | Frozen scope, prompts, coverage, retained setup-finder scripts, and technical diagnostics. |
+
+Read each result at its stated bar window. The results show how many setups were measured and give the saved reasons for unavailable outcomes. An additional window measured on the same setups appears as an exploratory result. If a question could not run, the failure explains what blocked it. Expand **Technical details** for the saved error.
+
+For a completed M5 question about a prior UTC date’s high or a frozen Asia low, open **Method & audit** and select **Day-level audit**. A no-touch date has verified coverage for the relevant window. The audit also shows dates with incomplete coverage, unavailable references, or zero bars. For frozen Asia ranges, check the cutoff and reference bar times in UTC and London time alongside the opening cohort.
 
 ### Understand the numbers
 

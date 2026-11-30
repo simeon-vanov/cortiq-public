@@ -121,11 +121,24 @@ The advertised tools depend on the connection's scope. Use the client's tool des
 | Sentiment | Manage packages and generate current reports from verified provider web research. |
 | Research and knowledge | Run supported research workflows, inspect evidence, and use explicit knowledge review tools. |
 | Chart tools and price alerts | Annotate a matching mounted chart, or manage a live session's one-shot price alerts. |
+| Notes | Save, search and read informal notes on a standalone connection. |
 | Accounts, symbols, risk, and history | Inspect configured accounts, symbol details, risk settings, saved trades, and statistics. |
 
 Authoring follows the same compatibility rules as the app. A generated policy is a proposal until saved through the validated authoring path. Saving a draft does not establish launch readiness, and current source availability does not prove historical availability.
 
 Historical sentiment generation is unavailable. A backdated request cannot use today's web research as evidence for a past session. Preparation and profile history have different generation contracts; do not treat all supporting artifacts as interchangeable.
+
+### Keep notes
+
+A standalone connection can keep informal markdown notes in your Cortiq database, so an agent can find an idea again in a later conversation.
+
+- `save_note` creates a note. Its title defaults to the first line. Pass `noteId` to append to a note created through external MCP.
+- `search_notes` finds notes by words in the title or body, and can filter by symbol or tag. With no query it lists the newest notes.
+- `read_note` returns the full note, its links and the notes that link to it.
+
+Write `#tag` to tag a note. Link to another note with `[[Note title]]`, or use `[[note:12|Title]]`, `[[chat:<id>|Title]]` or `[[learning:42|Title]]`. A link to something that was deleted is reported as dead.
+
+Notes are unverified. Cortiq never treats them as evidence, never adds them to Learnings and never shows them to Autonomous sessions or backtests. Copilot can search, read and add notes in an ordinary chat when you ask. Read and edit them in the desktop under `Knowledge` → `Notes`; see [Cortiq Copilot](/cortiq-public/cortiq-copilot/#keep-notes).
 
 ### Scoped connections
 

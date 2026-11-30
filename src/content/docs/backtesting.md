@@ -45,6 +45,8 @@ Use [Research](/cortiq-public/research/) to measure recurring market behaviour a
 
 To replay historical rules, open the Playbook, select its saved version, then select **Backtest this version**. Setup shows that saved version and keeps it when you save or reopen the draft. A newer Playbook save cannot change the requested rules. A missing or mismatched version blocks launch instead of switching to latest.
 
+In Autonomous setup, Cortiq shows missing or invalid **Required settings** for the selected playbook version before you can start. Follow the playbook link, complete the settings in the editor, and save. Return to your draft and select **Use updated version**. The AI setup check is optional.
+
 Choosing an instrument creates a saved draft. Later setup changes save automatically, and the Backtests list lets you reopen the draft. Starting successfully replaces the draft with the run; a rejected start preserves it. Run acknowledgements must be selected again when needed.
 
 ### 2. Choose the autonomous data policy
@@ -119,6 +121,10 @@ Chart drawings and the selected timeframe are saved with the run. Manual replay 
 
 Autonomous replay advances through historical M1 candles and runs assessments when its accepted local watches or scheduling conditions require them. Market understanding persists independently of individual opportunities; no initial global plan or replanning response is required before assessing an entry. During a provider turn, replay time stays fixed while the status shows the active work. A turn can take several minutes.
 
+The AI receives available broker stop and freeze distances captured at the start of the run. These are the broker rules used for simulation. Historical costs can still be unknown. When enough prior candles have spread data, the AI also receives their median spread for comparison with the replay quote.
+
+Entry requires usable captured broker distances and tick size. Cortiq applies those rules together with structural protection and the strategy's reward/risk limits. If the captured broker rules are unavailable, the simulator withholds the entry and records why.
+
 Navigating away leaves an autonomous run working in the background. `Pause` lets the current AI call finish before parking replay; `Resume` continues from the committed boundary. `Cancel Run` ends the replay and keeps its recorded partial results.
 
 Cortiq supports up to five active background backtests. Pause doesn't free an active run's slot; finish or cancel a run before starting a sixth.
@@ -126,6 +132,8 @@ Cortiq supports up to five active background backtests. Pause doesn't free an ac
 After an app restart, interrupted runs with valid saved checkpoints return as `Paused`. Resume them explicitly. An interrupted provider request isn't continued mid-call. If a failed autonomous run has a valid checkpoint before the end of its period, the page offers `Resume from checkpoint`. Completed and cancelled runs don't resume; a Manual run without a valid checkpoint cannot recover.
 
 Provider rate limits and some bounded recovery conditions also pause autonomous replay with a reason. Inspect that reason before choosing `Resume` or `Retry and resume`. Open simulated positions remain in the saved recovery state; Cortiq doesn't infer when your provider's allowance resets.
+
+The default Autonomous replay assessment can weigh the case for a different action using the historical evidence available at the replay cutoff. When reviewing a decision, check what would have changed the action at that moment. The later outcome belongs to the replay results.
 
 ## Verify the result
 
@@ -141,15 +149,15 @@ Open the run from Backtests and check its status, period, warnings, and recorded
 | `AI Cycles` | Autonomous decisions, execution outcomes, and reasons an intended trade didn't open. |
 | `Settings` | Autonomous run settings, selected packages, model, and saved instructions. |
 
-Autonomous chart decision markers open the corresponding decision details. Inspect the recorded evidence and rejection reason when the AI intended a trade but no position opened.
+Open **AI Cycles** to see each decision, its reason, and the recorded next check. Expand a group of repeated waits to inspect its individual decisions. A chart marker takes you to its exact decision. Select **Full decision record** for the recorded evidence and technical details.
 
 ### Request a review
 
-Open the run's **Review** tab and choose **Review scope**. Eligible paused Manual and Autonomous runs and finished runs share this flow. Manual runs need no AI cycles; choose **Completed trades** or **Date range**. Running replay isn't reviewed concurrently.
+Pause or finish the replay, then select **Review** in the backtest header. Cortiq scrolls to the Review pane and starts the first review through the saved replay position. If a review already exists, the header shows its progress or assessment. Select **Review again** to start a new one.
 
-Select **Prepare review** to freeze the scope locally, then **Start review** to send the first request in the dedicated Copilot chat. Use **Open Copilot** or **Resume review** to reopen the same review; those actions send no request. Choosing another scope preserves the earlier review.
+To inspect the covered period before starting, open the lower **Review** tab. Select **Review this backtest** to start when you're ready. Manual and Autonomous backtests use the same flow.
 
-Inspect coverage, save a draft, or publish an assessment with its limitations. Supported Observations require saved proof; suggestions don't edit a playbook or create a Learning or validated strategy. See [Session review](/cortiq-public/session-review/) for the complete workflow and older attempt recovery.
+Follow the dedicated Copilot chat and inspect the assessment and its coverage in the Review pane. See [Session review](/cortiq-public/session-review/) for the complete workflow.
 
 ## Understand the limits
 
@@ -161,6 +169,20 @@ Replay results depend on the historical data and broker evidence available to Co
 - **Historical account state isn't reconstructed.** Starting capital and replay trades determine simulated equity and risk results, rather than the account's actual past balance or margin.
 - **Historical inputs have limits.** News depends on available historical sources, and indicators need historical-range support. Review the run's input and warning details.
 - **No-lookahead applies to supplied replay evidence.** Chart, candle, artifact, and Manual Copilot reads are bounded by the revealed cursor. This doesn't remove a model's pre-existing knowledge or turn an approximate replay into proof of future performance.
+
+### Record a verified broker holiday closure for a Task replay
+
+Use the broker's dated notice to verify when trading closed and reopened for the exact instrument. Record the interval in `replay-broker-closures.json` under the Cortiq desktop data directory (`%LOCALAPPDATA%\Cortiq.BlazorApp\Cortiq.BlazorApp\Data`). The file is a UTF-8 JSON array. Each entry contains these fields.
+
+| Field | Value |
+| --- | --- |
+| `mt5AccountId` | The Cortiq ID of the MT5 connection approved for the Task |
+| `brokerServer` | The server name reported by that terminal |
+| `symbol` | The exact broker symbol approved for the replay |
+| `fromUtc` and `toUtc` | UTC timestamps on minute boundaries, with the end excluded |
+| `sourceUrl` | The official broker notice URL, using HTTPS |
+
+Save file changes before restarting Cortiq. Task replay uses an interval only when the account, server, and symbol match. The coverage check reports accepted dated closures. Any missing minutes during open hours still need investigation.
 
 ## What to read next
 

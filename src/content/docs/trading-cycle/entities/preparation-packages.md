@@ -39,9 +39,25 @@ If the recipe asks for an unspecified indicator period or an unclear freshness w
 
 Generation checks the actual delivered closed candles and indicators before asking the model to analyse them. A compatible configuration alone does not prove that the source returned the required data.
 
+### Compare with reference symbols
+
+In **Reference symbols**, add the broker symbols and timeframes your recipe should consult. For a GOLD report, you might add `[SP500]` on H1 and `GERMANY40` on D1, then ask the recipe to explain how equity markets inform the gold outlook. Cortiq reads closed reference candles from the same MT5 account at the report's evidence cutoff. The report stays focused on GOLD and can identify incomplete reference data.
+
+For a current report, add a public source URL to the custom instructions or a linked skill when you want the report to consult that page. For example, include a published yield table and ask for the observation date alongside any quoted yield. Historical reports only use evidence available at their cutoff.
+
+### Read historical levels in a preparation report
+
+With a linked data policy, `Historical levels` defaults to `Standard`. The first model prompt includes a compact map of trading-session highs and lows and the current and previous day, week, month, and year ranges. Cortiq uses the report’s instrument and effective time, including when you generate a report for a past date.
+
+When the report needs more detail, the model can request one lookup on the linked Data Access Policy's timeframes. It can check whether highs cluster near last week's high, or see how price behaved on the last visit to a band separated by a confirmed swing. A swing comparison can include relative volume or policy indicator values where Cortiq has the matching data. Check the dates and timeframes searched. If a data gap obscures the separation between visits, Cortiq can report the older observed touch with separation unknown.
+
+Choose `Off` in the linked policy to generate the report from its configured inputs alone. A knowledge-only recipe without a linked policy continues to use its existing sources. See the [historical levels setting](/cortiq-public/trading-cycle/entities/data-packages/#historical-levels).
+
 ## Read saved reports
 
 Use the selected-run briefing and history to inspect the intended report. Read the report's effective time and expiry alongside its content, particularly when viewing historical runs.
+
+In **Conditional scenarios**, check the evidence for each reading and the market event that would favor it. When the evidence leaves the question open, the briefing keeps both supported readings conditional and lists the missing evidence.
 
 Expiry recipe edits describe future reports. Read any explicit override preview before changing the validity of existing results. Extending an expiry cannot supply missing source evidence.
 

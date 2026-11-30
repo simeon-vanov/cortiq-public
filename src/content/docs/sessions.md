@@ -45,6 +45,48 @@ Before starting, configure an MT5 account and activate your license. For an Auto
 
 Playbooks and policies are optional in both session types. When attached rules depend on particular inputs, their compatibility and actual availability still have to pass the launch checks.
 
+### Follow autonomous trade ideas
+
+New autonomous sessions and replays follow trade ideas automatically.
+
+The session assesses market conditions and looks for setups supported by its playbooks. Once a setup is established, the session can create an idea for its remaining entry conditions. An idea follows its own trigger, invalidation and expiry. Each idea uses the session's execution permissions and risk controls. Model calls for separate ideas can overlap in live sessions when provider capacity is available.
+
+The session agent chooses how each idea follows the setup.
+
+- **Mechanical.** The agent saves the exact condition and order terms.
+  Cortiq can submit when the condition and execution checks pass.
+- **Instruction-led.** The agent saves what evidence the idea should use.
+  The idea can set later watches and derive the entry, stop and target
+  when the evidence is ready. Cortiq validates the order before submission.
+
+An idea can cite an earlier completed candle as setup evidence. Cortiq checks
+the exact candle in the cited chart data. Any pending entry conditions still
+have to be met.
+
+The session agent can set the first watch for an instruction-led idea.
+If it leaves the first watch open, the idea gets one initial assessment.
+Later matching watches wake the idea that owns them. A close-based
+placement window ends at the next close on that timeframe or the idea
+expiry, whichever comes first. A submitted pending order follows its
+own expiry and cancellation rules.
+
+Open **Ideas** in the session and choose a trading day to see recorded ideas and what happened to them. Select an idea to review the playbook version, the setup evidence, the remaining conditions and any linked trade or decision. Earlier records can show the session's playbook sources when the exact selection was unavailable.
+
+Open **Decision Details** for a discovery assessment to see the setups the AI considered and its recorded reasoning. **Discovery result** shows how many Trade Ideas the assessment created when that outcome is available. An assessment can create a watch for another market check and still end with zero Trade Ideas.
+
+If Cortiq stays flat because it could not arm a proposed instruction-led
+idea, check **Decision Details** for the reason and any follow-up review.
+The session keeps monitoring its existing watches and reviewing fresh
+market evidence for the next valid setup, even after the rejected idea expires.
+
+Under **What it’s waiting for**, check each watch’s timeframe, direction and price threshold when the saved record includes them. Reward/risk targets written as guidance in session instructions inform the AI’s analysis. Cortiq applies the recorded host minimum at order validation, which defaults to 0.01R when no typed minimum applies.
+
+### Choose a provider for Manual trade ideas
+
+A new Manual session with in-app control takes its provider and connection from `Setup` → `AI Providers` → `Trading Cycle (session default)`. Cortiq saves that connection on the session. Automated trade ideas check it when you select `Enable idea`. Copilot uses the provider selected in its conversation.
+
+To change the provider for an existing Manual session, open its `Settings`, select `Edit Settings`, and change `AI Configuration` → `AI Provider`. Select `Save Settings`.
+
 ### Choose a model for an Autonomous session
 
 The `AI Model` picker selects a provider, connection, and exact model together. The Trading Cycle setting supplies the default for a new session.
@@ -69,9 +111,15 @@ Autonomous entry days, entry windows, and automatic-close offsets belong to the 
 
 When a playbook's entry window closes, the session stays `Running`. New entries for that playbook wait for eligibility to return; existing exposure can still be managed. A session's `End Date` is a separate lifetime boundary that can complete the session.
 
+On a live Autonomous session, **Market closed** means MT5 reports a closure for your instrument. If the broker schedule still shows open and quotes go quiet, Cortiq shows **Waiting for quotes**. The session stays `Running` and resumes assessment when a fresh quote arrives. If required data is still missing once quotes return, Cortiq shows the input issue again.
+
 ### Understand continuous assessment
 
 Autonomous sessions retain market understanding separately from individual opportunities. An assessment updates that understanding, evaluates available opportunities, and sets meaningful local watches for changes that need attention. A global plan or an active opportunity is not required before the next assessment.
+
+When Cortiq establishes a view or material evidence changes it, the assessment weighs the strongest evidence-backed reason to take a different action. It can still favor the same direction while waiting for a better entry. Look for the observation that would change the action and any evidence still missing.
+
+While an autonomous session waits, it can watch for evidence that could change its next decision. Cortiq checks these conditions locally. For example, a reclaim watch can wait for price to sweep a level and for a candle to close back across it before asking the model to reassess. A price crossing alone can request review when it invalidates the current view or changes a position decision. A watch with a stated deadline stops monitoring at that time.
 
 Live sessions, Autonomous backtests, and approved automated Trade Ideas share this assessment workflow. Their data cutoffs, execution authority, approvals, and risk checks remain specific to their context. A chart price alert only notifies you; it does not create an assessment watch or authorize a trade.
 

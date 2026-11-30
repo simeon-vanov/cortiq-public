@@ -56,6 +56,31 @@ Runtime checks evaluate complete closed windows at the decision cutoff. A config
 
 Continuing assessments receive the full configured history even when no new candle has closed. The `Initial`, `Stream`, and `Analysis` choices retained in `Test Data` are preview vocabulary, not the current autonomous delivery contract.
 
+### Historical levels
+
+| Mode | Evidence available to a new autonomous session run or backtest |
+| --- | --- |
+| `Standard` (default) | Cortiq calculates a compact map of highs and lows for the instrument’s trading sessions and its current and previous day, week, month, and year. It uses the history available at the assessment cutoff. |
+| `Off` | The assessment uses its configured chart evidence without the historical map or lookup. |
+
+Preparation reports also use this setting from their linked generation policy. `Standard` supplies the period map and can add a short swing summary. The model can request one lookup for an individual swing question or for clusters across policy timeframes. `Off` limits the report to its configured inputs. [Historical levels in preparation reports](/cortiq-public/trading-cycle/entities/preparation-packages/#read-historical-levels-in-a-preparation-report)
+
+With `Standard`, Cortiq can attach nearby confirmed swings or the prior separate-swing visit when a price watch fires. If a historical question could change the decision, the model can request one lookup for recent swings, visits to a price area, or a comparison of two highs or lows. The lookup searches deeper history on the Data Access Policy's timeframes and returns a short answer.
+
+Read the coverage alongside the prices. A developing range extends only to the latest covered close. A gap or an empty search leaves the unobserved price history unknown. A prior high shows where the instrument traded. Choosing a target still depends on the entry, costs, stop distance, and playbook.
+
+The saved policy and `Preview Tokens` show the selected mode. Each run keeps the setting it started with. Runs created before this setting use their original evidence. The mode applies to calculated historical levels. Candle counts, raw timeframe access, and indicator selections still come from their own policy settings.
+
+#### Use historical levels only in preparation
+
+Create separate policies when you want the preparation to calculate historical levels and the autonomous session to use the resulting briefing:
+
+1. Set `Historical levels` to `Standard` on the preparation's policy.
+2. Create a policy for the session. Use `Duplicate` on the preparation policy to start from the same settings, then choose `Included Data` → `Historical levels` → `Off` on the session policy.
+3. Select the `Off` policy and link the preparation when you create the autonomous session.
+
+The session receives the levels summarized in the preparation report and skips its own historical map, automatic swing detail, and optional historical lookup. If both use the same policy, the setting applies to both.
+
 ### Indicator selections
 
 Cortiq calculates its built-in indicators locally from MT5 OHLCV data. The policy doesn't read arbitrary terminal custom-indicator buffers.
