@@ -118,22 +118,11 @@ Select a day in the **Overview** calendar. Choose **All accounts** or a
 specific account to see the trades and results for that scope. Its dates
 follow your timezone and the trading day start in risk settings.
 
-1. Choose **Plan with Copilot** to discuss what to work on today. Edit the
-   suggested actions and rules, then choose **Save plan**. A maximum trade
-   count is a ceiling. You can plan a day around practice or research.
-2. To act on a saved plan, choose **Open Research setup** or **Open Manual
-   Backtest setup**. Review and edit the suggested settings in the native
-   screen before you approve the study or start the replay. To change the
-   instrument for a Research action, edit it in the day plan and save first.
-3. Choose **Review this day** to compare the plan with what happened. Tell
-   Copilot about decisions or work you completed outside Cortiq. Share a run
-   reference so Copilot can check a study or replay against the plan. Edit and
-   save the reflection. You can review days with zero trades.
-
-The plan can include an earliest entry time, maximum trade count, and daily
-loss limit with a currency. Mistake suggestions use the rule saved before
-the fill. For a detailed assessment of the day's trades, choose **Open
-detailed trade review**.
+Use **Pre-market plan** to name the playbooks you want to focus on and set
+an earliest entry time, maximum trade count, or daily loss limit. Enter the
+currency for a loss limit. Mistake suggestions use the rule saved before
+the fill. Under **Day review**, record whether you followed your rules and
+save your notes and mood.
 
 The first Manual session you open for an account offers its daily plan.
 Dismiss it on the session or turn it off under **Settings → Journal**.

@@ -37,8 +37,6 @@ Copilot doesn't run an autonomous trading loop. [Sessions](/cortiq-public/sessio
 
 Use the composer model and thinking-effort selector to choose settings for subsequent turns. A change doesn't alter an active request. Skills apply through explicit attachment; Copilot doesn't choose instructions from your entire skill library on its own.
 
-In an ordinary chat, open the skill picker and expand **Skill suggestions**. Turn on **Suggest skills in this chat**, choose the skills Copilot may suggest, and select **Save suggestion settings**. A suggestion shows the skill and why it fits. Select **Attach to this chat** to apply that version to later messages, or **Dismiss** to carry on.
-
 Dedicated Review conversations use the configured Review model and verified maximum effort. Their saved scope and evidence tools remain pinned. See [Session review](/cortiq-public/session-review/) to prepare, start, or reopen one.
 
 ### Keep the chat on the right context
@@ -57,10 +55,6 @@ Knowledge detail and review pages for the same saved entry share its context. A 
 Each turn has an activity disclosure with its phase, elapsed time, tool steps, safe result summaries, and outcomes. `Waiting for AI`, `Thinking`, and `Writing response` describe observed activity; they don't expose private reasoning.
 
 Use `Stop` to cancel an active response. Completed tool results remain in the saved turn. Stopping doesn't undo changes that already completed, so inspect the resulting entity before retrying a mutation.
-
-If you queued a follow-up and the active response stops or fails, the follow-up returns as a draft in the original chat. If you have a newer draft or changed the chat's context, use **Restore follow-up** to recover it. Review the draft and select **Send** when you're ready. Recovered drafts and their attachments are kept until you close Cortiq.
-
-On a subscription connection, expand the activity trace to read interim messages the provider identified separately. The trace can also show a provider plan and why a response ended early. If a tool shows **Unconfirmed**, check the relevant saved item before repeating the action.
 
 Saved conversations restore their messages and recorded activity. A provider reconnection restores bounded earlier context rather than guaranteeing every old detail is in the next request. Reopening a chat also doesn't recreate every inline chart or mounted-chart annotation; return to the source evidence when needed.
 
@@ -105,7 +99,7 @@ A link to something that was deleted stays as crossed-out text. Deleting a note 
 2. Describe what failed, when it happened, and your time zone. For example, send “Research stopped at about 14:30 today, Sofia time. Check the Cortiq application logs from 14:20 to 14:40 for warnings or errors. Cite the relevant timestamps and log references and tell me what they show.”
 3. Check that the reply covers the time window you gave. If Copilot found matching entries, look for timestamps, log references, and which conclusions come directly from the evidence. If the search found no matches, ask what part of the logs it was able to check.
 
-Copilot can search or page through retained desktop logs, including earlier entries and rolled files. Give it a time window or a message to look for. The excerpts Copilot reads go to your configured AI provider. Use a Dashboard chat if you were troubleshooting from replay, standalone Chart, or a read-only Research conversation.
+Copilot reads selected excerpts from local desktop logs. The excerpts it reads go to your configured AI provider. Use a Dashboard chat if you were troubleshooting from replay, standalone Chart, or a read-only Research conversation.
 
 If you want to report the issue, ask Copilot to prepare a bug report from the relevant entries. Review the draft for private information, then submit it yourself using the linked public GitHub form.
 
@@ -154,15 +148,9 @@ To measure a different horizon on the same saved setups, include the completed r
 
 Task Copilot can find saved backtests, session runs, published Reviews, and Learnings for the Task's instrument. Replay Tasks use evidence that ends before their first approved window.
 
-Before a replay, Task Copilot can read the exact saved Playbook's setup, entry, risk, and position-management rules and its user-local schedule. It can check those rules against the recorded M1 coverage in UTC for the approved account and dates. MT5 supplies the current weekly schedule. Broker notices can confirm historical exceptions when they affect the required intervals.
+Before a replay, ask Task Copilot to check recorded M1 coverage for the approved account and dates. The report shows scheduled trading hours and missing minutes in UTC. MT5 supplies the current weekly schedule. Replay can use a verified historical closure that matches the account, server, and instrument.
 
-## Build a Playbook and replay it
-
-Ask Copilot to draft a Playbook from saved Reviews and Learnings for one instrument and backtest it over two separate periods. For example, enter `/task Build a GOLD intraday Playbook from my saved Reviews and Learnings, then backtest the same version over two separate weeks`. Include the replay account and date windows if you already have them.
-
-Review the account, dates, and cycle limits, then choose **Start Task**. Cortiq saves one inactive Playbook with a new data access policy. Each replay uses the same version and policy. Open the Task’s **Results** to see each window’s trade count, net P/L when costs are known, drawdown, and data limitations.
-
-The Task closes out after all its steps end. **Results** includes the saved outcome of each replay, including failed and cancelled attempts.
+A Task closes out after its steps and final Copilot turn settle. **Results** includes the saved outcomes, including failed and cancelled attempts.
 
 ## Inspect charts and saved trading data
 

@@ -80,7 +80,7 @@ For a study using prior-day levels, check whether the question means the previou
 
 For a standalone study, choose **Approve and start research** after checking the measurements. **Suggest next research** prepares a recommendation, and **Prepare research file** helps build its inputs.
 
-For a study assigned to a Task, Cortiq picks up the checked draft and follows the Task's approved limits. With automatic approval, Cortiq queues the study when it can run. With **Ask before each research run**, review the study under **Needs you** and choose **Approve for Task**. If you open the draft from Research, you can check its Task or approve a pending review from the same page.
+For a study assigned to a Task, Cortiq follows the Task's approved limits. With automatic approval, Cortiq queues the checked study when it can run. With **Ask before each research run**, open the checked draft from the Task's **Needs you** section and choose **Approve for Task**.
 
 ### Save a draft for later
 
