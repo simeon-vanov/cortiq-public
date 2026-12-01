@@ -148,7 +148,9 @@ Task Copilot can inspect and reuse managed research data, or build a file for a 
 
 In Copilot or a Task, ask for comparable active or completed Topic Research before starting a study. Copilot can compare saved dates, session definitions, and question rules, then give you the matching run and linked draft IDs. In a Task, these reads use its approved instrument and replay cutoff.
 
-When detector review rejects a Task study, Copilot reads the saved findings for its failed questions and uses them to prepare a targeted retry within the Task’s approved limits.
+For new searches with custom market sessions, the Task can save the exact local hours and time zones on the editable study draft. Copilot uses those saved sessions when it checks the study.
+
+When detector review rejects a question, Task Copilot reads its saved findings, including in studies that measured other questions successfully. It uses those findings to prepare a targeted retry within the Task’s approved limits.
 
 To measure a different horizon on the same saved setups, include the completed research run or draft reference and the requested measures in a planned step. For example, ask for closing change and upward and downward travel after eight observed bars. With automatic research approval and reuse of the same saved setups in scope, the Task saves a separate exploratory result on the source study. The original setups, measurements, and outcome cutoff are preserved. The step links to the source run, and the Task journal identifies the saved result.
 
