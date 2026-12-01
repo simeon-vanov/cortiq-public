@@ -142,6 +142,8 @@ Check that **Planned work** has one research step per study. Use **Edit** if you
 
 The **Journal** shows milestones, questions, results, and failures. Expand **Copilot turn details** to see routine start and completion events.
 
+After a Copilot turn makes no progress, Cortiq retries once if the Task stays **Running** and idle for two minutes with approved work pending. The **Journal** records the retry, which uses one Copilot turn from the Task’s budget. If the retry fails or also makes no progress, open **Needs you** to give Copilot direction.
+
 Task Copilot can inspect and reuse managed research data, or build a file for a planned study within the approved dates. The Task journal shows the build result. Copilot checks the preview before using the file to prepare the study.
 
 To measure a different horizon on the same saved setups, include the completed research run or draft reference and the requested measures in a planned step. For example, ask for closing change and upward and downward travel after eight observed bars. With automatic research approval and reuse of the same saved setups in scope, the Task saves a separate exploratory result on the source study. The original setups, measurements, and outcome cutoff are preserved. The step links to the source run, and the Task journal identifies the saved result.
