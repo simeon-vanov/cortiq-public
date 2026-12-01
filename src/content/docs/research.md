@@ -100,6 +100,8 @@ Choose the evidence basis deliberately. Re-reading saved measurements does not f
 
 The question plan separates the target, planned questions, answered questions, unavailable questions, failures, and pending work. A measured question isn't counted as answered until its AI answer passes validation. Each question has a separate AI context, and successful saved answers survive a failure in another question. A final synthesis combines the available answers.
 
+When a detector has a repairable code error, Cortiq can send the execution or reviewer findings back to its AI author for several revisions within the same study. Each changed detector runs through validation before its matches are used for measurement.
+
 For Topic and Gather research, use the action that matches the work you want to preserve:
 
 | Action | Effect |
