@@ -77,7 +77,9 @@ For a setup that forms before a later trigger, check where each lookback ends. F
 2. Expand **How it will be answered** for each question. Check its population, windows, measurements, and treatment of missing data.
 3. Select **Check measurements in Copilot**. Copilot defines the measurements; Cortiq checks them against the selected files or saved evidence. This check doesn't run discovery or outcome measurements, or call a separate Research AI.
 
-If a selected file needs a missing column or earlier bars, Copilot can inspect the issue and suggest a repair. In a research chat it asks whether to fix the selected file or prepare a separate file, unless you've already chosen. The build can collect verified reference history before the study starts scoring. Copilot checks the resulting preview and uses the repaired build to check the same questions and study dates again.
+If a selected file needs a missing column or earlier bars, Copilot can identify the affected file and the history needed for that question. In a research chat it asks whether to fix the selected file or prepare a separate file, unless you've already chosen. Extra bars provide reference history before the scoring period.
+
+When a build started by Copilot finishes, the result appears in the same chat. Once the chat is free, Copilot can use the verified preview to refresh the originating draft and check the same questions again. A failed build also returns to the chat for an explanation. Starting the study still requires its usual approval.
 4. Resolve failed checks. Changing a question or its scope requires another check. **Draft saved** and **Measurements checked** describe different states.
 5. Select **Review study**. Inspect the exact questions, evidence basis, primary input, session clocks, and any enabled comparison policy.
 6. Select **Approve and start research** yourself. Confirm that the result page shows the queued, running, or completed saved-evidence study.
@@ -104,7 +106,9 @@ Choose the evidence basis deliberately. Re-reading saved measurements does not f
 
 The question plan separates the target, planned questions, answered questions, unavailable questions, failures, and pending work. A measured question isn't counted as answered until its AI answer passes validation. Each question has a separate AI context, and successful saved answers survive a failure in another question. A final synthesis combines the available answers.
 
-When a detector has a repairable code error, Cortiq can send the execution or reviewer findings back to its AI author for several revisions within the same study. Each changed detector runs through validation before its matches are used for measurement.
+The AI writes a detector for each question. It reads the saved bars in time order and marks when the setup becomes recognizable. It also labels the event with the groups needed for comparison, such as a stretched or ordinary pullback. Cortiq then calculates the later price changes from the saved bars. You can inspect the detector under **Method & audit**.
+
+When a reviewer flags a setup, Cortiq checks its cited code or saved example. A confirmed code error goes back to the AI with the complete script and the failing example. Cortiq can repeat this process and checks the revised detector before measurement. If the question itself omits a required group, the repair needs a checked revision to that question. If the problem is in the input, the repair targets the affected file. Cortiq drops findings contradicted by the saved evidence.
 
 For Topic and Gather research, use the action that matches the work you want to preserve:
 
