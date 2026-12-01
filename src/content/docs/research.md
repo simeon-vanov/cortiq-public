@@ -76,6 +76,8 @@ For a setup that forms before a later trigger, check where each lookback ends. F
 1. Open **Questions** and select **Discuss/change in Copilot**. Ask for the changes you need. Copilot saves the ordered questions to this draft; wait for **Draft saved** and inspect the updated wording.
 2. Expand **How it will be answered** for each question. Check its population, windows, measurements, and treatment of missing data.
 3. Select **Check measurements in Copilot**. Copilot defines the measurements; Cortiq checks them against the selected files or saved evidence. This check doesn't run discovery or outcome measurements, or call a separate Research AI.
+
+If a selected file needs a missing column or earlier bars, Copilot can inspect the issue and suggest a repair. In a research chat it asks whether to fix the selected file or prepare a separate file, unless you've already chosen. The build can collect verified reference history before the study starts scoring. Copilot checks the resulting preview and uses the repaired build to check the same questions and study dates again.
 4. Resolve failed checks. Changing a question or its scope requires another check. **Draft saved** and **Measurements checked** describe different states.
 5. Select **Review study**. Inspect the exact questions, evidence basis, primary input, session clocks, and any enabled comparison policy.
 6. Select **Approve and start research** yourself. Confirm that the result page shows the queued, running, or completed saved-evidence study.

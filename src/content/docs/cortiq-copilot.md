@@ -144,7 +144,7 @@ The **Journal** shows milestones, questions, results, and failures. Expand **Cop
 
 After a Copilot turn makes no progress, Cortiq retries once if the Task stays **Running** and idle for two minutes with approved work pending. The **Journal** records the retry, which uses one Copilot turn from the Task’s budget. If the retry fails or also makes no progress, open **Needs you** to give Copilot direction.
 
-Task Copilot can inspect and reuse managed research data, or build a file for a planned study within the approved dates. The Task journal shows the build result. Copilot checks the preview before using the file to prepare the study.
+Task Copilot can inspect and reuse suitable managed research data. If a shared file needs changes, the Task can create its own file for the planned study within the approved dates. It can repair files it created and collect earlier bars when verified reference history is missing. The Task journal shows the build result. Copilot checks the preview and rechecks the study with the repaired inputs.
 
 In Copilot or a Task, ask for comparable active or completed Topic Research before starting a study. Copilot can compare saved dates, session definitions, and question rules, then give you the matching run and linked draft IDs. In a Task, these reads use its approved instrument and replay cutoff.
 
