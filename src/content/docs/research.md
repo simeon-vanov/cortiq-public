@@ -110,7 +110,7 @@ The question plan separates the target, planned questions, answered questions, u
 
 The AI writes a detector for each question. It reads the saved bars in time order and marks when the setup becomes recognizable. It also labels the event with the groups needed for comparison, such as a stretched or ordinary pullback. Cortiq then calculates the later price changes from the saved bars. You can inspect the detector under **Method & audit**.
 
-When a reviewer flags a setup, Cortiq checks its cited code or saved example. A confirmed code error goes back to the AI with the complete script and the failing example. Cortiq can repeat this process and checks the revised detector before measurement. If the question itself omits a required group, the repair needs a checked revision to that question. If the problem is in the input, the repair targets the affected file. Cortiq drops findings contradicted by the saved evidence.
+When a reviewer flags a setup, Cortiq checks its cited code or saved example against that question’s saved rules. When several questions each measure one group, their results together answer the study’s comparison. A confirmed code error goes back to the AI with the complete script and the failing example. If a question omits a group it was assigned, the repair needs a checked revision to that question. If the problem is in the input, the repair targets the affected file.
 
 For Topic and Gather research, use the action that matches the work you want to preserve:
 
@@ -120,7 +120,8 @@ For Topic and Gather research, use the action that matches the work you want to 
 | `Continue` | Resumes the same saved study with its original intent, question target, period, frozen inputs, and completed stages. An unfinished provider response can need another call. |
 | `Re-run` | Opens a new saved draft with the original questions prefilled. Review its scope, check measurements, and approve it before starting. |
 | `Retry explanation` | Requests another AI explanation of retained measurements without repeating the measurements. |
-| `Fix & continue` / `Retry failed checks` | Uses the saved failure and the recovery action offered for that stage. |
+| `Fix & continue` | Continues a repair using the saved failure. |
+| `Retry failed checks` | Checks the affected questions again using the study’s saved rules and frozen data. Keeps the measurements already saved. |
 
 After reopening Cortiq, interrupted Topic and Gather runs wait in `Paused` for `Continue`. Startup doesn't automatically restart AI calls. Closing the app stops local execution; continuing later uses the retained checkpoints.
 
