@@ -67,6 +67,17 @@ Choosing a research action creates a saved draft. Work through **Intent**, **Sco
 
 Launch checks the instrument, build, readable data, and coverage of each required file. Resolve missing required coverage and review any disjoint-coverage warning; Cortiq doesn't invent missing candles. Saved-evidence follow-ups use the retained source evidence rather than running a new occurrence search.
 
+### Use weekly context
+
+Choose either workflow for a study of H1 candles against the prior broker week's high and low.
+
+1. **Build one file with weekly context.** Enable **Previous broker week range** on the H1 file and build it. Select that file for the study. Cortiq adds the previous completed MT5 weekly levels to the H1 rows.
+2. **Select separate files.** Use built H1 and W1 files from the same instrument and MT5 account. In **Scope**, select both files and set H1 as primary. Include enough W1 history to cover each previous week and the next weekly open that confirms its completion. In the question, specify that W1 supplies the prior levels while H1 supplies the setups and forward measurements.
+
+Both workflows use available H1 candles during shortened trading weeks. A setup that requires a missing weekly range stays unavailable. Ask Copilot to prepare the study using either approach. Copilot can reuse existing files that cover the required columns and dates.
+
+### Check the reference and lookback
+
 For a study using prior-day levels, check whether the question means the previous UTC calendar date or the last completed UTC date with candles. The second rule can cross verified market closures, including stock weekends and holidays. A shortened date can qualify when the data verifies the session boundaries. An unexplained gap or incomplete trading date leaves the reference unavailable.
 
 For a setup that forms before a later trigger, check where each lookback ends. For example, a retest can use trend measurements from before formation and record an interrupted search as unavailable when the question calls for that outcome.
