@@ -141,6 +141,8 @@ Completed Topic studies open on `Results`; other execution states open on `Resea
 
 Read each result at its stated bar window. The results show how many setups were measured and give the saved reasons for unavailable outcomes. An additional window measured on the same setups appears as an exploratory result. If a question could not run, the failure explains what blocked it. Expand **Technical details** for the saved error.
 
+In **Results**, open **Input label counts** to see how often each saved label appears in the frozen file during the study period. The table counts observed bars by file and column, including excluded setups that never reached the measured results. Blank cells have their own count. A label absent from a fully counted column has zero observed rows. The date bounds show which bars were available, and later price-response windows have their own counts.
+
 For a completed M5 question about a prior UTC date’s high or a frozen Asia low, open **Method & audit** and select **Day-level audit**. A no-touch date has verified coverage for the relevant window. The audit also shows dates with incomplete coverage, unavailable references, or zero bars. For frozen Asia ranges, check the cutoff and reference bar times in UTC and London time alongside the opening cohort.
 
 ### Understand the numbers
