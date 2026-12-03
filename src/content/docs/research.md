@@ -130,11 +130,13 @@ For Topic and Gather research, use the action that matches the work you want to 
 | `Pause` | Stops at a safe stage boundary. A current provider response can finish and save first. |
 | `Continue` | Resumes the same saved study with its original intent, question target, period, frozen inputs, and completed stages. An unfinished provider response can need another call. |
 | `Re-run` | Opens a new saved draft with the original questions prefilled. Review its scope, check measurements, and approve it before starting. |
-| `Retry explanation` | Requests another AI explanation of retained measurements without repeating the measurements. |
+| `Retry explanation` | Requests another AI explanation using the saved measurements. Find it in the Research header. |
 | `Fix & continue` | Continues a repair using the saved failure. |
 | `Retry failed checks` | Checks the affected questions again using the study’s saved rules and frozen data. Keeps the measurements already saved. |
 
 After reopening Cortiq, interrupted Topic and Gather runs wait in `Paused` for `Continue`. Startup doesn't automatically restart AI calls. Closing the app stops local execution; continuing later uses the retained checkpoints.
+
+For a Topic study assigned to a Task, Cortiq automatically retries a failed explanation once when saved measurements are available. If an explanation still fails, the Task shows `Analysis incomplete`. Open the linked study to review the saved measurements and any validated answers.
 
 If Cortiq reports that the bundled Python sandbox is missing, use a desktop build that includes it. Then open the saved study and choose **Continue**. For an active Task with the same approved plan and no newer retry, Cortiq records the outcome on the existing Task without spending a retry slot.
 
@@ -218,7 +220,7 @@ Topic completion retains research evidence without automatically publishing Obse
 
 1. Select `Draft a Learning with Copilot` and discuss the practical takeaway.
 2. Select `Review Learning draft` on the Copilot card to open it in the study's `Saved Knowledge` view. Inspect the wording, citations, measurements, scope, and limitations. Edit or reject it if the evidence doesn't support the claim.
-3. Select `Save Learning` when the draft is eligible and represents the conclusion you want to retain.
+3. Select `Save Learning` when the draft is eligible and represents the conclusion you want to retain. `Saving Learning…` appears while Cortiq checks the evidence and saves the Learning.
 4. Select `Open saved Learning` to review the published conclusion and its evidence.
 
 There is no fixed occurrence minimum for Learning review. Sample size, unavailable responses, overlapping evidence, and complete-population analysis determine how narrow the statement needs to be. Mixed directions or no consistent response can support a Learning; failed analysis or a proposed expectation cannot substitute for one.
@@ -235,7 +237,7 @@ Reopen the run from the instrument's research log. Confirm that the saved questi
 An edited definition or script no longer matches the published build, required custom columns need current build checks, or the requested dates exceed its coverage. Follow the file-specific launch message, rebuild, and inspect the preview.
 
 **Why are measurements visible but the explanation failed?**
-Measurement and interpretation are separate stages. Read the saved numbers and limitations, then use `Retry explanation` for another provider request. Successful question answers remain saved.
+Cortiq saves measurements and validated question answers as they finish. Open the saved study and select `Retry explanation` in the Research header to request another explanation using that evidence.
 
 **Can research trade on my account?**
 No. Research has a read-only tool surface. Generated data and setup-finder scripts run in a network-denied sandbox; the host supplies the historical data.
