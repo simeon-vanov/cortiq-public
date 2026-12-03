@@ -237,7 +237,7 @@ Reopen the run from the instrument's research log. Confirm that the saved questi
 An edited definition or script no longer matches the published build, required custom columns need current build checks, or the requested dates exceed its coverage. Follow the file-specific launch message, rebuild, and inspect the preview.
 
 **Why are measurements visible but the explanation failed?**
-Cortiq saves measurements and validated question answers as they finish. Open the saved study and select `Retry explanation` in the Research header. You can leave the page while Cortiq works. When you return, the header shows `Retrying explanation…` if the retry is still running. You can retry several studies at once. If a study still has answers to recover when its retry finishes, select `Retry explanation` again.
+Cortiq saves measurements and validated question answers as they finish. Open the saved study and select `Retry explanation` in the Research header. You can leave the page while Cortiq works. When you return, the header shows `Retrying explanation…` if the retry is still running. You can retry several studies at once. When a retry finishes, Cortiq sends a notification with its outcome and a link back to the study. If the study still has answers to recover, select `Retry explanation` again.
 
 **Can research trade on my account?**
 No. Research has a read-only tool surface. Generated data and setup-finder scripts run in a network-denied sandbox; the host supplies the historical data.
