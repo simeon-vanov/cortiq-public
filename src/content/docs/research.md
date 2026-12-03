@@ -130,7 +130,7 @@ For Topic and Gather research, use the action that matches the work you want to 
 | `Pause` | Stops at a safe stage boundary. A current provider response can finish and save first. |
 | `Continue` | Resumes the same saved study with its original intent, question target, period, frozen inputs, and completed stages. An unfinished provider response can need another call. |
 | `Re-run` | Opens a new saved draft with the original questions prefilled. Review its scope, check measurements, and approve it before starting. |
-| `Retry explanation` | Requests another AI explanation using the saved measurements. Find it in the Research header. |
+| `Retry explanation` | Starts a background retry using the saved measurements. The Research header shows the retry status. |
 | `Fix & continue` | Continues a repair using the saved failure. |
 | `Retry failed checks` | Checks the affected questions again using the study’s saved rules and frozen data. Keeps the measurements already saved. |
 
@@ -237,7 +237,7 @@ Reopen the run from the instrument's research log. Confirm that the saved questi
 An edited definition or script no longer matches the published build, required custom columns need current build checks, or the requested dates exceed its coverage. Follow the file-specific launch message, rebuild, and inspect the preview.
 
 **Why are measurements visible but the explanation failed?**
-Cortiq saves measurements and validated question answers as they finish. Open the saved study and select `Retry explanation` in the Research header to request another explanation using that evidence.
+Cortiq saves measurements and validated question answers as they finish. Open the saved study and select `Retry explanation` in the Research header. You can leave the page while Cortiq works. When you return, the header shows `Retrying explanation…` if the retry is still running. You can retry several studies at once. If a study still has answers to recover when its retry finishes, select `Retry explanation` again.
 
 **Can research trade on my account?**
 No. Research has a read-only tool surface. Generated data and setup-finder scripts run in a network-denied sandbox; the host supplies the historical data.
