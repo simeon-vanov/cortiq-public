@@ -49,7 +49,9 @@ Playbooks and policies are optional in both session types. When attached rules d
 
 New autonomous sessions and replays follow trade ideas automatically.
 
-The session assesses market conditions and looks for setups supported by its playbooks. Once a setup is established, the session can create an idea for its remaining entry conditions. An idea follows its own trigger, invalidation and expiry. Each idea uses the session's execution permissions and risk controls. Model calls for separate ideas can overlap in live sessions when provider capacity is available.
+Cortiq assesses the instrument on your behalf. Your session instructions and any pinned playbooks define how you want to trade. You can specify an entry, confirmation rule, order type, or target, or leave those choices to the AI. For a delegated choice, the AI uses the available market evidence and your stated objective.
+
+Once a setup is established, the session can create an idea for its remaining entry conditions. An idea follows its own trigger, invalidation, and expiry. Each idea uses the session's execution permissions and risk controls. Model calls for separate ideas can overlap in live sessions when provider capacity is available.
 
 The session agent chooses how each idea follows the setup.
 
