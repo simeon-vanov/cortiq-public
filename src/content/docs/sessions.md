@@ -119,7 +119,7 @@ On a live Autonomous session, **Market closed** means MT5 reports a closure for 
 
 Autonomous sessions retain market understanding separately from individual opportunities. An assessment updates that understanding, evaluates available opportunities, and sets meaningful local watches for changes that need attention. A global plan or an active opportunity is not required before the next assessment.
 
-When Cortiq establishes a view or material evidence changes it, the assessment weighs the strongest evidence-backed reason to take a different action. It can still favor the same direction while waiting for a better entry. Look for the observation that would change the action and any evidence still missing.
+Your session instructions can specify how Cortiq evaluates a setup. For example, if you want it to compare two possible actions before deciding, describe that comparison in your instructions or a pinned playbook. Open **Decision Details** to see the action it chose and the evidence it cited.
 
 While an autonomous session waits, it can watch for evidence that could change its next decision. Cortiq checks these conditions locally. For example, a reclaim watch can wait for price to sweep a level and for a candle to close back across it before asking the model to reassess. A price crossing alone can request review when it invalidates the current view or changes a position decision. A watch with a stated deadline stops monitoring at that time.
 
