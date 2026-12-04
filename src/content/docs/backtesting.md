@@ -119,7 +119,9 @@ Chart drawings and the selected timeframe are saved with the run. Manual replay 
 
 ### 6. Monitor autonomous replay and recover interruptions
 
-Autonomous replay advances through historical M1 candles and runs assessments when its accepted local watches or scheduling conditions require them. Market understanding persists independently of individual opportunities; no initial global plan or replanning response is required before assessing an entry. During a provider turn, replay time stays fixed while the status shows the active work. A turn can take several minutes.
+Autonomous replay advances through historical M1 candles and runs assessments when its accepted local watches or scheduling conditions require them. The chart stays visible as replay advances. During an AI cycle, replay time holds and the current candle shows **AI thinking…**. The saved decision marker appears when Cortiq records the decision, and replay continues. A turn can take several minutes.
+
+Market understanding persists independently of individual opportunities. An entry assessment can start before the AI produces a global plan or replanning response.
 
 The AI receives available broker stop and freeze distances captured at the start of the run. These are the broker rules used for simulation. Historical costs can still be unknown. When enough prior candles have spread data, the AI also receives their median spread for comparison with the replay quote.
 
@@ -141,15 +143,16 @@ Open the run from Backtests and check its status, period, warnings, and recorded
 
 | View | What to inspect |
 | --- | --- |
-| `Overview` | Recorded performance, analysis metrics, and their evidence coverage or limitations. |
+| `Overview` | Live replay metrics while the run is active. Recorded performance, analysis metrics, and evidence coverage after the run ends. |
 | `Trade` | Open and pending simulated positions. Manual actions require an active Manual run. |
 | `History` | Closed trades, execution prices, net result, and cost evidence. |
+| `Trade Ideas` | Ideas recorded by Autonomous replay, with their thesis, lifecycle, and linked decisions through the current replay time. |
 | `Observations` | Saved observations and historical cycle-memory material; raw text alone isn't verified proof. |
 | `Warnings` | Replay approximations, missing evidence, and run limits. |
 | `AI Cycles` | Autonomous decisions, execution outcomes, and reasons an intended trade didn't open. |
 | `Settings` | Autonomous run settings, selected packages, model, and saved instructions. |
 
-Open **AI Cycles** to see each decision, its reason, and the recorded next check. Expand a group of repeated waits to inspect its individual decisions. A chart marker takes you to its exact decision. Select **Full decision record** for the recorded evidence and technical details.
+Open **AI Cycles** to see each decision, its reason, and the recorded next check. Expand a group of repeated waits to inspect its individual decisions. Select a chart marker to open its full decision record. Use **Previous** and **Next** to browse the run's recorded decisions.
 
 ### Request a review
 
