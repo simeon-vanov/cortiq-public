@@ -74,7 +74,7 @@ A risk-policy mismatch during order admission shows the captured and revalidated
 
 For a position or pending order created by a Manual-session Trade Idea, use **View trade idea** in its journal to open the owning automation. Each idea assesses its own positions and orders for management. Session-wide and account-wide limits still apply to new entries.
 
-The approval shows **Close at expiry** and **Close after confirmed fill** separately. The first controls whether expiry closes an open position. An approved holding-time close starts at the confirmed fill, and Cortiq monitors it automatically.
+The approval shows **Close at expiry** and **Close after confirmed fill** separately. The first controls whether expiry closes an open position. An approved holding-time close starts at the confirmed fill, and Cortiq monitors it automatically. The journal identifies a timed exit when Cortiq matches the automated close to the broker's closing deal.
 
 For a first-candle instruction or a pending order that follows a candle-close instruction, Cortiq uses candles that close after enablement and any saved broker opening. If an instruction-led pending order has no active entry trigger or reassessment watch, Cortiq can check again after a new candle closes on the selected timeframe, up to the idea's expiry.
 
@@ -82,7 +82,9 @@ For a discretionary market idea that calls for candle-close reviews, Cortiq chec
 
 If a live price check blocks a discretionary entry before Cortiq submits an order, Cortiq can reassess the idea with a fresh quote before expiry. Any later entry must still meet your approved rules and the current execution checks.
 
-If an instruction depends on earlier decisions, the AI checks the idea's saved decisions and candle-close timestamps for the current approval and session run. An instruction can require two Waits on different M5 closes before considering an entry. A review that covers several closes supplies one decision. The idea keeps waiting when it can't verify a required decision.
+If an instruction depends on earlier decisions, the AI checks the idea's saved decisions and candle-close timestamps for the current approval. Verified decisions carry through session pauses and resumes. A new approval or reactivation after stopping the session starts a fresh decision history.
+
+An instruction can require two Waits on different M5 closes before considering an entry. A review that covers several closes supplies one decision. The idea keeps waiting when it can't verify a required decision.
 
 An armed market idea keeps watching its approved candle-close threshold through expiry, even if price passes the proposed stop or target while it waits. An explicit invalidation can still end the idea. A qualifying close can submit one order if the live bracket and risk checks pass.
 

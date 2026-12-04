@@ -142,7 +142,15 @@ Check that **Planned work** has one research step per study. Use **Edit** if you
 
 The **Journal** shows milestones, questions, results, and failures. Expand **Copilot turn details** to see routine start and completion events.
 
-Task Copilot can inspect and reuse managed research data, or build a file for a planned study within the approved dates. The Task journal shows the build result. Copilot checks the preview before using the file to prepare the study.
+After a Copilot turn makes no progress, Cortiq retries once if the Task stays **Running** and idle for two minutes with approved work pending. The **Journal** records the retry, which uses one Copilot turn from the Task’s budget. If the retry fails or also makes no progress, open **Needs you** to give Copilot direction.
+
+Task Copilot can inspect and reuse suitable managed research data. If a shared file needs changes, the Task can create its own file for the planned study within the approved dates. When a retry needs a file build, it can first prepare the linked draft, then build or repair its own file and collect the required earlier bars. The Task journal shows the build result. Copilot checks the preview and rechecks the study with the repaired inputs.
+
+In Copilot or a Task, ask for comparable active or completed Topic Research before starting a study. Copilot can compare saved dates, session definitions, and question rules, then give you the matching run and linked draft IDs. In a Task, these reads use its approved instrument and replay cutoff.
+
+For new searches with custom market sessions, the Task can save the exact local hours and time zones on the editable study draft. Copilot uses those saved sessions when it checks the study.
+
+When research questions fail, Task Copilot can read each affected question ID and its saved findings. New reviews also identify the code location or saved occurrence behind a finding when available. If the question needs a different definition, Copilot can prepare a linked revision and check it before launch. For a verified detector error or temporary provider failure, a linked retry can keep the same rules and data. The retry uses the Task's existing allowance and preserves the original study and its successful measurements. A valid measurement with no matching setups stays in the results.
 
 To measure a different horizon on the same saved setups, include the completed research run or draft reference and the requested measures in a planned step. For example, ask for closing change and upward and downward travel after eight observed bars. With automatic research approval and reuse of the same saved setups in scope, the Task saves a separate exploratory result on the source study. The original setups, measurements, and outcome cutoff are preserved. The step links to the source run, and the Task journal identifies the saved result.
 
