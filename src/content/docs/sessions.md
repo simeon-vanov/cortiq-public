@@ -61,6 +61,10 @@ The session agent chooses how each idea follows the setup.
   The idea can set later watches and derive the entry, stop and target
   when the evidence is ready. Cortiq validates the order before submission.
 
+When you delegate order choice, Cortiq prefers a broker limit or stop order for an entry at a prepared price. If entry depends on a condition Cortiq can detect locally, it can arm a market order in advance. Once the condition and execution checks pass, Cortiq can submit without waiting for another AI response. Your specified order type, entry timing, and any required review or approval take precedence.
+
+Preparing an order reduces the time price can move during an AI decision. A pending order can expire unfilled, and the price available for a market order can change before it fills.
+
 An idea can cite an earlier completed candle as setup evidence. Cortiq checks
 the exact candle in the cited chart data. Any pending entry conditions still
 have to be met.
