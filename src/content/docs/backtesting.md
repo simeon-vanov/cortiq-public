@@ -119,6 +119,8 @@ Chart drawings and the selected timeframe are saved with the run. Manual replay 
 
 ### 6. Monitor autonomous replay and recover interruptions
 
+After you start or resume an autonomous backtest, **Preparing replay** appears above the chart while Cortiq checks historical data and sets up the replay.
+
 Autonomous replay advances through historical M1 candles and runs assessments when its accepted local watches or scheduling conditions require them. The chart stays visible as replay advances. During an AI cycle, replay time holds and the current candle shows **AI thinking…**. The saved decision marker appears when Cortiq records the decision, and replay continues. A turn can take several minutes.
 
 Market understanding persists independently of individual opportunities. An entry assessment can start before the AI produces a global plan or replanning response.
