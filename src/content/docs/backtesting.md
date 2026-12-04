@@ -51,9 +51,9 @@ Choosing an instrument creates a saved draft. Later setup changes save automatic
 
 ### 2. Choose the autonomous data policy
 
-For Autonomous replay, the `Data access policy` section uses the selected playbooks' shared saved policy when they have one. To test a different policy, expand `Use a different policy for this backtest` and choose a `Policy override`.
+For Autonomous replay, Cortiq uses the selected playbooks' shared saved policy when they have one. To override it, expand `Use a different policy for this backtest` and select the policy name to open the picker. If there's no shared policy, select `Select policy`.
 
-If the playbooks don't share one saved policy, or you haven't selected a playbook, choose the policy explicitly. `Use playbook policy` restores the inherited selection. Resolve any confirmed compatibility or required-input blockers before starting.
+Search the available policies, review their timeframes and indicators, then choose a policy and select `Apply Selection`. `Use playbook policy` restores the inherited selection when available. Resolve any confirmed compatibility or required-input blockers before starting.
 
 Manual replay doesn't require a data access policy, AI model, or artifact coverage.
 
