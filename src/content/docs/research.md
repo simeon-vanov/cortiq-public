@@ -217,7 +217,7 @@ A **Current** Topic Learning offers **Draft Playbook**. Save a numbered version,
 Topic completion retains research evidence without automatically publishing Observations or a Learning. A Learning is a reviewed, plain-language conclusion backed by the saved measurements.
 
 1. Select `Draft a Learning with Copilot` and discuss the practical takeaway.
-2. Select `Review Learning draft` on the Copilot card to open it in the study's `Saved Knowledge` view. Inspect the wording, citations, measurements, scope, and limitations. Edit or reject it if the evidence doesn't support the claim.
+2. Open `Saved Knowledge` in the study. Review the draft wording, citations, measurements, scope, and limitations. Edit or reject the draft if the evidence doesn't support the claim.
 3. Select `Save Learning` when the draft is eligible and represents the conclusion you want to retain.
 4. Select `Open saved Learning` to review the published conclusion and its evidence.
 
