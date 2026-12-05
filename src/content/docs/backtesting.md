@@ -121,7 +121,7 @@ Chart drawings and the selected timeframe are saved with the run. Manual replay 
 
 After you start or resume an autonomous backtest, **Preparing replay** appears above the chart while Cortiq checks historical data and sets up the replay.
 
-Session VWAP uses the closed one-minute candles MT5 returns within the configured session. Replay can continue across gaps when those candles are enough to calculate a value. The assessment shows the last candle used and flags intervals with unobserved minutes.
+Session VWAP uses the closed one-minute candles MT5 returns within the configured session. The last minute of a session counts toward that session, even when it closes at midnight. Replay can continue across gaps when those candles are enough to calculate a value. The assessment shows the last candle used and flags intervals with unobserved minutes.
 
 Autonomous replay advances through historical M1 candles and runs assessments when its accepted local watches or scheduling conditions require them. The chart stays visible as replay advances. During an AI cycle, replay time holds and the current candle shows **AI thinking…**. The saved decision marker appears when Cortiq records the decision, and replay continues. A turn can take several minutes.
 
