@@ -38,9 +38,9 @@ Use an instrument profile when recurring behavior provides relevant context. It 
 2. Review the description, linked skills, optional data access policy, and lookback. Confirm the generation provider in `Setup` → `AI Providers`.
 3. Check the refresh mode and validity settings, then save the recipe.
 4. Select `Generate` on the package detail page.
-5. Inspect the new run's effective date, freshness badge, generator, trigger, and recorded token usage. Expand it to see output names and generation stamps.
+5. Check the current analysis for the new profile. For timed packages, expand the new run under **Instances** to see its date and freshness details.
 
-The detailed analysis shows the latest valid profile. Expand a run in `Instances` to read that version's saved analysis, including expired and historical versions. If generation fails, the last valid profile stays available.
+If generation fails, the last valid profile stays available.
 
 ### Find a profile saved by Copilot
 
@@ -50,7 +50,7 @@ The detailed analysis shows the latest valid profile. Expand a run in `Instances
 
 ### Check validity before reuse
 
-Packages with timed validity use each version's effective time and deadline. View dated versions under **Instances**. To set a fixed deadline for the package, use **Package validity override**. Clearing it restores the package duration.
+Packages with timed validity use each version's effective time and deadline. A saved version without a deadline inherits the package duration. View dated versions under **Instances**. To set a fixed deadline for the package, use **Package validity override**. Clearing it restores the package duration.
 
 ### Reuse a saved profile in backtests and live sessions
 
