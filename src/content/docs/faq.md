@@ -70,9 +70,9 @@ Yes. Cortiq supports multi-account MT5 setups, but each account needs correct co
 
 The session can enter `RiskPaused`. Automatic resumption currently checks global daily and weekly P/L and the daily entry count; it does not re-evaluate per-account breach counters. A resumed session does not prove an account-level breach cleared, and entry validation still applies. Inspect the relevant limits in **Risk Management**. See [Risk management](/cortiq-public/risk-management/).
 
-### How does the license work — is it a subscription?
+### What license options are available?
 
-No. €199 buys a one-time license with all future Cortiq desktop updates included. One key activates up to two machines, and there's a 14-day refund. Broker fees, AI-provider usage, and unrelated products or services are not included. See [Licensing & support](/cortiq-public/licensing-and-support/).
+Choose a €20 monthly subscription or a €199 lifetime license. The lifetime license includes all future Cortiq desktop updates. Either key activates up to two machines. See [Licensing & support](/cortiq-public/licensing-and-support/) for trial availability, cancellation, and refunds.
 
 ### Can I run Cortiq without a license?
 

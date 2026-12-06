@@ -1,7 +1,7 @@
 ---
 status: current
 title: Installation & activation
-description: Buy a Cortiq license, run the Windows installer past the SmartScreen notice, and activate your key — plus how license enforcement and auto-updates work.
+description: Get a Cortiq license, run the Windows installer, and activate your key.
 sidebar:
   order: 60
 ---
@@ -10,7 +10,7 @@ This page takes you from buying a license to a running, activated Cortiq install
 
 ## What this is
 
-Cortiq is a one-time purchase: **€199**, with all future Cortiq desktop updates included and no Cortiq subscription. One key activates up to **two machines**. Purchases are processed by Stripe and the key is emailed after payment confirmation. If Cortiq isn't for you, there's a **14-day refund**. Broker fees and AI-provider usage remain yours; unrelated products or services may be sold separately.
+Cortiq offers a **€20 monthly subscription** and a **€199 lifetime license**. One key activates up to **two machines**. Cortiq emails your key after it confirms your payment or trial signup through Stripe. See [Licensing & support](/cortiq-public/licensing-and-support/) for trial, cancellation, and refund details.
 
 The app is distributed as a Windows installer — `Cortiq-win-Setup.exe` — through GitHub Releases. The installer is signed by **Decode The Trade Ltd**. Windows SmartScreen may still show a protection screen while a new release builds reputation; verify the publisher before continuing. Activation happens inside the app: you install once and paste your key once.
 
@@ -18,7 +18,7 @@ The app is distributed as a Windows installer — `Cortiq-win-Setup.exe` — thr
 
 | Step | Where | Outcome |
 | --- | --- | --- |
-| 1. Buy a license | [cortiq.trade pricing](https://cortiq.trade/#pricing) | A `CRTQ-XXXX-XXXX-XXXX-XXXX` key emailed to you. |
+| 1. Get a license | [Cortiq pricing](https://cortiq.trade/pricing) | A `CRTQ-XXXX-XXXX-XXXX-XXXX` key emailed to you. |
 | 2. Download the installer | [GitHub Releases](https://github.com/simeon-vanov/cortiq-public/releases/latest) | `Cortiq-win-Setup.exe` on disk. |
 | 3. Run the installer | `Cortiq-win-Setup.exe` (click past SmartScreen) | Cortiq appears in the Start menu. |
 | 4. Activate | `Setup` → `License` inside the app | License state is active. |
@@ -27,9 +27,9 @@ After activation, the rest of first-day setup happens in `Setup` → `MT5 Accoun
 
 ## How to use it
 
-### 1. Buy a license
+### 1. Get a license
 
-Buy from the pricing section at [cortiq.trade](https://cortiq.trade/#pricing). Checkout runs through Stripe; the `CRTQ-XXXX-XXXX-XXXX-XXXX` key is sent by email after payment confirmation. The same key activates up to two machines, so you don't need a second purchase for a laptop and a desktop.
+Choose a license at [Cortiq pricing](https://cortiq.trade/pricing), then complete Stripe Checkout. Check your email for the `CRTQ-XXXX-XXXX-XXXX-XXXX` key. You can activate the same key on a desktop and a laptop.
 
 ### 2. Download the installer
 
@@ -52,7 +52,7 @@ Cortiq now appears in the Start menu.
 
 Launch the app. If prompted to choose whether to share product analytics, select **Continue without sharing**, or check **Share product analytics from this desktop** and select **Share and continue** if you want to opt in. Complete that choice before continuing to the workspace.
 
-Open `Setup` → `License`. Paste the key from your purchase email — Cortiq validates it against the licensing backend and records the activation on this machine. There's an optional email field that supports the multi-machine activation.
+Open `Setup` → `License` and paste the key from your Cortiq activation email. Cortiq verifies the key and records the activation on this machine. The optional email field supports activation on two machines.
 
 When the License page shows the activation as active, you're done. Cortiq stores the state locally.
 
@@ -82,7 +82,7 @@ Cortiq checks the public release feed and downloads available updates in the bac
 
 | Field | Where | Notes |
 | --- | --- | --- |
-| Price | [cortiq.trade pricing](https://cortiq.trade/#pricing) | €199 one-time; all future Cortiq desktop updates; 14-day refund. |
+| Price | [Cortiq pricing](https://cortiq.trade/pricing) | €20 per month or €199 for lifetime access. |
 | Machines per key | `Setup` → `License` | One key activates up to two machines. |
 | Key format | `CRTQ-XXXX-XXXX-XXXX-XXXX` | Four groups; activated on first launch. |
 | License page | `Setup` → `License` | Shows current state and the activation form. |

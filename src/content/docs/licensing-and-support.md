@@ -1,7 +1,7 @@
 ---
 status: current
 title: Licensing & support
-description: How the Cortiq one-time license works — two machines, all future desktop updates, 14-day refund — plus where to file bugs and get help.
+description: Cortiq trial and license options, activation on two machines, refunds, and where to get help.
 sidebar:
   order: 10
 ---
@@ -10,7 +10,7 @@ This page covers how the Cortiq license works and where to go when you need help
 
 ## What this is
 
-Cortiq is a one-time purchase. **€199 buys a permanent license with all future Cortiq desktop updates included.** One key activates up to **two machines** — for example a desktop and a laptop. There is no Cortiq subscription and no per-machine renewal. Broker fees and AI-provider usage remain yours; unrelated products or services may be sold separately.
+Cortiq offers a **€20 monthly subscription** and a **€199 lifetime license** with all future Cortiq desktop updates. One key activates up to **two machines**, such as a desktop and a laptop. Broker fees and AI-provider usage are separate.
 
 The license gates starting sessions, backtests, research runs, and managed data-file builds. Viewing and preparation remain accessible when the license is not valid. Live, virtual, and broker-demo sessions all require a valid license; backtesting is not a license-free exception.
 
@@ -31,11 +31,17 @@ Public support runs through the Cortiq GitHub repository. Account-specific or li
 
 ### Buy and activate
 
-Purchase at [`cortiq.trade/#pricing`](https://cortiq.trade/#pricing). Checkout runs through Stripe, and your `CRTQ-XXXX-XXXX-XXXX-XXXX` key is emailed after payment confirmation.
+Choose a license at [Cortiq pricing](https://cortiq.trade/pricing). Stripe handles checkout. Cortiq emails your `CRTQ-XXXX-XXXX-XXXX-XXXX` key when it confirms your payment or trial signup.
 
 Open `Setup` → `License` in the desktop app, paste the key, and confirm. The key activates on first launch and can be activated on a second machine — two activations total.
 
 For the full first-install walkthrough, see [Installation & activation](/cortiq-public/installation-and-activation/).
+
+### Start or cancel a 10-day trial
+
+When **Start 10-day free trial** is available on [Cortiq pricing](https://cortiq.trade/pricing), select it and enter your email and payment details in Stripe. The Cortiq license costs **€0 at signup**. Checkout shows the first billing date and the **€20 monthly** price before you confirm.
+
+Activate the key from the signup email. Cortiq sends a reminder before the first bill. To avoid the first charge, open **Manage billing** in either email and confirm cancellation in Stripe before the trial ends. Keep the same activation key if you continue. A confirmed payment extends its access.
 
 ### Understand the license gate
 
@@ -51,7 +57,7 @@ When the license is effectively invalid, the app shows a **non-dismissible red b
 
 ### Get a refund
 
-Cortiq offers a **14-day refund**. If Cortiq isn't a fit within 14 days of purchase, email `support@cortiq.trade` and the Stripe payment is refunded.
+Cortiq offers a **14-day refund** on the lifetime purchase or the first monthly payment. To request it, email `support@cortiq.trade` within 14 days of that payment.
 
 ### Get help with setup
 
@@ -83,10 +89,10 @@ Email `support@cortiq.trade` for:
 
 | Item | Detail |
 | --- | --- |
-| Price | €199, one time. |
-| Updates | All future Cortiq desktop updates included. |
+| Price | €20 per month or €199 once. |
+| Updates | Desktop updates during monthly access, or all future desktop updates with the lifetime license. |
 | Machines | One key, up to two activations. |
-| Refund | 14 days from purchase, via Stripe. |
+| Refund | 14 days from the first payment, via Stripe. |
 | Key shape | `CRTQ-XXXX-XXXX-XXXX-XXXX`. |
 | Grace window | 14 days fail-open between successful re-verifications. |
 | Licensed starts | Sessions, backtests, research runs, and managed data-file builds. |
