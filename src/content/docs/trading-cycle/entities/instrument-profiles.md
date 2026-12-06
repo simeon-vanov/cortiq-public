@@ -50,9 +50,18 @@ The detailed analysis shows the latest valid profile. Expand a run in `Instances
 
 ### Check validity before reuse
 
-The saved effective time and deadline determine when an output applies. The history row shows the effective date and freshness state, but doesn't expose the exact historical deadline. Review the package's validity hours and any fixed override alongside that state. A weeks-to-months research horizon is authoring guidance, not a guaranteed validity period.
+The saved start and deadline determine when an output applies. The history row shows its start and freshness state. Open the version's **Edit validity** to see its deadline or **No expiry**.
 
-The package validity override changes deadlines across its runs. Clearing it recomputes each deadline from that run's effective or generated time plus the package's validity hours. Changing a deadline doesn't refresh the underlying evidence; recheck the freshness badges.
+The package validity override applies to versions that use package validity. Clearing it restores the package duration for those versions. Changing a deadline does not refresh the underlying evidence.
+
+### Reuse a saved profile in backtests and live sessions
+
+1. Open **Preparation** → **Instrument Profiles** and select the package.
+2. Expand the saved version under **Instances** and open **Edit validity**.
+3. Set **Valid from** and **Start time** in your Cortiq timezone. For a backtest, choose a time at or before the first replay assessment you want this version to cover.
+4. Select **No expiry** or enter a deadline, then select **Save validity**.
+
+An earlier start lets backtests use this saved content before its actual creation time. Choose that start only if the profile's contents apply to that earlier period. In the backtest, select the same package and check the profile row in **Artifact Coverage**. Cortiq uses the latest eligible version at each replay or live evaluation time.
 
 ### Verify the result
 
