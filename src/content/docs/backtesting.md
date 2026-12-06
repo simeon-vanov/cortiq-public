@@ -63,6 +63,8 @@ Enter `Start` and `End` under `Backtest period` in your computer's local time. C
 
 For Autonomous replay, select preparation, sentiment, and instrument-profile packages for the chosen instrument. Required packages and uncovered required intervals block launch. Optional gaps don't block it. These requirements come from the playbooks, rather than per-run requirement switches.
 
+If your playbook requires preparation for the same New York cash session, select a [package set to New York cash session](/cortiq-public/trading-cycle/entities/preparation-packages/#prepare-for-the-new-york-cash-session). The coverage grid checks the report's target session as well as its validity interval.
+
 The grid uses the selected account's recorded historical trading dates. Dates without recorded bars are excluded, while weekends remain when that market traded. A history-read failure leaves coverage unready; Cortiq doesn't treat it as a market closure.
 
 1. Inspect each missing cell's reason and expected coverage window.
@@ -157,6 +159,8 @@ Open the run from Backtests and check its status, period, warnings, and recorded
 | `Settings` | Autonomous run settings, selected packages, model, and saved instructions. |
 
 Open **AI Cycles** to see each decision, its reason, and the recorded next check. Expand a group of repeated waits to inspect its individual decisions. Select a chart marker to open its full decision record. Use **Previous** and **Next** to browse the run's recorded decisions.
+
+When a decision updates the market assessment, the saved assessment is also the one used by the next cycle. Check the decision's candle evidence for the setup stage and its reason for waiting or passing.
 
 ### Request a review
 

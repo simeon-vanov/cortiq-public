@@ -41,6 +41,12 @@ Generation checks the actual delivered closed candles and indicators before aski
 
 To prepare while the market is closed, select **Generate report**. Cortiq uses the latest verified closed candles it can retrieve. Check the last candle timestamp for the date of the market evidence. The report is available as soon as it is saved. When MT5 confirms a scheduled reopening, the configured validity window starts at reopening. An explicit expiry override takes priority.
 
+### Prepare for the New York cash session
+
+If your playbook requires same-session preparation, set **Market session** to **New York cash session** in the package recipe. Review the inputs, save the recipe, and generate new reports. Each report identifies the cash session it covers and the earlier cutoff for its source data. An older report with time left before expiry still needs to match the session being replayed.
+
+For a historical replay, open the coverage grid and use **Generate all missing** if the existing briefs cover a different session. Check the report for any unresolved settings or unavailable source data before using it as setup evidence.
+
 ### Compare with reference symbols
 
 In **Reference symbols**, add the broker symbols and timeframes your recipe should consult. For a GOLD report, you might add `[SP500]` on H1 and `GERMANY40` on D1, then ask the recipe to explain how equity markets inform the gold outlook. Cortiq reads closed reference candles from the same MT5 account at the report's evidence cutoff. The report stays focused on GOLD and can identify incomplete reference data.
