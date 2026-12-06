@@ -1,12 +1,12 @@
 ---
 status: current
 title: Instrument profiles
-description: Configure an instrument profile package, generate saved runs, and inspect current analysis, run metadata, and freshness before reuse.
+description: Save or generate instrument profiles in a package and inspect current analysis, run history, and freshness before reuse.
 sidebar:
   order: 60
 ---
 
-Instrument profiles describe an instrument's recurring behavior. This reference explains the package recipe, generation runs, and saved outputs you inspect before attaching that context to a session.
+Instrument profiles describe an instrument's recurring behavior. Find saved profiles, generation settings, and run history in the instrument's profile package.
 
 ## What this is
 
@@ -14,7 +14,9 @@ Instrument profiles store persistent knowledge about how a market typically beha
 
 A profile can include volatility character, range behavior, session tendencies, recurring structural habits, and longer-lived notes that help interpret the instrument correctly.
 
-A profile package is reusable configuration: instrument, description, data access policy, linked skills, lookback, refresh settings, and validity. Each generation creates a saved run with its profile outputs. Editing the package doesn't rewrite an earlier output's analysis.
+A profile package holds the generation settings and run history for one instrument. Each successful generation or Copilot save adds a version to that history. Sessions select the package and read its latest valid profile.
+
+Use a single package to keep the versions of one profile together. Create a separate package when the same instrument needs a different recipe, such as a different lookback or set of skills.
 
 ## How it fits into Cortiq
 
@@ -38,7 +40,13 @@ Use an instrument profile when recurring behavior provides relevant context. It 
 4. Select `Generate` on the package detail page.
 5. Inspect the new run's effective date, freshness badge, generator, trigger, and recorded token usage. Expand it to see output names and generation stamps.
 
-The detailed analysis shows the latest valid profile. Expanding a historical run shows its metadata and output names; it doesn't switch that analysis to the historical content. A failed generation can leave an earlier valid profile visible.
+The detailed analysis shows the latest valid profile. Expand a run in `Instances` to read that version's saved analysis, including expired and historical versions. If generation fails, the last valid profile stays available.
+
+### Find a profile saved by Copilot
+
+1. Ask Copilot to save the profile for your instrument. Cortiq creates a package on the first save or uses the existing package when the instrument has one. If the instrument has multiple packages, name the package to use.
+2. Open `Preparation` → `Instrument Profiles` and select the package. If the list is already open, select `Refresh`.
+3. Check `Instances` for the newly saved run. Select the run to see its profile name, save time, and saved analysis.
 
 ### Check validity before reuse
 
