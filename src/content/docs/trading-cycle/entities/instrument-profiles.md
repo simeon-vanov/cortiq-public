@@ -46,22 +46,19 @@ The detailed analysis shows the latest valid profile. Expand a run in `Instances
 
 1. Ask Copilot to save the profile for your instrument. Cortiq creates a package on the first save or uses the existing package when the instrument has one. If the instrument has multiple packages, name the package to use.
 2. Open `Preparation` → `Instrument Profiles` and select the package. If the list is already open, select `Refresh`.
-3. Check `Instances` for the newly saved run. Select the run to see its profile name, save time, and saved analysis.
+3. Check the current analysis for the newly saved profile. Packages with timed validity also show dated versions under **Instances**.
 
 ### Check validity before reuse
 
-The saved start and deadline determine when an output applies. The history row shows its start and freshness state. Open the version's **Edit validity** to see its deadline or **No expiry**.
-
-The package validity override applies to versions that use package validity. Clearing it restores the package duration for those versions. Changing a deadline does not refresh the underlying evidence.
+Packages with timed validity use each version's effective time and deadline. View dated versions under **Instances**. To set a fixed deadline for the package, use **Package validity override**. Clearing it restores the package duration.
 
 ### Reuse a saved profile in backtests and live sessions
 
 1. Open **Preparation** → **Instrument Profiles** and select the package.
-2. Expand the saved version under **Instances** and open **Edit validity**.
-3. Set **Valid from** and **Start time** in your Cortiq timezone. For a backtest, choose a time at or before the first replay assessment you want this version to cover.
-4. Select **No expiry** or enter a deadline, then select **Save validity**.
+2. Select **Edit**, enable **No expiry**, and save the package.
+3. In the backtest, select the same package and check the profile row in **Artifact Coverage**.
 
-An earlier start lets backtests use this saved content before its actual creation time. Choose that start only if the profile's contents apply to that earlier period. In the backtest, select the same package and check the profile row in **Artifact Coverage**. Cortiq uses the latest eligible version at each replay or live evaluation time.
+**No expiry** uses the latest saved profile for all dates, including before it was saved. Use this mode for content that applies throughout the periods you replay. Saving or generating a new usable profile replaces the current profile for new backtests and live sessions. The package retains previous versions and completed replays retain the profile they used.
 
 ### Verify the result
 
