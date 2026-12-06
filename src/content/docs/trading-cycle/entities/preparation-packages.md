@@ -39,6 +39,8 @@ If the recipe asks for an unspecified indicator period or an unclear freshness w
 
 Generation checks the actual delivered closed candles and indicators before asking the model to analyse them. A compatible configuration alone does not prove that the source returned the required data.
 
+To prepare while the market is closed, select **Generate report**. Cortiq uses the latest verified closed candles it can retrieve. Check the last candle timestamp for the date of the market evidence. If MT5 confirms a scheduled reopening, the report stays valid at least until that time unless you set an explicit expiry override.
+
 ### Compare with reference symbols
 
 In **Reference symbols**, add the broker symbols and timeframes your recipe should consult. For a GOLD report, you might add `[SP500]` on H1 and `GERMANY40` on D1, then ask the recipe to explain how equity markets inform the gold outlook. Cortiq reads closed reference candles from the same MT5 account at the report's evidence cutoff. The report stays focused on GOLD and can identify incomplete reference data.
