@@ -52,6 +52,8 @@ Each time follows its own timezone through daylight-saving changes. Keep Cortiq 
 
 Scheduled runs use the same recipe, evidence checks, and expiry as **Generate report**. When the market is closed, Cortiq uses the latest verified closed candles it can retrieve. If the required evidence is unavailable, check **Activity** for the failure. Successful reports appear in report history with **Daily schedule** as their source.
 
+To set the schedule with Copilot, open the package and ask it to set the local time and timezone for each run. For example, “Schedule this preparation daily at 07:50 Europe/London and 08:20 America/New_York.” Copilot can also open **Edit recipe** for you or change **Review reports after they expire**.
+
 ### Prepare for the New York cash session
 
 If your playbook requires same-session preparation, set **Market session** to **New York cash session** in the package recipe. Review the inputs, save the recipe, and generate new reports. Each report identifies the cash session it covers and the earlier cutoff for its source data. An older report with time left before expiry still needs to match the session being replayed.
