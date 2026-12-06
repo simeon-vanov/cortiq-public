@@ -71,6 +71,8 @@ The grid uses the selected account's recorded historical trading dates. Dates wi
 2. Select a missing cell to queue that package and date, or select `Generate all missing`.
 3. Wait for the required cells to become covered before starting.
 
+Select the same Preparation package you use for current reports. When a historical report has input warnings, open the report to see which evidence was unavailable at its cutoff. The report can still cover the required interval when it meets the playbook's preparation and validity checks. [Preparation packages](/cortiq-public/trading-cycle/entities/preparation-packages/#use-preparation-in-execution-and-backtests)
+
 Generation runs sequentially in the background, with a limit of 90 package/date cells per attempt. You can append other missing cells while it runs. Progress and completed dates survive navigation; after an app restart, an interrupted attempt needs an explicit retry. Completed work is retained, so retrying targets the remaining gaps.
 
 :::note

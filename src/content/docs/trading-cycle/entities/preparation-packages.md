@@ -39,6 +39,8 @@ If the recipe asks for an unspecified indicator period or an unclear freshness w
 
 Generation checks the actual delivered closed candles and indicators before asking the model to analyse them. A compatible configuration alone does not prove that the source returned the required data.
 
+A completed input review can show **Inputs incomplete**. You can save the recipe and generate a report with the inputs that are available. The saved report lists missing inputs so you can see which parts of the analysis are limited.
+
 To prepare while the market is closed, select **Generate report**. Cortiq uses the latest verified closed candles it can retrieve. Check the last candle timestamp for the date of the market evidence. The report is available as soon as it is saved. When MT5 confirms a scheduled reopening, the configured validity window starts at reopening. An explicit expiry override takes priority.
 
 ### Schedule daily reports
@@ -86,7 +88,11 @@ Expiry recipe edits describe future reports. Read any explicit override preview 
 
 Attach the package through the session or playbook configuration that needs it. Required report coverage blocks execution when a usable report is missing; optional context can be absent. Report validity uses the actual effective-to-expiry interval, not merely the existence of a report on that calendar date.
 
-Backtest setup shows historical coverage and generation progress. Generate only supported historical analysis, and inspect failures before starting replay. Historical sentiment has a separate restriction: current web search cannot be backdated.
+Select your existing Preparation package in Backtest setup. In the coverage grid, select a missing date or **Generate all missing**. Expand **Limited inputs** on a covered date to see what was unavailable. The same warnings are saved with the report.
+
+When the package's data policy enables **Economic News**, Cortiq reads past and scheduled releases from the MT5 calendar. Historical preparation uses the schedule for timing and keeps reported outcome figures out of the replay analysis. Live account information, trade history, and risk metrics are unavailable as historical preparation inputs.
+
+Historical sentiment is a separate artifact and depends on a saved report that was available during the replay period.
 
 ## Verify the result
 
