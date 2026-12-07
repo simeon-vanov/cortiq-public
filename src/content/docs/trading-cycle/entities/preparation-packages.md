@@ -88,7 +88,9 @@ Expiry recipe edits describe future reports. Read any explicit override preview 
 
 Attach the package through the session or playbook configuration that needs it. Required report coverage blocks execution when a usable report is missing; optional context can be absent. Report validity uses the actual effective-to-expiry interval, not merely the existence of a report on that calendar date.
 
-Select your existing Preparation package in Backtest setup. In the coverage grid, select a missing date or **Generate all missing**. Expand **Limited inputs** on a covered date to see what was unavailable. The same warnings are saved with the report.
+Select your existing Preparation package in Backtest setup. In the coverage grid, select a missing date or **Generate all missing**. Select **Limited inputs** on a covered date to open its warnings. The same warnings are saved with the report.
+
+Enable **Economic News** in the package's data policy to include the MT5 release schedule in historical preparation. The warnings distinguish a disabled setting from an unverified calendar response.
 
 When the package's data policy enables **Economic News**, Cortiq reads past and scheduled releases from the MT5 calendar. Historical preparation uses the schedule for timing and keeps reported outcome figures out of the replay analysis. Live account information, trade history, and risk metrics are unavailable as historical preparation inputs.
 
