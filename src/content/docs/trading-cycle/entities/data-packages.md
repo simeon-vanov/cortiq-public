@@ -88,9 +88,10 @@ Cortiq calculates its built-in indicators locally from MT5 OHLCV data. The polic
 | Selection | Meaning |
 | --- | --- |
 | Exact indicator version | The published calculation selected from Cortiq's catalogue. Existing selections don't automatically move to a newer version. |
-| `Timeframe` | The policy timeframe used for its source candles. |
+| `Timeframe` | The indicator's calculation timeframe. It can differ from the raw candle timeframes. |
 | `Parameters` | The calculation settings, such as an explicitly chosen period. These affect history and warm-up requirements. |
 | `Outputs` | The named values the policy makes available. At least one output must be selected. |
+| `Latest records per output` | Number of recent records per selected output, from 1 to 500. Leave it blank to follow the candle window, or receive one record when the timeframe has no raw candle window. Session VWAP supplies one current value. |
 | `Requirement` | `Required` inputs must be usable for the relevant decision; `Optional` failures remain warnings. |
 | `Allow provisional values` | Permits provisional output where supported. It doesn't satisfy a rule requiring confirmed values. |
 

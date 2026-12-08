@@ -61,7 +61,7 @@ To start independently, open `Tools` → `Data Access Policies` and select `New 
 
 Set exactly one timeframe to `Primary` and the others to `Secondary`. Give each timeframe a reason to exist: structural context, setup evidence, or entry confirmation.
 
-Set `Candle Count` to cover both the rule's lookback and the indicator's calculation requirements. Indicator details show lookback and warm-up needs; parameter choices can change those needs. A larger number isn't useful if the strategy never uses that history.
+Set `Candle Count` to cover the raw candle history the rules need. Cortiq fetches the calculation history for each indicator automatically.
 
 Every autonomous assessment receives the configured rolling numeric history for every permitted timeframe, including unchanged history when no new candle has closed. `Primary` supplies scheduling context; `Secondary` does not mean that timeframe disappears from continuing assessments. Accepted watches and runtime conditions govern meaningful wakes. `Legacy feed health timeframe` is a feed-recovery fallback.
 
@@ -69,19 +69,17 @@ Required history beyond the supported collection limit or evidence budget is a c
 
 ### 4. Bind exact Cortiq indicators
 
-1. Add the indicator's timeframe to the policy.
-2. Select `Add indicator`.
-3. Find the calculation in the catalogue and inspect its purpose and outputs.
-4. Set the timeframe and parameters.
-5. Choose the outputs the rules use.
-6. Select `Required` or `Optional`, and choose whether to `Allow provisional values`.
-7. Select `Add indicator` or `Save indicator` in the dialog.
+1. Select `Add indicator` and find the calculation in the catalogue.
+2. Set its timeframe and parameters. You can pick a timeframe that has no raw candle delivery.
+3. Choose the outputs the rules use and enter the number of records to send to the AI.
+4. Select `Required` or `Optional`, and choose whether to `Allow provisional values`.
+5. Select `Add indicator` or `Save indicator` in the dialog.
 
 Use `Required` for an input the rule cannot evaluate without. A failed required calculation blocks that use; an optional failure remains a visible warning. Provisional values describe a calculation that can still change, so they don't satisfy a rule requiring confirmed closed-candle evidence.
 
 Cortiq computes these values from MT5 candles using its built-in catalogue. Arbitrary custom MT5 indicator buffers aren't policy inputs. Stored selections retain the exact version, parameters, and outputs instead of automatically adopting a later version.
 
-Indicator details also hold shared AI presentation settings, such as inline values, a separate indicator section, duplicate removal, and trading guidance. Changing those settings affects every policy using that exact version. It doesn't change raw calculations, chart values, or research data.
+ZigZag swings appear in a separate prompt section. Ask for 10 records to send the latest 10 confirmed swings, when the available history supports it. If `Remove adjacent duplicate values` is enabled in the exact indicator version's settings, Cortiq filters repeats before counting records.
 
 ### 5. Choose context and budget
 

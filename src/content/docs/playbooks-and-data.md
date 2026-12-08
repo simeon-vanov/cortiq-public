@@ -24,7 +24,7 @@ The distinction matters when you investigate a decision. A rule can be clear whi
 | --- | --- | --- |
 | Playbook | Defines the trading rules and required supporting outputs. | `Preparation` → `My Playbooks` |
 | Execution policy | Defines access to the inputs used for assessment, entry, and management. | The playbook's `Execution policy` card, or `Tools` → `Data Access Policies` |
-| Indicator selection | Identifies the calculation, version, timeframe, parameters, and outputs. | The policy's `Indicators` section |
+| Indicator selection | Identifies the calculation, version, timeframe, parameters, outputs, and record count. | The policy's `Indicators` section |
 | Preparation package | Defines how a preparation report is generated, with its own policy and recipe. | The `Preparation` page |
 | Session or backtest | Applies the selected playbooks and actual effective policy to current or replay evidence. | [Sessions](/cortiq-public/sessions/) or [Backtesting](/cortiq-public/backtesting/) |
 
@@ -61,7 +61,7 @@ Start and Resume check the actual effective policy against the selected playbook
 
 Cortiq calculates built-in indicators from MT5 OHLCV candles. It doesn't import arbitrary custom indicator buffers from your MT5 terminal.
 
-Select an exact catalogue version and configure its timeframe, parameters, outputs, `Required` or `Optional` status, and whether provisional values are allowed. Saved selections don't automatically switch to a newer version.
+Select an exact catalogue version and configure its timeframe, parameters, outputs, record count, `Required` or `Optional` status, and whether provisional values are allowed. Saved selections don't automatically switch to a newer version.
 
 Open `Tools` → `Indicators` to inspect an indicator's explanation, calculation requirements, outputs, and trading guidance. Prompt-presentation settings belong to that exact version and affect every policy referencing it. They change how values reach the AI, rather than the underlying calculation or chart series.
 
