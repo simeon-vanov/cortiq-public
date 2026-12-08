@@ -126,6 +126,8 @@ The advertised tools depend on the connection's scope. Use the client's tool des
 
 Authoring follows the same compatibility rules as the app. A generated policy is a proposal until saved through the validated authoring path. Saving a draft does not establish launch readiness, and current source availability does not prove historical availability.
 
+Copilot can edit a saved Playbook creation draft from any page. An MCP client can find the draft with `list_playbook_drafts`, read its current fields and revision with `get_playbook_draft`, then save the requested fields with `update_playbook_draft`. If the revision has changed, read the draft again and review the new content before retrying. The result remains an editable draft in **My Playbooks**.
+
 Historical sentiment generation is unavailable. A backdated request cannot use today's web research as evidence for a past session. Preparation and profile history have different generation contracts; do not treat all supporting artifacts as interchangeable.
 
 ### Keep notes
