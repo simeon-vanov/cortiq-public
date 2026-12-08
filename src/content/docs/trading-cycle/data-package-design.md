@@ -57,6 +57,8 @@ Generation resolves concrete candle and indicator requirements against Cortiq's 
 
 To start independently, open `Tools` → `Data Access Policies` and select `New Data Access Policy` or `From Template`. Name the policy, configure its inputs, and create it. A standalone policy without connected playbooks uses configuration checks; it doesn't need an AI model merely to save.
 
+To update a saved policy through Copilot, open its detail page or name the policy in a standard chat. Describe the change and ask Copilot to save it. If two policies share a name, specify the saved policy ID.
+
 ### 3. Choose timeframes and history
 
 Set exactly one timeframe to `Primary` and the others to `Secondary`. Give each timeframe a reason to exist: structural context, setup evidence, or entry confirmation.
@@ -82,6 +84,8 @@ Use `Required` for an input the rule cannot evaluate without. A failed required 
 Cortiq computes these values from MT5 candles using its built-in catalogue. Arbitrary custom MT5 indicator buffers aren't policy inputs. Stored selections retain the exact version, parameters, and outputs instead of automatically adopting a later version.
 
 ZigZag swings appear in a separate prompt section. Ask for 10 records to send the latest 10 confirmed swings, when the available history supports it. If `Remove adjacent duplicate values` is enabled in the exact indicator version's settings, Cortiq filters repeats before counting records.
+
+Daily Volume Profile sends one snapshot for the current UTC day. Cortiq builds it from closed one-minute candles since midnight UTC and includes the actual last source close. The calculation uses tick volume grouped by each candle's typical price.
 
 ### 5. Choose context and budget
 
