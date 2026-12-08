@@ -93,6 +93,9 @@ For a setup that forms before a later trigger, check where each lookback ends. F
    When a build started by Copilot finishes, the result appears in the same chat. Once the chat is free, Copilot can use the verified preview to refresh the originating draft and check the same questions again. A failed build also returns to the chat for an explanation. Starting the study still requires its usual approval.
 
 4. Resolve failed checks. Changing a question or its scope requires another check. **Draft saved** and **Measurements checked** describe different states.
+
+   If a check needs clearer comparison groups, ask Copilot to identify which group contains the setup and which group provides the baseline. Review the revised question before checking again.
+
 5. Select **Review study**. Inspect the exact questions, evidence basis, primary input, session clocks, and any enabled comparison policy.
 6. Select **Approve and start research** yourself. Confirm that the result page shows the queued, running, or completed saved-evidence study.
 

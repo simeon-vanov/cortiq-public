@@ -35,7 +35,7 @@ Copilot doesn't run an autonomous trading loop. [Sessions](/cortiq-public/sessio
 4. Inspect the answer, evidence cards, and any proposed action. Approve or save the specific change when required.
 5. Open the resulting entity or run to verify its saved state.
 
-Use the composer model and thinking-effort selector to choose settings for subsequent turns. A change doesn't alter an active request. Skills apply through explicit attachment; Copilot doesn't choose instructions from your entire skill library on its own.
+Use the composer model and thinking-effort selector to choose settings for subsequent turns. A change doesn't alter an active request. Attach skills from your library when you want Copilot to use them. Cortiq automatically supplies its built-in guidance when you [write or review a playbook](/cortiq-public/playbooks-and-data/#draft-a-playbook-with-copilot).
 
 Dedicated Review conversations use the configured Review model and verified maximum effort. Their saved scope and evidence tools remain pinned. See [Session review](/cortiq-public/session-review/) to prepare, start, or reopen one.
 

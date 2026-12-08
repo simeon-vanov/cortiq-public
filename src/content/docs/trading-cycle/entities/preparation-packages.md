@@ -78,6 +78,12 @@ In **Conditional scenarios**, check the evidence for each reading and the market
 
 Expiry recipe edits describe future reports. Read any explicit override preview before changing the validity of existing results. Extending an expiry cannot supply missing source evidence.
 
+### Review how earlier preparations held up
+
+Under **Outcome review**, enable **Review reports after they expire** to have Cortiq compare a report’s outlook with what the market did next.
+
+For older reports, open **Review past preparations**, set the date range, and select **Preview reviews**. Check the count before requesting the reviews. Older reports can have limited saved evidence.
+
 ## Use preparation in execution and backtests
 
 Attach the package through the session or playbook configuration that needs it. Required report coverage blocks execution when a usable report is missing; optional context can be absent. Report validity uses the actual effective-to-expiry interval, not merely the existence of a report on that calendar date.

@@ -49,7 +49,9 @@ Playbooks and policies are optional in both session types. When attached rules d
 
 New autonomous sessions and replays follow trade ideas automatically.
 
-The session assesses market conditions and looks for setups supported by its playbooks. Once a setup is established, the session can create an idea for its remaining entry conditions. An idea follows its own trigger, invalidation and expiry. Each idea uses the session's execution permissions and risk controls. Model calls for separate ideas can overlap in live sessions when provider capacity is available.
+Cortiq assesses the instrument on your behalf. Your session instructions and any pinned playbooks define how you want to trade. You can specify an entry, confirmation rule, order type, or target, or leave those choices to the AI. For a delegated choice, the AI uses the available market evidence and your stated objective.
+
+Once a setup is established, the session can create an idea for its remaining entry conditions. An idea follows its own trigger, invalidation, and expiry. Each idea uses the session's execution permissions and risk controls. Model calls for separate ideas can overlap in live sessions when provider capacity is available.
 
 The session agent chooses how each idea follows the setup.
 
@@ -58,6 +60,10 @@ The session agent chooses how each idea follows the setup.
 - **Instruction-led.** The agent saves what evidence the idea should use.
   The idea can set later watches and derive the entry, stop and target
   when the evidence is ready. Cortiq validates the order before submission.
+
+When you delegate order choice, Cortiq prefers a broker limit or stop order for an entry at a prepared price. If entry depends on a condition Cortiq can detect locally, it can arm a market order in advance. Once the condition and execution checks pass, Cortiq can submit without waiting for another AI response. Your specified order type, entry timing, and any required review or approval take precedence.
+
+Preparing an order reduces the time price can move during an AI decision. A pending order can expire unfilled, and the price available for a market order can change before it fills.
 
 An idea can cite an earlier completed candle as setup evidence. Cortiq checks
 the exact candle in the cited chart data. Any pending entry conditions still
@@ -117,7 +123,7 @@ On a live Autonomous session, **Market closed** means MT5 reports a closure for 
 
 Autonomous sessions retain market understanding separately from individual opportunities. An assessment updates that understanding, evaluates available opportunities, and sets meaningful local watches for changes that need attention. A global plan or an active opportunity is not required before the next assessment.
 
-When Cortiq establishes a view or material evidence changes it, the assessment weighs the strongest evidence-backed reason to take a different action. It can still favor the same direction while waiting for a better entry. Look for the observation that would change the action and any evidence still missing.
+Your session instructions can specify how Cortiq evaluates a setup. For example, if you want it to compare two possible actions before deciding, describe that comparison in your instructions or a pinned playbook. Open **Decision Details** to see the action it chose and the evidence it cited.
 
 While an autonomous session waits, it can watch for evidence that could change its next decision. Cortiq checks these conditions locally. For example, a reclaim watch can wait for price to sweep a level and for a candle to close back across it before asking the model to reassess. A price crossing alone can request review when it invalidates the current view or changes a position decision. A watch with a stated deadline stops monitoring at that time.
 
