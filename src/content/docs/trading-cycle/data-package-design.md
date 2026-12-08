@@ -85,7 +85,7 @@ Cortiq computes these values from MT5 candles using its built-in catalogue. Arbi
 
 ZigZag swings appear in a separate prompt section. Ask for 10 records to send the latest 10 confirmed swings, when the available history supports it. If `Remove adjacent duplicate values` is enabled in the exact indicator version's settings, Cortiq filters repeats before counting records.
 
-Daily Volume Profile sends one snapshot for the current UTC day. Cortiq builds it from closed one-minute candles since midnight UTC and includes the actual last source close. The calculation uses tick volume grouped by each candle's typical price.
+Daily Volume Profile sends one snapshot for the UTC day. During live trading, today's profile counts MT5 price ticks from midnight UTC through the observation time. For backtests, historical days, and preparation, Cortiq groups each closed one-minute candle's tick volume at its typical price. The snapshot identifies the source and when its observations end. If today's live tick history is missing or incomplete, Cortiq reports the profile as unavailable.
 
 ### 5. Choose context and budget
 
