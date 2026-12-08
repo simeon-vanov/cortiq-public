@@ -36,7 +36,15 @@ A saved policy can serve several playbooks and sessions. New session and backtes
 
 In a standard Copilot chat, describe the strategy and ask Copilot to create a playbook draft. Copilot saves the rules and any proposed execution policy as an editable draft while you stay on your current page.
 
+Copilot uses built-in guidance when you create, edit, or review a playbook. It helps you spell out what confirms a setup, what triggers entry, and what would make Cortiq wait or pass. For a saved playbook, you can ask, “Walk through an entry, a wait, and a pass. Which rule decides each one?”
+
 Open the draft under **My Playbooks** to review any open decisions. Use **Validate** to check policy coverage and **Save draft** to save the playbook as inactive.
+
+### Update a saved playbook with Copilot
+
+In a standard Copilot chat, name the saved playbook and ask Copilot to apply the specific changes. Review and approve the proposed update, then check the saved version Copilot reports. If you have unsaved edits open, the editor keeps them visible and tells you when a newer version is available.
+
+On the current playbook’s detail page, use **Active** to change its availability. The switch saves immediately and keeps the existing version.
 
 ### Author the rules and execution policy together
 

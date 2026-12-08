@@ -37,6 +37,8 @@ Select **Review** in the backtest header. Cortiq scrolls to the Review pane and 
 
 To inspect the covered period first, open the lower **Review** tab. Select **Review this backtest** when you're ready to start.
 
+A rejected assessment with duplicate response fields can still appear in a backtest review. Open its decision details to see the recorded rejection. When the run passes on a setup, check which decisions the review examined and whether the reason came from a playbook rule, model judgment, or an order restriction.
+
 ### Choose a session review scope
 
 1. Open the session's **Review** tab.

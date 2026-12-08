@@ -39,6 +39,23 @@ If the recipe asks for an unspecified indicator period or an unclear freshness w
 
 Generation checks the actual delivered closed candles and indicators before asking the model to analyse them. A compatible configuration alone does not prove that the source returned the required data.
 
+A completed input review can show **Inputs incomplete**. You can save the recipe and generate a report with the inputs that are available. The saved report lists missing inputs so you can see which parts of the analysis are limited.
+
+To prepare while the market is closed, select **Generate report**. Cortiq uses the latest verified closed candles it can retrieve. Check the last candle timestamp for the date of the market evidence. The report is available as soon as it is saved. When MT5 confirms a scheduled reopening, the configured validity window starts at reopening. An explicit expiry override takes priority.
+
+### Schedule daily reports
+
+1. Open a Preparation package and select **Edit recipe**.
+2. Set **Refresh mode** to **Daily schedule**.
+3. Select **Add run time** for each time you want a report. Set a timezone for each row, such as **07:50 Europe/London** and **08:20 America/New_York**.
+4. Review the inputs and select **Save Package**. Check **Next run** in **Recipe settings**. It uses your Cortiq display timezone.
+
+Each time follows its own timezone through daylight-saving changes. Keep Cortiq and MT5 running at the scheduled time. Cortiq can start the run within five minutes of that time. A slot that passes outside that window is shown as missed.
+
+Scheduled runs use the same recipe, evidence checks, and expiry as **Generate report**. When the market is closed, Cortiq uses the latest verified closed candles it can retrieve. A saved report lists missing inputs. Check **Activity** if generation fails. Successful reports appear in report history with **Daily schedule** as their source.
+
+To set the schedule with Copilot, open the package and ask it to set the local time and timezone for each run. For example, “Schedule this preparation daily at 07:50 Europe/London and 08:20 America/New_York.” Copilot can also open **Edit recipe** for you or change **Review reports after they expire**.
+
 ### Compare with reference symbols
 
 In **Reference symbols**, add the broker symbols and timeframes your recipe should consult. For a GOLD report, you might add `[SP500]` on H1 and `GERMANY40` on D1, then ask the recipe to explain how equity markets inform the gold outlook. Cortiq reads closed reference candles from the same MT5 account at the report's evidence cutoff. The report stays focused on GOLD and can identify incomplete reference data.
@@ -61,11 +78,23 @@ In **Conditional scenarios**, check the evidence for each reading and the market
 
 Expiry recipe edits describe future reports. Read any explicit override preview before changing the validity of existing results. Extending an expiry cannot supply missing source evidence.
 
+### Review how earlier preparations held up
+
+Under **Outcome review**, enable **Review reports after they expire** to have Cortiq compare a report’s outlook with what the market did next.
+
+For older reports, open **Review past preparations**, set the date range, and select **Preview reviews**. Check the count before requesting the reviews. Older reports can have limited saved evidence.
+
 ## Use preparation in execution and backtests
 
 Attach the package through the session or playbook configuration that needs it. Required report coverage blocks execution when a usable report is missing; optional context can be absent. Report validity uses the actual effective-to-expiry interval, not merely the existence of a report on that calendar date.
 
-Backtest setup shows historical coverage and generation progress. Generate only supported historical analysis, and inspect failures before starting replay. Historical sentiment has a separate restriction: current web search cannot be backdated.
+Select your existing Preparation package in Backtest setup. In the coverage grid, select a missing date or **Generate all missing**. Select **Limited inputs** on a covered date to open its warnings. The same warnings are saved with the report.
+
+Enable **Economic News** in the package's data policy to include the MT5 release schedule in historical preparation. The warnings distinguish a disabled setting from an unverified calendar response.
+
+When the package's data policy enables **Economic News**, Cortiq reads past and scheduled releases from the MT5 calendar. Historical preparation uses the schedule for timing and keeps reported outcome figures out of the replay analysis. Live account information, trade history, and risk metrics are unavailable as historical preparation inputs.
+
+Historical sentiment is a separate artifact and depends on a saved report that was available during the replay period.
 
 ## Verify the result
 

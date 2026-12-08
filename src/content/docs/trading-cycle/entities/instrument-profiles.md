@@ -36,15 +36,15 @@ Use an instrument profile when recurring behavior provides relevant context. It 
 2. Review the description, linked skills, optional data access policy, and lookback. Confirm the generation provider in `Setup` → `AI Providers`.
 3. Check the refresh mode and validity settings, then save the recipe.
 4. Select `Generate` on the package detail page.
-5. Inspect the new run's effective date, freshness badge, generator, trigger, and recorded token usage. Expand it to see output names and generation stamps.
+5. Inspect the new run's effective date, freshness, and generation details. Open the saved instance to read its analysis and any recorded statistics.
 
-The detailed analysis shows the latest valid profile. Expanding a historical run shows its metadata and output names; it doesn't switch that analysis to the historical content. A failed generation can leave an earlier valid profile visible.
+The current profile and each saved instance show analysis in dedicated sections. Statistics appear when that version has data for them. If generation fails, the last valid profile stays available.
 
 ### Check validity before reuse
 
 The saved effective time and deadline determine when an output applies. The history row shows the effective date and freshness state, but doesn't expose the exact historical deadline. Review the package's validity hours and any fixed override alongside that state. A weeks-to-months research horizon is authoring guidance, not a guaranteed validity period.
 
-The package validity override changes deadlines across its runs. Clearing it recomputes each deadline from that run's effective or generated time plus the package's validity hours. Changing a deadline doesn't refresh the underlying evidence; recheck the freshness badges.
+To set one deadline across the package’s runs, choose the date and local time under **Package validity override**, then select **Save override**. To restore the usual duration, select the button labeled with the package’s validity hours. After either change, recheck freshness and the date of the underlying evidence.
 
 ### Verify the result
 
