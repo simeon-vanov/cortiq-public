@@ -47,6 +47,14 @@ Open the draft under **My Playbooks** to review any open decisions. Use **Valida
 3. In **Execution policy**, select a saved policy or define the candle windows and indicator selections for this draft. Set exactly one timeframe to **Primary** and the remaining timeframes to **Secondary**.
 4. Select **Validate** and review the findings. **Save Playbook** saves the rules and policy together.
 
+### Evaluate a draft on a historical candle
+
+In **New Playbook** or **Edit Playbook**, select or define a Data Access Policy with one **Primary** timeframe. Select **Evaluate on chart**. The chart opens on that timeframe and preselects the draft's first preferred symbol when the selected feed supports it. Choose an instrument if the draft has no available preference.
+
+Select a closed candle and choose **Evaluate candle**. Cortiq assesses the current draft with replay data available at the selected close and starts with an empty simulated account. Each evaluation uses the selected trading model. The chart marks a proposed buy or sell and draws entry, stop, and target levels when available. When the model waits, the chart highlights the evidence and any trigger it cited.
+
+Choose **Inputs sent** to see the captured assessment inputs, or **Discuss in Copilot** to ask about a rule or chart drawing. Edit the draft and select **Evaluate updated draft** to try the same candle again. Chart drawings show hypothetical decisions. Conditions that require earlier decisions or existing positions may need a full backtest.
+
 ### Read compatibility and runtime status separately
 
 **Validate** checks the rules against the selected policy. Opening a playbook reads a matching saved result. A fresh AI compatibility review can use provider allowance.
