@@ -75,6 +75,8 @@ Required history beyond the supported collection limit or evidence budget is a c
 4. Select `Required` or `Optional`, and choose whether to `Allow provisional values`.
 5. Select `Add indicator` or `Save indicator` in the dialog.
 
+Select `Full details` in the picker to open the exact indicator version. Use the back action on the indicator page to return to your policy draft and continue editing.
+
 Use `Required` for an input the rule cannot evaluate without. A failed required calculation blocks that use; an optional failure remains a visible warning. Provisional values describe a calculation that can still change, so they don't satisfy a rule requiring confirmed closed-candle evidence.
 
 Cortiq computes these values from MT5 candles using its built-in catalogue. Arbitrary custom MT5 indicator buffers aren't policy inputs. Stored selections retain the exact version, parameters, and outputs instead of automatically adopting a later version.
