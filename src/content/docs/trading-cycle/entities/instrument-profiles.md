@@ -44,6 +44,12 @@ The current profile and each saved version show their analysis and available mea
 
 Cortiq measures the requested candle windows and looks up relevant saved Learnings for the instrument. A partial sample can still produce a profile. Its evidence details show coverage gaps, unavailable measurements, and related findings whose original scope differs from your focus.
 
+### Read a Learning claim
+
+Open **Behavior and events** to see a Learning's finding and follow the source link. When closing measurements are available, each horizon shows the number of measured closes, the median percentage change, the range containing the middle half of closing returns, and the counts of up, down, and unchanged closes. The observation count refers to the Learning's sample. The number of measured closes depends on the horizon.
+
+The year arrows show whether the median closing change was above, below, or equal to zero at each horizon. A dash means the year's median is unavailable for that horizon. Open **Full statement** to read the original saved wording.
+
 ### Find a profile saved by Copilot
 
 1. Ask Copilot to save the profile for your instrument. Cortiq creates a package on the first save or uses the existing package when the instrument has one. If the instrument has multiple packages, name the package to use.
