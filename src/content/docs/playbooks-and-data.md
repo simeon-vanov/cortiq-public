@@ -58,9 +58,11 @@ On the current playbook’s detail page, use **Active** to change its availabili
 1. Select **Evaluate on chart** from a saved Playbook or from **New Playbook** or **Edit Playbook**. The workspace requires a Data Access Policy with one **Primary** timeframe. After setup loads, the chart opens on that timeframe and uses the first preferred symbol if the selected feed supports it.
 2. Select a closed candle and choose **Evaluate candle**. Use the chart toolbar to change the view. The chart dims the area after your selection. The assessment uses the Playbook's policy and data available through the selected close, with an empty simulated account.
 3. Read the result in Copilot. The chart draws the proposed entry, stop, target, or waiting conditions when the assessment supplies them. Expand **Evidence** to see and highlight the details. Expand **Inputs sent** to inspect what reached the trading model.
-4. Ask Copilot to change a Playbook rule in the working copy. Evaluate the same candle again and switch between the results to see what changed.
+4. Ask Copilot to change a Playbook rule in the working copy. Evaluate the same candle again and ask Copilot to compare the two runs.
 
 Use the back arrow to return to the Playbook. Edits from the workspace opened in **New Playbook** or **Edit Playbook** appear in that form. For a saved current version, choose **Save revision** to keep your evaluation edits as a new version. Historical versions support trying edits in the workspace.
+
+Each finished evaluation leaves a summary in the Playbook's Copilot chat. Reopen the chat to compare decisions across candles. If the evaluator kept waiting after a price level was crossed, ask which condition changed and where it came from.
 
 ### Read compatibility and runtime status separately
 
