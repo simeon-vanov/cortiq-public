@@ -48,6 +48,8 @@ Select **Indicators** to open the catalogue. Cortiq calculates indicator values 
 
 You can add the same indicator more than once with different settings — an EMA 20 and an EMA 50, for example — and edit or remove each instance independently.
 
+Add **Active FX Session Levels** to chart named levels such as **London high** and **New York high**. Both sets of current values appear during an overlap when the chart has candles covering both session openings. Use an intraday chart with bars aligned to the session hours to see those levels.
+
 :::note
 Chart indicators are a display choice. Adding one does not change the session's data access policy or grant the AI another input. Configure execution inputs separately in the policy.
 :::

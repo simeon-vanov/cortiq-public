@@ -83,9 +83,11 @@ Use `Required` for an input the rule cannot evaluate without. A failed required 
 
 Cortiq computes these values from MT5 candles using its built-in catalogue. Arbitrary custom MT5 indicator buffers aren't policy inputs. Stored selections retain the exact version, parameters, and outputs instead of automatically adopting a later version.
 
-ZigZag swings appear in a separate prompt section. Ask for 10 records to send the latest 10 confirmed swings, when the available history supports it. If `Remove adjacent duplicate values` is enabled in the exact indicator version's settings, Cortiq filters repeats before counting records.
+Select `Active FX Session Levels` for a separate table of the current Asia, London, and New York levels. The table shows both sessions during an overlap. Choose which levels the AI needs, such as the high and low. Cortiq needs candles from the session opening to calculate those levels.
 
-Daily Volume Profile sends one snapshot for the UTC day with the point of control (POC) and the low and high of the 70% value area (VAL and VAH). During live trading, today's profile counts MT5 price ticks from midnight UTC through the observation time. For backtests, historical days, and preparation, Cortiq groups each closed one-minute candle's tick volume at its typical price. The snapshot identifies the source and when its observations end. If today's live tick history is missing or incomplete, Cortiq reports the profile as unavailable.
+ZigZag swings appear in a separate prompt section with the pivot time, swing high or low, price, and confirmation time. Ask for 10 records to send the latest 10 confirmed swings when history supports it. If `Remove adjacent duplicate values` is enabled in the exact indicator version's settings, Cortiq filters repeats before counting records.
+
+Daily Volume Profile sends one snapshot for the MT5 broker day with the point of control (POC) and the low and high of the 70% value area (VAL and VAH). During live trading, the profile counts MT5 price ticks from broker midnight through the observation time. For backtests, historical days, and preparation, Cortiq groups each closed one-minute candle's tick volume at its typical price. The preview shows the anchor and observation times on the MT5 clock. If the broker clock or live tick history is unavailable, Cortiq reports the profile as unavailable.
 
 ### 5. Choose context and budget
 
