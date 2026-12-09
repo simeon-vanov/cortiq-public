@@ -47,13 +47,14 @@ Open the draft under **My Playbooks** to review any open decisions. Use **Valida
 3. In **Execution policy**, select a saved policy or define the candle windows and indicator selections for this draft. Set exactly one timeframe to **Primary** and the remaining timeframes to **Secondary**.
 4. Select **Validate** and review the findings. **Save Playbook** saves the rules and policy together.
 
-### Evaluate a draft on a historical candle
+### Evaluate a Playbook on a historical candle
 
-In **New Playbook** or **Edit Playbook**, select or define a Data Access Policy with one **Primary** timeframe. Select **Evaluate on chart**. The chart opens on that timeframe and preselects the draft's first preferred symbol when the selected feed supports it. Choose an instrument if the draft has no available preference.
+1. Select **Evaluate on chart** from a saved Playbook or from **New Playbook** or **Edit Playbook**. The workspace requires a Data Access Policy with one **Primary** timeframe. After setup loads, the chart opens on that timeframe and uses the first preferred symbol if the selected feed supports it.
+2. Select a closed candle and choose **Evaluate candle**. Use the chart toolbar to change the view. The chart dims the area after your selection. The assessment uses the Playbook's policy and data available through the selected close, with an empty simulated account.
+3. Read the result in Copilot. The chart draws the proposed entry, stop, target, or waiting conditions when the assessment supplies them. Expand **Evidence** to see and highlight the details. Expand **Inputs sent** to inspect what reached the trading model.
+4. Ask Copilot to change a Playbook rule in the working copy. Evaluate the same candle again and switch between the results to see what changed.
 
-Select a closed candle and choose **Evaluate candle**. Cortiq assesses the current draft with replay data available at the selected close and starts with an empty simulated account. Each evaluation uses the selected trading model. The chart marks a proposed buy or sell and draws entry, stop, and target levels when available. When the model waits, the chart highlights the evidence and any trigger it cited.
-
-Choose **Inputs sent** to see the captured assessment inputs, or **Discuss in Copilot** to ask about a rule or chart drawing. Edit the draft and select **Evaluate updated draft** to try the same candle again. Chart drawings show hypothetical decisions. Conditions that require earlier decisions or existing positions may need a full backtest.
+Use the back arrow to return to the Playbook. Edits from the workspace opened in **New Playbook** or **Edit Playbook** appear in that form. For a saved current version, choose **Save revision** to keep your evaluation edits as a new version. Historical versions support trying edits in the workspace.
 
 ### Read compatibility and runtime status separately
 
