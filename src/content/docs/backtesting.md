@@ -41,7 +41,7 @@ Use [Research](/cortiq-public/research/) to measure recurring market behaviour a
 2. Select `New Backtest`.
 3. Choose `Manual` or `Autonomous`.
 4. Select the `MT5 Account` and one `Instrument`.
-5. Add compatible playbooks if you want them, then arrange their priority with the arrow controls.
+5. To add playbooks, select **Add playbook** and search by name. Use the arrow controls to arrange their priority.
 
 To replay historical rules, open the Playbook, select its saved version, then select **Backtest this version**. Setup shows that saved version and keeps it when you save or reopen the draft. A newer Playbook save cannot change the requested rules. A missing or mismatched version blocks launch instead of switching to latest.
 

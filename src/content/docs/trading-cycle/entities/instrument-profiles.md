@@ -40,7 +40,7 @@ Use an instrument profile when recurring behavior provides relevant context. It 
 4. Select `Generate` on the package detail page.
 5. Review the focus, candle coverage, and cited Learnings. For timed packages, expand the new run under **Instances** to see the evidence and validity for that version.
 
-If generation fails, the last valid profile stays available.
+The current profile and each saved version show their analysis and available measurements in dedicated sections. If generation fails, the last valid profile stays available.
 
 Cortiq measures the requested candle windows and looks up relevant saved Learnings for the instrument. A partial sample can still produce a profile. Its evidence details show coverage gaps, unavailable measurements, and related findings whose original scope differs from your focus.
 
@@ -53,6 +53,8 @@ Cortiq measures the requested candle windows and looks up relevant saved Learnin
 ### Check validity before reuse
 
 Packages with timed validity use each version's effective time and deadline. A saved version without a deadline inherits the package duration. View dated versions under **Instances**. To set a fixed deadline for the package, use **Package validity override**. Clearing it restores the package duration.
+
+To set one deadline across the package’s runs, choose the date and local time under **Package validity override**, then select **Save override**. To restore the usual duration, select the button labeled with the package’s validity hours. After either change, recheck freshness and the date of the underlying evidence.
 
 ### Reuse a saved profile in backtests and live sessions
 

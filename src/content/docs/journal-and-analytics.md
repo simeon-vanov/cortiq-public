@@ -109,7 +109,7 @@ Cortiq records the time of each answer.
 
 After close, **Suggested mistakes** shows the facts behind each suggestion.
 Choose **Accept** to add a mistake label to the trade or **Dismiss** to hide
-the suggestion. The bundled ZmqFacade 1.13.0 supplies the confirmed MT5
+the suggestion. The bundled CortiqEA supplies the confirmed MT5
 exit details used by the early-exit check.
 
 ### Plan and review a trading day

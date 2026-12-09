@@ -86,12 +86,16 @@ For a setup that forms before a later trigger, check where each lookback ends. F
 
 1. Open **Questions** and select **Discuss/change in Copilot**. Ask for the changes you need. Copilot saves the ordered questions to this draft; wait for **Draft saved** and inspect the updated wording.
 2. Expand **How it will be answered** for each question. Check its population, windows, measurements, and treatment of missing data.
-3. Select **Check measurements in Copilot**. Copilot defines the measurements; Cortiq checks them against the selected files or saved evidence. This check doesn't run discovery or outcome measurements, or call a separate Research AI.
+3. Select **Complete preparation in Copilot**. Cortiq checks the measurements Copilot defines against the selected files or saved evidence. This check doesn't run discovery or outcome measurements, or call a separate Research AI.
 
-If a selected file needs a missing column or earlier bars, Copilot can identify the affected file and the history needed for that question. In a research chat it asks whether to fix the selected file or prepare a separate file, unless you've already chosen. Extra bars provide reference history before the scoring period.
+   If a selected file needs a missing column or earlier bars, Copilot can identify the affected file and the history needed for that question. In a research chat it asks whether to fix the selected file or prepare a separate file, unless you've already chosen. Extra bars provide reference history before the scoring period.
 
-When a build started by Copilot finishes, the result appears in the same chat. Once the chat is free, Copilot can use the verified preview to refresh the originating draft and check the same questions again. A failed build also returns to the chat for an explanation. Starting the study still requires its usual approval.
+   When a build started by Copilot finishes, the result appears in the same chat. Once the chat is free, Copilot can use the verified preview to refresh the originating draft and check the same questions again. A failed build also returns to the chat for an explanation. Starting the study still requires its usual approval.
+
 4. Resolve failed checks. Changing a question or its scope requires another check. **Draft saved** and **Measurements checked** describe different states.
+
+   If a check needs clearer comparison groups, ask Copilot to identify which group contains the setup and which group provides the baseline. Review the revised question before checking again.
+
 5. Select **Review study**. Inspect the exact questions, evidence basis, primary input, session clocks, and any enabled comparison policy.
 6. Select **Approve and start research** yourself. Confirm that the result page shows the queued, running, or completed saved-evidence study.
 

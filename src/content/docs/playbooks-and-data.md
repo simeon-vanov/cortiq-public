@@ -40,6 +40,12 @@ Copilot uses built-in guidance when you create, edit, or review a playbook. It h
 
 Open the draft under **My Playbooks** to review any open decisions. Use **Validate** to check policy coverage and **Save draft** to save the playbook as inactive.
 
+### Update a saved playbook with Copilot
+
+In a standard Copilot chat, name the saved playbook and ask Copilot to apply the specific changes. Review and approve the proposed update, then check the saved version Copilot reports. If you have unsaved edits open, the editor keeps them visible and tells you when a newer version is available.
+
+On the current playbook’s detail page, use **Active** to change its availability. The switch saves immediately and keeps the existing version.
+
 ### Author the rules and execution policy together
 
 1. Open or create a playbook in **My Playbooks**.
