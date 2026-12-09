@@ -24,7 +24,7 @@ Preparation packages use their own data policies for generation. Execution check
 
 1. Open `Tools` → `Data Access Policies`.
 2. Select a saved policy to see its timeframes, indicators, context settings, and session usage.
-3. Select `Edit` to change it, `Duplicate` for an independent copy, `Preview Tokens` for size estimates, or `Test Data` to inspect a live payload.
+3. Select `Edit` to change it, `Duplicate` for an independent copy, `Preview Tokens` for size estimates, or `Test Data` to see the AI-facing view of a live sample.
 
 For a playbook's effective policy, open its `Execution policy` card and expand `View full policy configuration`. Detail view shows saved setup; the editor can contain an unsaved draft. Follow the [design guide](/cortiq-public/trading-cycle/data-package-design/) to author and validate changes.
 

@@ -24,7 +24,7 @@ Preparation generation uses a separate policy and recipe. Its output can become 
 
 - Write the playbook rules you want to support, including indicator parameters and required report types.
 - Configure an AI connection for explicit compatibility reviews or AI policy generation.
-- Connect the default MT5 account if you want to inspect a live payload with `Test Data`.
+- Connect the default MT5 account if you want to preview the AI-facing market data with `Test Data`.
 - Identify other playbooks or runs using a saved policy before editing it. Use a separate policy when you want an independent experiment.
 
 ## How to use it
@@ -111,9 +111,9 @@ Use `Fix with AI` for proposed editor repairs. Its changes remain unsaved until 
 
 Reopen the saved playbook's `Execution policy` card. Check that it shows the intended saved policy and matching review, then expand `View full policy configuration` for counts, versions, parameters, outputs, and limits. Opening the card doesn't start another AI review.
 
-For a collection check, open the saved policy and select `Test Data`. Choose a message tier and symbol, then select `Run Test`. The dialog displays the live payload or an explicit error using the default MT5 account. `Preview Tokens` estimates size; neither action proves historical coverage or validates a trade signal.
+For a collection check, open the saved policy and select `Test Data`. Choose a message tier and symbol, then select `Run Test`. The dialog formats data from the default MT5 account as it appears in the AI's market data message. It shows the retained candle and indicator records and any available policy context. The live token estimate uses the displayed text. Use historical coverage and backtest checks to evaluate past data and trade signals.
 
-`Initial`, `Stream`, and `Analysis` in `Test Data` describe that collection preview. They don't describe the current autonomous assessment's rolling-history delivery.
+`Initial`, `Stream`, and `Analysis` in `Test Data` set the scope of the live sample. For the rolling windows used during autonomous assessments, see [Candle windows](/cortiq-public/trading-cycle/entities/data-packages/#candle-windows).
 
 When a session or backtest runs, inspect `Input checks and data requests` for what actually arrived at its cutoff. Successful configuration review and successful current delivery are separate checks. Required report coverage and expiry still apply, especially in historical replay.
 
