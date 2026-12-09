@@ -70,7 +70,7 @@ To set one deadline across the package’s runs, choose the date and local time 
 
 **No expiry** uses the latest saved profile for all dates, including before it was saved. Use this mode for content that applies throughout the periods you replay. Saving or generating a new usable profile replaces the current profile for new backtests and live sessions. The package retains previous versions and completed replays retain the profile they used.
 
-For dated generation, the run's evidence cutoff limits the candle sample. Cortiq withholds the current Learning library when it generates a backdated focused profile because that library can include later research.
+For dated generation, the run's evidence cutoff limits the candle sample. Cortiq withholds the current Learning library when it generates a backdated profile because that library can include later research.
 
 ### Verify the result
 
