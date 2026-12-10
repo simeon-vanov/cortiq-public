@@ -70,18 +70,14 @@ Use the back arrow to return to the Playbook. Edits from the workspace opened in
 
 Each finished evaluation leaves a summary in the Playbook's Copilot chat. Reopen the chat to compare decisions across candles. If the evaluator kept waiting after a price level was crossed, ask which condition changed and where it came from.
 
-### Step through a Playbook replay on the chart
+### Move to the next trigger on the chart
 
-Use **Start replay** to follow a decision through subsequent triggers, simulated fills, and exits. Use **Evaluate candle** to inspect a single historical close.
+1. Select a historical candle and choose **Evaluate candle**. Cortiq evaluates the draft at that close, including any unsaved edits.
+2. Choose **Move to trigger**. The chart advances using the same one-minute candles and host rules as an autonomous backtest. The candle on the displayed timeframe forms as those minutes are processed. Simulated orders, fills, stops, targets and exits carry forward.
+3. Check the trigger reason, the local and UTC times, and the chart when it stops. Choose **Evaluate trigger** when you're ready for the model to assess that moment.
+4. Choose a decision under **AI cycles** to revisit it. Open **AI cycle dialogue** to see the recorded inputs and response. Review **Simulated position events** for fills, stops, targets and other changes between decisions.
 
-1. In **Evaluate on chart**, select a closed candle as the starting point. Check the historical feed, instrument, trading model, and any required packages.
-2. Set **Replay end** to a historical time after the selected close and choose **Start replay**. Cortiq captures the current Playbook rules, including unsaved edits, and pauses after the first AI decision.
-3. Choose **Evaluate next trigger** to continue. Cortiq processes the same one-minute candles and trigger rules as an autonomous backtest. The chart follows the replay as it advances through simulated fills, stops, targets, and exits until the next AI decision or the replay end.
-4. Choose a decision under **AI cycles** to see its trigger, time, and outcome. Expand **AI cycle dialogue** when available to inspect the model's inputs and response. Review **Simulated position events** to see what happened between decisions.
-
-Each decision uses the simulated orders and positions carried forward from earlier steps and the market data available at its trigger time. Changing the chart timeframe changes the display while the replay continues to use one-minute candles. Choose **Stop replay** to end the scenario and change its inputs for a new run.
-
-If the replay reaches the end of its available history before the next trigger, review the final status and the cycles that completed. If the feed cannot supply the required candles, check the selected feed and date range before starting again.
+If the available history ends first, Cortiq shows that no further trigger was reached and keeps the cycles you already evaluated. You can select a different closed candle to begin another scenario.
 
 ### Read compatibility and runtime status separately
 
