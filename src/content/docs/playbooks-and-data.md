@@ -62,6 +62,8 @@ On the current playbook’s detail page, use **Active** to change its availabili
 
 Ask Copilot to check a candle price or a time range on the selected feed. Give the date and time zone. Copilot can read additional completed candles through the selected close and distinguish them from the inputs used in the original evaluation. Select a later candle to ask about later data.
 
+To audit what the trading model saw, ask Copilot to review the inputs sent for an evaluation in the open workspace. It can read the captured system prompt, market and strategy data, and assessment schema for each round. It reports redacted text and omitted images when relevant.
+
 When you select a newer candle, the previous evaluation's cited price levels stay on the chart with their evaluation time until you evaluate the new candle.
 
 Use the back arrow to return to the Playbook. Edits from the workspace opened in **New Playbook** or **Edit Playbook** appear in that form. For a saved current version, choose **Save revision** to keep your evaluation edits as a new version. Historical versions support trying edits in the workspace.
