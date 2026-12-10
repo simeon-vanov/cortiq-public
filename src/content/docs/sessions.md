@@ -37,13 +37,13 @@ Before starting, configure an MT5 account and activate your license. For an Auto
 1. Open `Library` → `Sessions` and select `New Session`.
 2. Enter a name, choose the MT5 account, and select one instrument.
 3. Choose `Autonomous` or `Manual`.
-4. Optionally attach playbooks and a Data Access Policy. For Autonomous sessions, optionally select preparation, sentiment, and instrument profile packages for the chosen instrument.
+4. For Autonomous, choose **Instructions** or **Playbooks**. In Instructions, write what Cortiq should assess and select its data access policy and optional packages. In Playbooks, select one or more saved versions and review their inputs and windows.
 5. For Autonomous, choose an available `AI Model`. For Manual, enable `External MCP client` only when an outside client will control the session.
 6. Turn on `Virtual Mode` if you want simulated orders. It is off by default.
 7. Review trade approval, concurrent-trade limits, and the applicable risk settings, then create the session.
 8. Select `Start` and confirm that the status becomes `Running`.
 
-Playbooks and policies are optional in both session types. When attached rules depend on particular inputs, their compatibility and actual availability still have to pass the launch checks.
+Manual sessions can use saved playbooks and a data access policy as reference context.
 
 ### Follow autonomous trade ideas
 
@@ -105,15 +105,15 @@ Older sessions without a saved model display `Legacy default (see AI Providers)`
 
 A playbook's execution policy limits the market evidence the AI can retrieve. Cortiq checks the selected rules, policy, exact playbook version, indicator bindings, and required supporting reports together.
 
-If the selected playbooks share a saved policy, session setup offers that policy. You can choose an override. If their saved policies differ, select the policy this session will use.
+In Playbooks mode, expand a selected version to see its policy, Primary timeframe, packages, and next opening. To change one of those settings, save the playbook and select the updated version. Older saved sessions keep their original setup.
 
-A blocked start leaves the session stopped and shows the required correction. Open the playbook to review compatibility findings. During operation, `Input checks and data requests` explains required inputs, available evidence, and the next step. A compatible policy does not prove that a trading signal exists.
+A missing required package blocks discovery and new entries for its playbook. Other ready playbooks can keep assessing. If every selected playbook is blocked, the session shows the required corrections. During operation, open the playbook summary or decision details to inspect the available inputs.
 
 Preparation reports are generated under their own recipe and policy. Execution checks the resulting report's instrument, timing, certification, and expiry when the rules require it; it does not automatically recollect the preparation recipe's raw history.
 
 ### Understand trading windows
 
-Autonomous entry days, entry windows, and automatic-close offsets belong to the pinned playbook version. Times follow your configured local time zone.
+Entry days, windows, and automatic-close offsets follow each pinned playbook's time zone. Each playbook wakes at the start of its window and includes the resolved hours in the assessment. Use the playbook filter on the chart and Activity to inspect its decisions.
 
 When a playbook's entry window closes, the session stays `Running`. New entries for that playbook wait for eligibility to return; existing exposure can still be managed. A session's `End Date` is a separate lifetime boundary that can complete the session.
 

@@ -18,7 +18,7 @@ A backtest is a standalone replay for one MT5 account, one instrument, and one h
 
 Choose `Manual` when you want to reveal candles and place simulated trades yourself. Choose `Autonomous` when you want Cortiq to run AI assessments and execution decisions. Both modes allow you to start without a playbook.
 
-Autonomous replay requires a saved data access policy and an available AI model. Selected playbooks retain their order and pinned versions for the run. The policy controls the market data available to the AI; playbook requirements determine which preparation, sentiment, and instrument-profile inputs need coverage.
+Autonomous replay requires an available AI model. Choose **Instructions** to supply one data access policy and optional packages for the replay. Choose **Playbooks** to replay one or more pinned versions with their saved policies, packages, and windows.
 
 ## How it fits into Cortiq
 
@@ -49,34 +49,30 @@ In Autonomous setup, Cortiq shows missing or invalid **Required settings** for t
 
 Choosing an instrument creates a saved draft. Later setup changes save automatically, and the Backtests list lets you reopen the draft. Starting successfully replaces the draft with the run; a rejected start preserves it. Run acknowledgements must be selected again when needed.
 
-### 2. Choose the autonomous data policy
+### 2. Choose the autonomous inputs
 
-For Autonomous replay, Cortiq uses the selected playbooks' shared saved policy when they have one. To override it, expand `Use a different policy for this backtest` and select the policy name to open the picker. If there's no shared policy, select `Select policy`.
-
-Search the available policies, review their timeframes and indicators, then choose a policy and select `Apply Selection`. `Use playbook policy` restores the inherited selection when available. Resolve any confirmed compatibility or required-input blockers before starting.
+In **Playbooks**, expand a selected version to inspect its inputs. Each playbook wakes in its own window and receives its own assessment. To change its data policy or package bindings, save an updated version and select it in the draft. In **Instructions**, choose a run-level policy and the relevant packages. Saved older drafts retain their original settings.
 
 Manual replay doesn't require a data access policy, AI model, or artifact coverage.
 
 ### 3. Set the period and fill required coverage
 
-Enter `Start` and `End` under `Backtest period` in your computer's local time. Cortiq converts them to UTC for replay. The artifact coverage grid labels its dates and expected windows in UTC.
-
-For Autonomous replay, select preparation, sentiment, and instrument-profile packages for the chosen instrument. Required packages and uncovered required intervals block launch. Optional gaps don't block it. These requirements come from the playbooks, rather than per-run requirement switches.
+Enter `Start` and `End` under `Backtest period` in your computer's local time. In Playbooks mode, expand each playbook's coverage to see its packages and the eligible windows in its own time zone. Optional gaps leave the playbook eligible. If required gaps remain and another interval is covered, setup asks you to acknowledge the partial run.
 
 If your playbook requires preparation for the same New York cash session, select a [package set to New York cash session](/cortiq-public/trading-cycle/entities/preparation-packages/#prepare-for-the-new-york-cash-session). The coverage grid checks the report's target session as well as its validity interval.
 
 The grid uses the selected account's recorded historical trading dates. Dates without recorded bars are excluded, while weekends remain when that market traded. A history-read failure leaves coverage unready; Cortiq doesn't treat it as a market closure.
 
 1. Inspect each missing cell's reason and expected coverage window.
-2. Select a missing cell to queue that package and date, or select `Generate all missing`.
-3. Wait for the required cells to become covered before starting.
+2. Select a missing cell to queue that package and window, or select **Generate all missing** to check every playbook. A shared package and cutoff use one generation job.
+3. Review the covered windows and any required gaps before starting. The saved run retains the admitted coverage and output selections for resume.
 
 Select the same Preparation package you use for current reports. When a historical report has input warnings, open the report to see which evidence was unavailable at its cutoff. The report can still cover the required interval when it meets the playbook's preparation and validity checks. [Preparation packages](/cortiq-public/trading-cycle/entities/preparation-packages/#use-preparation-in-execution-and-backtests)
 
 Generation runs sequentially in the background, with a limit of 90 package/date cells per attempt. You can append other missing cells while it runs. Progress and completed dates survive navigation; after an app restart, an interrupted attempt needs an explicit retry. Completed work is retained, so retrying targets the remaining gaps.
 
 :::note
-Historical sentiment generation is currently unavailable. A missing required historical sentiment report remains a launch blocker; the generator doesn't substitute today's news. Future artifact dates cannot be generated either.
+Historical sentiment generation is currently unavailable. A missing required sentiment report leaves that playbook's historical window uncovered. Historical generation uses supported package recipes and evidence available at the cutoff.
 :::
 
 ### 4. Set capital, risk, and AI guidance

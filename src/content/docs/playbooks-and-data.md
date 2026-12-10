@@ -51,7 +51,11 @@ On the current playbook’s detail page, use **Active** to change its availabili
 1. Open or create a playbook in **My Playbooks**.
 2. Write the strategy rules and identify the required inputs.
 3. In **Execution policy**, select a saved policy or define the candle windows and indicator selections for this draft. Set exactly one timeframe to **Primary** and the remaining timeframes to **Secondary**.
-4. Select **Validate** and review the findings. **Save Playbook** saves the rules and policy together.
+4. Under **Inputs**, select the Preparation, Sentiment, and Instrument Profile packages the rules use. Mark required inputs as **Required**.
+5. Under **Schedule**, set the entry window in hours and minutes, the active days, and the time zone. Leave the hours empty for an all-day window. Use the optional first and last active dates to limit which days the playbook can open on.
+6. Select **Validate** and review the findings. **Save Playbook** pins the policy, package links, and schedule in the new version.
+
+On a saved version, select **Generate Artifacts** to generate all its enabled linked packages in one request. Open the package to change its generation skills, recipe, or data policy. Each package reports its own outcome.
 
 ### Evaluate a Playbook on a historical candle
 
