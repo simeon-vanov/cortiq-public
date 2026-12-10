@@ -70,6 +70,19 @@ Use the back arrow to return to the Playbook. Edits from the workspace opened in
 
 Each finished evaluation leaves a summary in the Playbook's Copilot chat. Reopen the chat to compare decisions across candles. If the evaluator kept waiting after a price level was crossed, ask which condition changed and where it came from.
 
+### Step through a Playbook replay on the chart
+
+Use **Start replay** to follow a decision through subsequent triggers, simulated fills, and exits. Use **Evaluate candle** to inspect a single historical close.
+
+1. In **Evaluate on chart**, select a closed candle as the starting point. Check the historical feed, instrument, trading model, and any required packages.
+2. Set **Replay end** to a historical time after the selected close and choose **Start replay**. Cortiq captures the current Playbook rules, including unsaved edits, and pauses after the first AI decision.
+3. Choose **Evaluate next trigger** to continue. Cortiq processes the same one-minute candles and trigger rules as an autonomous backtest. The chart follows the replay as it advances through simulated fills, stops, targets, and exits until the next AI decision or the replay end.
+4. Choose a decision under **AI cycles** to see its trigger, time, and outcome. Expand **AI cycle dialogue** when available to inspect the model's inputs and response. Review **Simulated position events** to see what happened between decisions.
+
+Each decision uses the simulated orders and positions carried forward from earlier steps and the market data available at its trigger time. Changing the chart timeframe changes the display while the replay continues to use one-minute candles. Choose **Stop replay** to end the scenario and change its inputs for a new run.
+
+If the replay reaches the end of its available history before the next trigger, review the final status and the cycles that completed. If the feed cannot supply the required candles, check the selected feed and date range before starting again.
+
 ### Read compatibility and runtime status separately
 
 **Validate** checks the rules against the selected policy. Opening a playbook reads a matching saved result. A fresh AI compatibility review can use provider allowance.
