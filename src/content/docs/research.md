@@ -96,7 +96,7 @@ For a setup that forms before a later trigger, check where each lookback ends. F
 
    If a check needs clearer comparison groups, ask Copilot to identify which group contains the setup and which group provides the baseline. Review the revised question before checking again.
 
-5. Select **Review study**. Inspect the exact questions, evidence basis, primary input, session clocks, and any enabled comparison policy.
+5. Select **Review study**. Inspect the exact questions, evidence basis, primary input, session clocks, and any enabled comparison policy. For a clock-window measurement, check its time zone, opening-price reference and closing cutoff.
 6. Select **Approve and start research** yourself. Confirm that the result page shows the queued, running, or completed saved-evidence study.
 
 For a new occurrence search, Cortiq checks that each question can record the groups requested for its comparison. For example, a study comparing oscillator stretch with ordinary pullbacks might also keep an `Unknown` group for incomplete history. If a question definition leaves out a required group, Cortiq identifies the gap during preparation so the AI can correct the question and check it again before launch.
@@ -105,7 +105,7 @@ In the results, check which groups had measured examples at the same horizon. A 
 
 For a standalone study, choose **Approve and start research** after checking the measurements. **Suggest next research** prepares a recommendation. Choose **Prepare research file** to reuse a suitable file or build one in the background. Cortiq checks the saved preview and posts the outcome to the same Copilot chat. Review the reported coverage and columns before starting a study separately.
 
-For a study assigned to a Task, Cortiq follows the Task's approved limits. With automatic approval, Cortiq queues the checked study when it can run. With **Ask before each research run**, open the checked draft from the Task's **Needs you** section and choose **Approve for Task**.
+For a study assigned to a Task, Cortiq follows the Task's approved limits. With automatic approval, Cortiq can queue a checked study as **Exploratory** when it has a usable method and coverage of the original request is still unverified. Review the saved method and the coverage notice before using these results. An exploratory result requires verified evidence before it can support a Learning. With **Ask before each research run**, open the checked draft from the Task's **Needs you** section and choose **Approve for Task**.
 
 ### Save a draft for later
 
@@ -124,6 +124,8 @@ Choose the evidence basis deliberately. Re-reading saved measurements does not f
 The question plan separates the target, planned questions, answered questions, unavailable questions, failures, and pending work. A measured question isn't counted as answered until its AI answer passes validation. Each question has a separate AI context, and successful saved answers survive a failure in another question. A final synthesis combines the available answers.
 
 The AI writes a detector for each question. It reads the saved bars in time order and marks when the setup becomes recognizable. It also labels the event with the groups needed for comparison, such as a stretched or ordinary pullback. Cortiq then calculates the later price changes from the saved bars. You can inspect the detector under **Method & audit**.
+
+Cortiq reviews large evidence in batches under the same saved question. A clock-window response uses the opening price and the completed slots in the selected named window. A missing slot leaves the window's result unavailable. A missing history dependency can leave an individual setup field in its declared `Unknown` group while other supported measurements remain available.
 
 When a reviewer flags a setup, Cortiq checks its cited code or saved example against that question’s saved rules. When several questions each measure one group, their results together answer the study’s comparison. A confirmed code error goes back to the AI with the complete script and the failing example. If a question omits a group it was assigned, the repair needs a checked revision to that question. If the problem is in the input, the repair targets the affected file.
 
