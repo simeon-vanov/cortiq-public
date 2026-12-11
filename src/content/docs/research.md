@@ -82,7 +82,7 @@ For a study using prior-day levels, check whether the question means the previou
 
 For a setup that forms before a later trigger, check where each lookback ends. For example, a retest can use trend measurements from before formation and record an interrupted search as unavailable when the question calls for that outcome.
 
-For a named-session study, check where required coverage starts. A session beginning at 09:30 New York time can be complete even if an earlier candle is missing. If the study also uses premarket history, the setup field that uses it can record a separate missing-data category such as `Incomplete`. A comparison restricted to whole sessions can classify session coverage only after the cutoff.
+Ordinary setup measurements use the candles the broker provided. A gap does not by itself invalidate the setup. If your question requires every slot or the very next scheduled candle, choose an exact measurement. Its missing slots matter to that measurement. For a named-session study, check where coverage starts. A gap before the session opening only affects a calculation that uses the earlier candles.
 
 ### Review questions and approve the study
 
@@ -124,6 +124,8 @@ Choose the evidence basis deliberately. Re-reading saved measurements does not f
 ## Follow progress and recover interrupted work
 
 The question plan separates the target, planned questions, answered questions, unavailable questions, failures, and pending work. A measured question isn't counted as answered until its AI answer passes validation. Each question has a separate AI context, and successful saved answers survive a failure in another question. A final synthesis combines the available answers.
+
+While a standalone study is checking a new detector, Cortiq can give the AI the failed check, try a different script and verify it again. It continues while the repair produces new work to check. Each script still runs under the same evidence and execution checks. A Task can also prepare a replacement file or revise failed measurements within its existing mandate. Completed questions stay available while the affected questions recover.
 
 The AI writes a detector for each question. It reads the saved bars in time order and marks when the setup becomes recognizable. It also labels the event with the groups needed for comparison, such as a stretched or ordinary pullback. Cortiq then calculates the later price changes from the saved bars. You can inspect the detector under **Method & audit**.
 
