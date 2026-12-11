@@ -82,6 +82,8 @@ For a study using prior-day levels, check whether the question means the previou
 
 For a setup that forms before a later trigger, check where each lookback ends. For example, a retest can use trend measurements from before formation and record an interrupted search as unavailable when the question calls for that outcome.
 
+For a named-session study, check where required coverage starts. A session beginning at 09:30 New York time can be complete even if an earlier candle is missing. If the study also uses premarket history, the setup field that uses it can record a separate missing-data category such as `Incomplete`. A comparison restricted to whole sessions can classify session coverage only after the cutoff.
+
 ### Review questions and approve the study
 
 1. Open **Questions** and select **Discuss/change in Copilot**. Ask for the changes you need. Copilot saves the ordered questions to this draft; wait for **Draft saved** and inspect the updated wording.
