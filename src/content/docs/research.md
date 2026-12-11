@@ -166,7 +166,9 @@ Read each result at its stated bar window. The results show how many setups were
 
 In **Results**, open **Input label counts** to see how often each saved label appears in the frozen file during the study period. The table counts observed bars by file and column, including excluded setups that never reached the measured results. Blank cells have their own count. A label absent from a fully counted column has zero observed rows. The date bounds show which bars were available, and later price-response windows have their own counts.
 
-For a completed M5 question about a prior UTC date’s high or a frozen Asia low, open **Method & audit** and select **Day-level audit**. A no-touch date has verified coverage for the relevant window. The audit also shows dates with incomplete coverage, unavailable references, or zero bars. For frozen Asia ranges, check the cutoff and reference bar times in UTC and London time alongside the opening cohort.
+For a question with a checked edge coverage rule, open **Method & audit** and select **Day-level audit**. Each edge has its own counts and date rows. The audit shows the first verified interaction where one occurred. A **No touch** result requires a verified level and complete coverage through the search cutoff. **Unknown** identifies missing bars, incomplete coverage, or an unavailable reference. Price responses are measured separately from these day counts.
+
+The day audit also supports older M5 questions about a prior UTC date’s high or a frozen Asia low. For those Asia range questions, it shows the cutoff and reference bars in UTC and London time alongside the opening cohort.
 
 ### Understand the numbers
 
