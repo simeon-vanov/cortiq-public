@@ -146,6 +146,8 @@ When an unfinished Task needs more research retries, open **Budget and mandate �
 
 Choose **Review limits**, check the proposed changes, then choose **Save limits**. If the Task is paused, choose **Resume** when you're ready. Copilot revisits unresolved research that has room for another attempt and checks the repair before queuing it. Completed studies and earlier attempts stay in the Task history.
 
+For a stopped research Task, choose **Budget and mandate → Reopen with more retries**. Raise the limits and select **Save and reopen** after reviewing the changes. The same Task returns to **Paused** with its study history and run charges. Select **Resume** when you're ready to continue.
+
 After a Copilot turn makes no progress, Cortiq retries once if the Task stays **Running** and idle for two minutes with approved work pending. The **Journal** records the retry, which uses one Copilot turn from the Task’s budget. If the retry fails or also makes no progress, open **Needs you** to give Copilot direction.
 
 Task Copilot can inspect and reuse suitable managed research data. If a shared file needs changes, the Task can create its own file for the planned study within the approved dates. When a retry needs a file build, it can first prepare the linked draft, then build or repair its own file and collect the required earlier bars. The Task journal shows the build result. Copilot checks the preview and rechecks the study with the repaired inputs.
