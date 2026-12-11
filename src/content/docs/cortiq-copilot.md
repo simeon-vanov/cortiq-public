@@ -142,11 +142,11 @@ Check that **Planned work** has one research step per study. Use **Edit** if you
 
 The **Journal** shows milestones, questions, results, and failures. Expand **Copilot turn details** to see routine start and completion events.
 
-When an unfinished Task needs more research retries, open **Budget and mandate → Increase retry limits**. Set a higher **Total research retries**. For example, changing 2 to 5 after using both retries gives the Task three more. Raise **Attempts per step** if a study has used all its attempts, including its first run.
+To change an unfinished Task's numeric limits, open **Budget and mandate → Edit limits**. For research, you can increase or decrease planned runs, retries, follow-ups, and questions per run. You can also change limits such as Copilot turns, attempts per step, and simultaneous long-running steps. The form shows the limits that apply to the Task's approved work.
 
-Choose **Review limits**, check the proposed changes, then choose **Save limits**. If the Task is paused, choose **Resume** when you're ready. Copilot revisits unresolved research that has room for another attempt and checks the repair before queuing it. Completed studies and earlier attempts stay in the Task history.
+Choose **Review limits**, check the proposed changes and plan coverage, then choose **Save limits**. Used runs and turns remain charged. If the Task is paused, choose **Resume** when you're ready. Copilot revisits unresolved research that has room for another attempt and checks the repair before queuing it. Completed studies and earlier attempts stay in the Task history.
 
-For a stopped research Task, choose **Budget and mandate → Reopen with more retries**. Raise the limits and select **Save and reopen** after reviewing the changes. The same Task returns to **Paused** with its study history and run charges. Select **Resume** when you're ready to continue.
+For a stopped Task, choose **Budget and mandate → Edit limits and reopen**. Adjust the limits and select **Save and reopen** after reviewing the changes. The same Task returns to **Paused** with its study history and run charges. Select **Resume** when you're ready to continue.
 
 After a Copilot turn makes no progress, Cortiq retries once if the Task stays **Running** and idle for two minutes with approved work pending. The **Journal** records the retry, which uses one Copilot turn from the Task’s budget. If the retry fails or also makes no progress, open **Needs you** to give Copilot direction.
 
