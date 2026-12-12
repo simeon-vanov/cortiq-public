@@ -39,6 +39,22 @@ Use the composer model and thinking-effort selector to choose settings for subse
 
 Dedicated Review conversations use the configured Review model and verified maximum effort. Their saved scope and evidence tools remain pinned. See [Session review](/cortiq-public/session-review/) to prepare, start, or reopen one.
 
+### Look up information from a connection
+
+1. Open **Settings → General → Connections**. Choose **Add Open Market Journal** or **Add custom MCP server**.
+2. For Open Market Journal, create a personal access token in [Open Market Journal MCP settings](https://openmarketjournal.com/mcp). Paste it into the bearer token field. For a custom server, use its public HTTPS Streamable HTTP endpoint and the authentication supplied by the server.
+3. Select **Test and discover** to review the available tools. Choose the lookups you want this connection to offer, then select **Save reviewed tools**.
+4. Open an ordinary Copilot chat with a supported AI connection. Select **Connections** beside **Skills** and choose the tools for this chat.
+5. Ask for the information you need. For example, ask Open Market Journal for Daily Context on a specific trading date. Read the endpoint and complete arguments on the approval card before selecting **Allow once**.
+
+The connected server receives the approved arguments. Your selected AI provider receives the returned excerpt. Credentials are stored on this Windows device. A local subscription adapter can still send the excerpt to its underlying AI provider. Check **External sources** in the chat for retrieval dates, available citations, and lookup outcomes.
+
+Custom servers can use no authentication, a bearer token, a named API key header, or OAuth with a registered public client and loopback callback. Use fixed URL parameters only for public values such as a region. Enter secrets in the credential or custom header fields. Open Market Journal uses its personal access token option in Cortiq.
+
+Connections are attached to a specific chat. Skills and page context cannot attach them. Dedicated Review, preparation, replay, and automated workflows do not offer these lookups. A change to the AI connection may require permission to share existing chat history. You can start a fresh chat if you want to keep those excerpts with the original provider.
+
+To pause a connection, select **Disable** in Settings. To clear its local credentials, select **Disconnect**. For a bearer token, you can also revoke the token on the service that issued it. Detaching or removing a connection does not remove citations already saved in a chat or recall data already sent.
+
 ### Keep the chat on the right context
 
 When you navigate away from a started chat's context, Copilot names the current page and the chat's original context. The composer waits for your choice:
