@@ -117,6 +117,8 @@ The page-header `Pause` stops the whole run and disables stepping and trading. `
 
 Chart drawings and the selected timeframe are saved with the run. Manual replay Copilot uses the revealed replay context and simulated book; its tools don't place live orders.
 
+Copilot can carry earlier analysis forward as you step through the same replay. After a rewind, the transcript still shows the original replies. New answers use analysis from the retained replay path. Use [candle selection](/cortiq-public/cortiq-copilot/#analyse-candles-in-manual-replay) to inspect an earlier close while keeping the cursor in place.
+
 ### 6. Monitor autonomous replay and recover interruptions
 
 After you start or resume an autonomous backtest, **Preparing replay** appears above the chart while Cortiq checks historical data and sets up the replay.
@@ -140,6 +142,8 @@ After an app restart, interrupted runs with valid saved checkpoints return as `P
 Provider rate limits and some bounded recovery conditions also pause autonomous replay with a reason. Inspect that reason before choosing `Resume` or `Retry and resume`. Open simulated positions remain in the saved recovery state; Cortiq doesn't infer when your provider's allowance resets.
 
 The default Autonomous replay assessment can weigh the case for a different action using the historical evidence available at the replay cutoff. When reviewing a decision, check what would have changed the action at that moment. The later outcome belongs to the replay results.
+
+For a fixed stop and objective, the assessment can use the qualifying range of entry prices at the captured spread. Check that range when a plan calls for another close or a pullback. The approved entry conditions and simulated execution checks still apply.
 
 ## Verify the result
 

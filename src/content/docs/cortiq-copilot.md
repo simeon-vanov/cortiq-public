@@ -192,6 +192,14 @@ For saved trading history, ask for a concrete period and comparison, such as “
 
 In a live chat, paste a public URL and ask Copilot to read it. For market data, ask for the source's observation date as well as the value. Historical replay uses evidence bounded by the replay time.
 
+### Analyse candles in Manual replay
+
+Select **Mark candles for Copilot** in the replay chart, then select a completed candle to add it to the composer. The draft shows the candle's UTC opening time and the chart's local time. Send the message when you're ready.
+
+An earlier candle uses the evidence available by its close. Your replay stays where it is. Chart changes and simulated orders are unavailable during that inspection. Return to the current view for those actions and to continue the active plan.
+
+Add several candles to inspect each at its own close. Start the message with `/compare-candles` to see how those readings changed through the latest selected close. If the replay view moved while you were drafting, clear the selection and add the candles from the current view.
+
 ### Request an independent debate
 
 Start your message with `/debate` and a question, such as `/debate What supports entering now, and what supports waiting?` Copilot sends the same captured evidence to two separate analyses and uses a third model call to compare their conclusions. The result is advisory. If a stage fails, Copilot shows that the debate is incomplete.
