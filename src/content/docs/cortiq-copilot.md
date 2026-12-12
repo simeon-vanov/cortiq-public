@@ -42,7 +42,7 @@ Dedicated Review conversations use the configured Review model and verified maxi
 ### Look up information from a connection
 
 1. Open **Settings → General → Connections**. Choose **Add Open Market Journal** or **Add custom MCP server**.
-2. For Open Market Journal, create a personal access token in [Open Market Journal MCP settings](https://openmarketjournal.com/mcp). Paste it into the bearer token field. For a custom server, use its public HTTPS Streamable HTTP endpoint and the authentication supplied by the server.
+2. For Open Market Journal, create a personal access token in [Open Market Journal MCP access](https://openmarketjournal.com/puzzles/profile/mcp). Paste it into the bearer token field. For a custom server, use its public HTTPS Streamable HTTP endpoint and the authentication supplied by the server.
 3. Select **Test and discover** to review the available tools. Choose the lookups you want this connection to offer, then select **Save reviewed tools**.
 4. Open an ordinary Copilot chat with a supported AI connection. Select **Connections** beside **Skills** and choose the tools for this chat.
 5. Ask for the information you need. For example, ask Open Market Journal for Daily Context on a specific trading date. Read the endpoint and complete arguments on the approval card before selecting **Allow once**.
