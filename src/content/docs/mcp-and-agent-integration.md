@@ -128,6 +128,8 @@ Authoring follows the same compatibility rules as the app. A generated policy is
 
 Copilot can edit a saved Playbook creation draft from any page. An MCP client can find the draft with `list_playbook_drafts`, read its current fields and revision with `get_playbook_draft`, then save the requested fields with `update_playbook_draft`. If the revision has changed, read the draft again and review the new content before retrying. The result remains an editable draft in **My Playbooks**.
 
+`get_knowledge_run_status` shows the original goal, the current request, and the saved evidence for each research requirement. When a requirement has more proof, call the tool again for the same run with its `id` as `goalRequirementId`, its `nextEvidenceOffset` as `goalEvidenceOffset`, and its `evidenceSha256` as `goalEvidenceSha256`. If the page has expired, read the first page again.
+
 Historical sentiment generation is unavailable. A backdated request cannot use today's web research as evidence for a past session. Preparation and profile history have different generation contracts; do not treat all supporting artifacts as interchangeable.
 
 ### Keep notes
