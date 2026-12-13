@@ -88,7 +88,9 @@ Ordinary setup measurements use the candles the broker provided. A gap does not 
 
 1. Open **Questions** and select **Discuss/change in Copilot**. Ask for the changes you need. Copilot saves the ordered questions to this draft; wait for **Draft saved** and inspect the updated wording.
 2. Expand **How it will be answered** for each question. Check its population, windows, measurements, and treatment of missing data.
-3. Select **Complete preparation in Copilot**. Cortiq checks the measurements Copilot defines against the selected files or saved evidence. This check doesn't run discovery or outcome measurements, or call a separate Research AI.
+3. Select **Complete preparation in Copilot**. Cortiq checks the measurements Copilot defines against the selected files or saved evidence. A method repair can receive an independent review before research starts.
+
+   If preparation was interrupted before questions appeared in the draft, select **Complete preparation in Copilot** again. Copilot can recheck the saved preparation and tell you which inputs it still needs.
 
    If a selected file needs a missing column or earlier bars, Copilot can identify the affected file and the history needed for that question. In a research chat it asks whether to fix the selected file or prepare a separate file, unless you've already chosen. Extra bars provide reference history before the scoring period.
 
