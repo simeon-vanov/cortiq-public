@@ -80,6 +80,10 @@ An unknown historical record identity and missing content are different limitati
 
 Open an admitted Observation to inspect its instrument and supporting proof. Repeated captures of the same event aren't independent evidence. Discuss proposed rule changes and save them through the relevant editor.
 
+### Inspect a confirmation timing study
+
+In a session or backtest review, open **Confirmation timing study** and enter the receipt from the original Research run. The review accepts studies for the same instrument through its saved cutoff. Use the paired outcomes to discuss the trade-off between earlier entries and additional confirmation.
+
 ## Verify the review
 
 Reopen the review and confirm that its scope, cutoff, saved conversation, and draft or publication remain available. Inspect the saved coverage and limitations with the assessment.

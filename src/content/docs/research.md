@@ -226,6 +226,14 @@ To change the question, files, or period, use `Start follow-up research`. The sa
 
 A **Current** Topic Learning offers **Draft Playbook**. Save a numbered version, then use **Research this strategy** on that Playbook to compare execution candidates. Research uses the complete archived population and verified original evidence, with one original input and a current causal execution file. Selected changed rules become a new version before later untouched Validation. Its proof belongs to that exact saved version; explicit validation publication remains separate. See [Testing a saved version](/cortiq-public/instrument-hub/#test-the-selected-saved-version) for the current limits.
 
+## Compare confirmation timing
+
+Open the completed Topic Research run that produced your saved Learning. Ask Copilot to compare timing, such as entering at the original setup versus waiting for a qualifying close or retest. Use a current managed file that reproduces the original research population. The comparison uses the original exposed period and applies the same order terms, protection, targets, and costs across the timing variants.
+
+Open **Confirmation timing study** and enter the saved study receipt. Compare the simulated fills, paired outcomes, avoided losses, and missed winners. **Unknown** includes setups for which a completed candle or an outcome is unavailable. Copilot can read the retained pairs by variant.
+
+To keep a result, ask Copilot to attach the study and chosen variant to a Learning draft for the original candidate. Review the Primary evidence and the attached timing result, then use **Save Learning**.
+
 ## Save a Learning
 
 Topic completion retains research evidence without automatically publishing Observations or a Learning. A Learning is a reviewed, plain-language conclusion backed by the saved measurements.
