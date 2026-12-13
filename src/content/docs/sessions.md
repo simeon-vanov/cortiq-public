@@ -69,6 +69,11 @@ An idea can cite an earlier completed candle as setup evidence. Cortiq checks
 the exact candle in the cited chart data. Any pending entry conditions still
 have to be met.
 
+An idea waiting for a pullback can stay active while the session reassesses a
+material move outside its plan. Cortiq checks exact market conditions locally
+and uses a fresh assessment when the evidence can change a decision. A resumed
+session or replay keeps its saved scheduling rules.
+
 The session agent can set the first watch for an instruction-led idea.
 If it leaves the first watch open, the idea gets one initial assessment.
 Later matching watches wake the idea that owns them. A close-based
@@ -77,6 +82,11 @@ expiry, whichever comes first. A submitted pending order follows its
 own expiry and cancellation rules.
 
 Open **Ideas** in the session and choose a trading day to see recorded ideas and what happened to them. Select an idea to review the playbook version, the setup evidence, the remaining conditions and any linked trade or decision. Earlier records can show the session's playbook sources when the exact selection was unavailable.
+
+When an assessment saved its alternatives, **Entry routes considered** shows
+the route selected, the reason and any next decision or expiry it recorded.
+If price touched the objective first, the detail shows that observation and
+whether earlier entry eligibility is unverified.
 
 Open **Decision Details** for a discovery assessment to see the setups the AI considered and its recorded reasoning. **Discovery result** shows how many Trade Ideas the assessment created when that outcome is available. An assessment can create a watch for another market check and still end with zero Trade Ideas.
 
