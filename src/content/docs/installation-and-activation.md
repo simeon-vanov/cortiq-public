@@ -78,6 +78,12 @@ Prop-firm evaluation accounts run on the broker's demo server. They still need a
 
 Cortiq checks the public release feed and downloads available updates in the background. A staged update waits for you to select `Update to <version>` in the top bar. Applying it restarts Cortiq and requires a safe window with no active session or open trade. Downloading an update does not apply it automatically.
 
+## If Cortiq cannot open a pre-release database
+
+The startup message shows the database path. To keep the history from that install, close Cortiq and disconnect any MCP clients that use the database. Keep a backup of the database together with any matching `-wal` and `-shm` files. Use the pre-release build that last opened the database to recover your history from a copy.
+
+To start fresh, keep that backup and move the original database and its matching files out of the data folder before reopening Cortiq. The app creates an empty database. You can then activate your license and set up your connections.
+
 ## Reference
 
 | Field | Where | Notes |
