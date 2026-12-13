@@ -83,6 +83,17 @@ Each finished evaluation leaves a summary in the Playbook's Copilot chat. Reopen
 
 If the available history ends first, Cortiq shows that no further trigger was reached and keeps the cycles you already evaluated. You can select a different closed candle to begin another scenario.
 
+### Try a rule change during replay
+
+Ask Copilot to change the working copy. For example, “Remove the second confirmation from the entry rule. Leave the stop and target rules unchanged.” Editing alone leaves the replay paused.
+
+- Choose **Reassess here** to test the revised rules at the current chart time. You can also ask Copilot to reassess here.
+- Once the chart has advanced, choose **Restart from first candle** to test the revised rules from your original selection. Step through the new triggers to see how the sequence changes.
+
+Both choices end the previous simulation, start with an empty simulated account and use trading model capacity for one assessment. The saved Playbook stays unchanged until you save a revision.
+
+Expand **Earlier draft at this close** to compare decisions when a previous draft was evaluated at the same time on this feed and instrument. Earlier positions, orders or settings may also have influenced the outcome. Selecting an earlier **AI cycle** only changes what you inspect. The chart time stays in place.
+
 ### Read compatibility and runtime status separately
 
 **Validate** checks the rules against the selected policy. Opening a playbook reads a matching saved result. A fresh AI compatibility review can use provider allowance.
