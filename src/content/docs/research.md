@@ -115,6 +115,8 @@ Select **Save for later** and reopen the draft from **Research drafts** on the i
 
 If another view has changed the draft, select **Review conflicting edits**, compare the saved and local versions, then choose **Reload saved plan** or **Save my edits**. Failed reads keep your local edits. An approved study retains its exact plan; use a follow-up or rerun for further changes.
 
+If Cortiq cannot verify the comparison or requirements in an older approved plan, select **Prepare corrected re-run**. Cortiq opens a new draft with the original questions. Check the measurements and approve the new plan before starting.
+
 ### Build on an earlier study
 
 From a saved result, open a follow-up draft. **Build on an earlier question** selects the question to explore, or **Original research intent** keeps the broader focus. The source study remains linked context.
