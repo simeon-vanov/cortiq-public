@@ -188,6 +188,8 @@ Statistics use the complete eligible measured population. Browsable examples are
 
 For a question that asks how many events occurred, Cortiq can verify the count once it checks the full scan interval and each event's recognition time. A recognized event still counts if its later price response is unavailable. A scan with incomplete coverage leaves the exact count unavailable.
 
+**Partially answered** means this study verified part of its goal. Open **Results** to see which requirements have evidence and which still need work. The study can keep a verified count even when every later price response is unavailable.
+
 Distributions retain extreme values in labeled tails. A small number of examples or a concentrated central chart doesn't establish that unusual outcomes are absent. Older studies retain their saved measurements and show unavailable fields where newer evidence wasn't recorded.
 
 ### Read the stop and target verdict
