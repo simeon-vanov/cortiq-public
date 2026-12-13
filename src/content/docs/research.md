@@ -137,6 +137,8 @@ The question plan separates the target, planned questions, answered questions, u
 
 While a standalone study is checking a new detector, Cortiq can give the AI the failed check, try a different script and verify it again. It continues while the repair produces new work to check. Each script still runs under the same evidence and execution checks. A Task can also prepare a replacement file or revise failed measurements within its existing mandate. Completed questions stay available while the affected questions recover.
 
+When a Task uses all three detector rewrites for a question, the checked rejection and its evidence stay visible. The same run skips another rehearsal or scan of the rejected detector. A checked linked draft can continue the question within the Task's remaining limits.
+
 The AI writes a detector for each question. It reads the saved bars in time order and marks when the setup becomes recognizable. It also labels the event with the groups needed for comparison, such as a stretched or ordinary pullback. Cortiq then calculates the later price changes from the saved bars. You can inspect the detector under **Method & audit**.
 
 Cortiq reviews large evidence in batches under the same saved question. A clock-window response uses the opening price and the completed slots in the selected named window. A missing slot leaves the window's result unavailable. A missing history dependency can leave an individual setup field in its declared `Unknown` group while other supported measurements remain available.
