@@ -105,6 +105,8 @@ Ordinary setup measurements use the candles the broker provided. A gap does not 
 
 For a new occurrence search, Cortiq checks that each question can record the groups requested for its comparison. For example, a study comparing oscillator stretch with ordinary pullbacks might also keep an `Unknown` group for incomplete history. If a question definition leaves out a required group, Cortiq identifies the gap during preparation so the AI can correct the question and check it again before launch.
 
+If the AI names a column missing from a selected file, Cortiq sends the file and column back for correction during preparation. If the repair repeats the same gap, Cortiq shows which input is still needed.
+
 In the results, check which groups had measured examples at the same horizon. A stretch-versus-ordinary comparison needs both stretch and ordinary examples. An `Unknown` label records incomplete history and can have zero examples. Cortiq records absent groups and shows when the sample supports only part of the requested comparison. Overall price measurements can remain available even if a group breakdown could not be verified. A completed scan that verified zero eligible setups is a valid result.
 
 For a standalone study, choose **Approve and start research** after checking the measurements. **Suggest next research** prepares a recommendation. Choose **Prepare research file** to reuse a suitable file or build one in the background. Cortiq checks the saved preview and posts the outcome to the same Copilot chat. Review the reported coverage and columns before starting a study separately.
