@@ -186,6 +186,8 @@ Newer price-path studies also retain movement before each first extreme and the 
 
 Statistics use the complete eligible measured population. Browsable examples are a bounded selection, and missing outcome windows stay separate from measured responses. Counts across questions can overlap; adding them doesn't produce a count of independent trades. Review categorical groups and time-period variation alongside the pooled result.
 
+For a question that asks how many events occurred, Cortiq can verify the count once it checks the full scan interval and each event's recognition time. A recognized event still counts if its later price response is unavailable. A scan with incomplete coverage leaves the exact count unavailable.
+
 Distributions retain extreme values in labeled tails. A small number of examples or a concentrated central chart doesn't establish that unusual outcomes are absent. Older studies retain their saved measurements and show unavailable fields where newer evidence wasn't recorded.
 
 ### Read the stop and target verdict
