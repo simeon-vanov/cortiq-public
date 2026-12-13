@@ -170,6 +170,8 @@ Completed Topic studies open on `Results`; other execution states open on `Resea
 
 Read each result at its stated bar window. The results show how many setups were measured and give the saved reasons for unavailable outcomes. An additional window measured on the same setups appears as an exploratory result. If a question could not run, the failure explains what blocked it. Expand **Technical details** for the saved error.
 
+When a linked study uses a different date range or session setup, open it from **Research map** to read its own results. The goal summary carries verified answers forward from linked studies with the same scope. A missing saved date range leaves the linked answer unavailable.
+
 In **Results**, open **Input label counts** to see how often each saved label appears in the frozen file during the study period. The table counts observed bars by file and column, including excluded setups that never reached the measured results. Blank cells have their own count. A label absent from a fully counted column has zero observed rows. The date bounds show which bars were available, and later price-response windows have their own counts.
 
 For a question with a checked edge coverage rule, open **Method & audit** and select **Day-level audit**. Each edge has its own counts and date rows. The audit shows the first verified interaction where one occurred. A **No touch** result requires a verified level and complete coverage through the search cutoff. **Unknown** identifies missing bars, incomplete coverage, or an unavailable reference. Price responses are measured separately from these day counts.
