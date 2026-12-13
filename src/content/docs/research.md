@@ -178,7 +178,7 @@ Completed Topic studies open on `Results`; other execution states open on `Resea
 
 Read each result at its stated bar window. The results show how many setups were measured and give the saved reasons for unavailable outcomes. An additional window measured on the same setups appears as an exploratory result. If a question could not run, the failure explains what blocked it. Expand **Technical details** for the saved error.
 
-When a linked study uses a different date range or session setup, open it from **Research map** to read its own results. The goal summary carries verified answers forward from linked studies with the same scope. A missing saved date range leaves the linked answer unavailable.
+When a linked study uses a different date range or session setup, open it from **Research map** to read its own results. The goal summary carries an answer forward only when Cortiq can confirm that the study belongs to the same goal and covers the same scope. If the saved date range or the evidence linking the study to the goal is missing, that answer stays unavailable. Other verified answers remain visible.
 
 In **Results**, open **Input label counts** to see how often each saved label appears in the frozen file during the study period. The table counts observed bars by file and column, including excluded setups that never reached the measured results. Blank cells have their own count. A label absent from a fully counted column has zero observed rows. The date bounds show which bars were available, and later price-response windows have their own counts.
 
