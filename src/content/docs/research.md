@@ -109,6 +109,8 @@ If the AI names a column missing from a selected file, Cortiq sends the file and
 
 A re-run can also correct a saved question when a rebuilt file loses a column. Cortiq holds the other questions and the saved measurement settings in place while checking the correction. Review and approve the updated draft before starting.
 
+If Cortiq checks and rejects a correction in a standalone goal-driven draft, a new check can try to repair another requirement. The rejected requirement still shows as unresolved. An unconfirmed correction stays pending.
+
 In the results, check which groups had measured examples at the same horizon. A stretch-versus-ordinary comparison needs both stretch and ordinary examples. An `Unknown` label records incomplete history and can have zero examples. Cortiq records absent groups and shows when the sample supports only part of the requested comparison. Overall price measurements can remain available even if a group breakdown could not be verified. A completed scan that verified zero eligible setups is a valid result.
 
 For a standalone study, choose **Approve and start research** after checking the measurements. **Suggest next research** prepares a recommendation. Choose **Prepare research file** to reuse a suitable file or build one in the background. Cortiq checks the saved preview and posts the outcome to the same Copilot chat. Review the reported coverage and columns before starting a study separately.
