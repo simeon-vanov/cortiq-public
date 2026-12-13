@@ -117,6 +117,11 @@ The page-header `Pause` stops the whole run and disables stepping and trading. `
 
 Chart drawings and the selected timeframe are saved with the run. Manual replay Copilot uses the revealed replay context and simulated book; its tools don't place live orders.
 
+When a saved plan calls for an exact retest, Copilot checks a completed
+candle that opens and closes on the stated side and trades through the
+level. A close through that level and a later retest can be tracked as
+separate conditions.
+
 Copilot can carry earlier analysis forward as you step through the same replay. After a rewind, the transcript still shows the original replies. New answers use analysis from the retained replay path. Use [candle selection](/cortiq-public/cortiq-copilot/#analyse-candles-in-manual-replay) to inspect an earlier close while keeping the cursor in place.
 
 ### 6. Monitor autonomous replay and recover interruptions
