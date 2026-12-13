@@ -133,6 +133,8 @@ Cortiq reviews large evidence in batches under the same saved question. A clock-
 
 When a reviewer flags a setup, Cortiq checks its cited code or saved example against that question’s saved rules. When several questions each measure one group, their results together answer the study’s comparison. A confirmed code error goes back to the AI with the complete script and the failing example. If a question omits a group it was assigned, the repair needs a checked revision to that question. If the problem is in the input, the repair targets the affected file.
 
+If the detector review needs a checked example and the question offers **Open correction draft**, you can check built-in rules for that question using the original frozen data. Approve the replacement before it runs. The other answers stay with the original study. Questions that still require a detector need checked examples before another scan.
+
 For Topic and Gather research, use the action that matches the work you want to preserve:
 
 | Action | Effect |
