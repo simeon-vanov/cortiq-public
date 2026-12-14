@@ -115,6 +115,12 @@ In the results, check which groups had measured examples at the same horizon. A 
 
 For a standalone study, choose **Approve and start research** after checking the measurements. **Suggest next research** prepares a recommendation. Choose **Prepare research file** to reuse a suitable file or build one in the background. Cortiq checks the saved preview and posts the outcome to the same Copilot chat. Review the reported coverage and columns before starting a study separately.
 
+You can also use a standalone MCP client with the desktop running. Read `get_research_guidance` for the same research instructions Copilot uses when planning questions and measurements. Check the managed data preview and use `research_a_topic` to save a new draft, or `get_research_draft` to review an existing one.
+
+With `CORTIQ_MCP_ALLOW_RESEARCH_STARTS=1` on that connection, you can ask the configured Research AI to review the saved questions through `prepare_research_questions`. This can use paid model capacity. Read the draft again to see the questions and measurements. If you need to interrupt preparation, use `stop_research_question_check` with the current draft ID, revision and operation ID.
+
+Preparation leaves the study unstarted. After you review and approve the plan, use `start_research_draft` with its exact saved revision. Follow the returned run ID with `get_knowledge_run_status` and inspect the evidence with `read_topic_research`.
+
 For a study assigned to a Task, Cortiq follows the Task's approved limits. With automatic approval, Cortiq can queue a checked study as **Exploratory** when it has a usable method and coverage of the original request is still unverified. Review the saved method and the coverage notice before using these results. An exploratory result requires verified evidence before it can support a Learning. With **Ask before each research run**, open the checked draft from the Task's **Needs you** section and choose **Approve for Task**.
 
 ### Save a draft for later
