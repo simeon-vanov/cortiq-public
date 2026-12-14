@@ -125,6 +125,10 @@ If you want to report the issue, ask Copilot to prepare a bug report from the re
 
 Ask Copilot to find Learnings relevant to a setup, compare findings, or browse your saved library. Search covers indexed Learnings across the library; a chart or session limits market knowledge to its instrument. Copilot can inspect the supporting sections and look for conflicting findings before applying a conclusion.
 
+When a saved Research Learning is too large to read in full, Copilot can use a compact version. It keeps the finding, setup, case counts, closing results, price movement, limits and open questions together. Ask which group and time window match your chart. A search result alone doesn't mean the AI used the Learning.
+
+To check the cost of waiting, ask how much movement remained **on the same cases** after confirmation. Two separate median returns don't answer that question. If the study didn't measure the difference for each case, treat it as an open question.
+
 For app questions, ask how to complete a task, such as “How do I pause a backtest?” Copilot searches the bundled official documentation and links to the relevant public page. Documentation explains the app; it doesn't provide market evidence.
 
 Indexing and semantic search run locally. Retrieved text is included in the request to your configured AI provider when Copilot uses it. An incomplete index or unavailable semantic search is reported, so an empty result doesn't prove your library contains no relevant finding.
