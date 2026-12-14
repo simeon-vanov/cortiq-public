@@ -83,6 +83,22 @@ Each finished evaluation leaves a summary in the Playbook's Copilot chat. Reopen
 
 If the available history ends first, Cortiq shows that no further trigger was reached and keeps the cycles you already evaluated. You can select a different closed candle to begin another scenario.
 
+For a watch that requires a close above or below a level, the chart shows the first price that qualifies at the feed's tick size. The original level stays in **Chart evidence**. For example, a reference at 3736.45 can require an M15 close of 3737.35 or higher after the volatility buffer. A forming candle can cross both prices without confirming the watch.
+
+The historical **Daily Volume Profile** combines closed M1 data across the broker day at your selected bin width. At the maximum setting of 256 bins, Cortiq can process a wide day in batches. Smaller custom limits still apply to the entire day. Missing minutes can leave a replay snapshot incomplete.
+
+### Step through a saved Playbook with MCP
+
+Keep the desktop running with the historical feed connected. A standalone MCP client can use `playbook_evaluation` for one separate simulation without opening the chart workspace. The saved rules and any open chart evaluation stay unchanged.
+
+1. Use `prepare` with a new evaluation ID, the Playbook ID and current version number, account ID, symbol, and the starting close and end time in UTC. Use completed minutes. Keep the ID to check progress.
+2. Use `start` with the returned step token. The desktop uses the saved data policy and the configured trading model.
+3. Poll `status` while the state is `Running`. When it becomes `Ready`, use `move` with the latest token. The cursor advances without a model call. The previous decision keeps its original time.
+4. At `TriggerReady`, use `evaluate` with the new token to assess that trigger. If a response is interrupted, check `status` before retrying.
+5. Use `stop` to end the simulation. The desktop also stops it after 30 minutes without a request. After a desktop restart, prepare a new simulation.
+
+Each `start` and `evaluate` requires your approval for real AI usage. The replay approximates price movement from one-minute candles and may omit unavailable broker charges. All orders are simulated.
+
 ### Try a rule change during replay
 
 Ask Copilot to change the working copy. For example, “Remove the second confirmation from the entry rule. Leave the stop and target rules unchanged.” Editing alone leaves the replay paused.
