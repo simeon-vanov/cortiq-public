@@ -85,6 +85,10 @@ If the available history ends first, Cortiq shows that no further trigger was re
 
 For a watch that requires a close above or below a level, the chart shows the first price that qualifies at the feed's tick size. The original level stays in **Chart evidence**. For example, a reference at 3736.45 can require an M15 close of 3737.35 or higher after the volatility buffer. A forming candle can cross both prices without confirming the watch.
 
+Before moving to the trigger, check what the model plans to do if the setup confirms and when it would pass. Cortiq asks the model to prepare permitted entries early and explain what waiting could cost. Your Playbook's required confirmations still apply.
+
+In **AI cycle dialogue**, look for `costOfWaiting` in the inputs. When levels and space allow, it compares the room to a nearby chart level now and at the first qualifying close. It holds the spread constant and includes a spread reserve. A pullback can leave more room. A later close farther along the move can leave less. The example level is only a possible obstacle. The actual close, fill price and trade costs can differ.
+
 The historical **Daily Volume Profile** combines closed M1 data across the broker day at your selected bin width. At the maximum setting of 256 bins, Cortiq can process a wide day in batches. Smaller custom limits still apply to the entire day. Missing minutes can leave a replay snapshot incomplete.
 
 ### Step through a saved Playbook with MCP
