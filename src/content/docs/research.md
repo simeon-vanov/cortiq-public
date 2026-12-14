@@ -121,6 +121,8 @@ With `CORTIQ_MCP_ALLOW_RESEARCH_STARTS=1` on that connection, you can ask the co
 
 Preparation leaves the study unstarted. After you review and approve the plan, use `start_research_draft` with its exact saved revision. Follow the returned run ID with `get_knowledge_run_status` and inspect the evidence with `read_topic_research`.
 
+Use `get_research_summary` for the overall answer and its limitations. A partial summary covers only the listed questions. Check each answer and its measurements with `get_research_candidate_evidence`. If a goal-driven study has a failed question eligible for correction, use `open_research_correction` on an opted-in connection with the run and candidate IDs. It opens a linked draft and preserves the original study. Review the replacement method before starting it.
+
 For a study assigned to a Task, Cortiq follows the Task's approved limits. With automatic approval, Cortiq can queue a checked study as **Exploratory** when it has a usable method and coverage of the original request is still unverified. Review the saved method and the coverage notice before using these results. An exploratory result requires verified evidence before it can support a Learning. With **Ask before each research run**, open the checked draft from the Task's **Needs you** section and choose **Approve for Task**.
 
 ### Save a draft for later
