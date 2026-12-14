@@ -127,13 +127,17 @@ Ask Copilot to find Learnings relevant to a setup, compare findings, or browse y
 
 When a saved Research Learning is too large to read in full, Copilot can use a compact version. It keeps the finding, setup, case counts, closing results, price movement, limits and open questions together. Ask which group and time window match your chart. A search result alone doesn't mean the AI used the Learning.
 
-To check the cost of waiting, ask how much movement remained **on the same cases** after confirmation. Two separate median returns don't answer that question. If the study didn't measure the difference for each case, treat it as an open question.
+To check the cost of waiting, ask Research to compare two candle closes **on the same cases**. For example, how much movement remained between the first and fourth closes? New studies measure each change relative to the original setup price before taking the median. Check how many cases had both closes, the spread of results, and what happened after a higher or lower first close. Two separate medians can't answer this question.
+
+When reviewing a Learning draft, check which questions the finding covers and which remain open. Save the Learning to make it available to sessions. A draft stays with its study.
 
 For app questions, ask how to complete a task, such as “How do I pause a backtest?” Copilot searches the bundled official documentation and links to the relevant public page. Documentation explains the app; it doesn't provide market evidence.
 
 Indexing and semantic search run locally. Retrieved text is included in the request to your configured AI provider when Copilot uses it. An incomplete index or unavailable semantic search is reported, so an empty result doesn't prove your library contains no relevant finding.
 
-In a backtest, Learning access follows the run's `Use Learnings` setting. Enabled runs use current general knowledge, including later research, while individual examples and outcomes respect replay time. See [backtest setup](/cortiq-public/backtesting/) before interpreting those results.
+In **Evaluate on chart**, **Use Learnings** starts on. Turn it off before starting a replay to assess the Playbook without library context. Standalone MCP evaluations can opt in with `selection.useLearnings`. Check the decision for which Learnings were supplied and which the AI cited.
+
+In a backtest, Learning access follows the run's `Use Learnings` setting. Enabled runs and chart evaluations use current general knowledge, including later research, while individual examples and outcomes respect replay time. See [backtest setup](/cortiq-public/backtesting/) before interpreting those results.
 
 ### Inspect a research study
 
