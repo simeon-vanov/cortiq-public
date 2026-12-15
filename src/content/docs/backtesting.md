@@ -93,10 +93,12 @@ Leave `Use Learnings` off when you want to evaluate decisions without your saved
 
 For Autonomous replay:
 
-1. Select the model and set `AI cycle cap`.
+1. Select the model and set `AI cycle cap`. To hold more than one trade on the instrument, turn on **Allow multiple concurrent trades** and set **Max concurrent trades** from 2 to 50.
 2. Select `Select skills` to attach enabled guidance for `Entry`, `Management`, or `Both`, then select `Apply skills`. Attachments are explicit; the actor does not search the global skill library.
 3. Add optional `Instructions` for strategy notes or special guidance. Cortiq retains these for assessments, later decisions, and resumed replay.
 4. Read the run summary and acknowledge the real-cost, candle-approximation, latency, SL-first, and historical-indicator warnings.
+
+The default is one trade. A pending order and an open position each use one slot across all playbooks. A fill keeps the same slot. A partial close also keeps it. Cancelling an order or closing a position in full frees the slot. The limit still applies when risk management is off. Risk rules and your playbook can restrict entries further. Resuming a run keeps its saved limit.
 
 Broker-cost warnings explain estimated results. They don't require a separate cost acknowledgement.
 
@@ -169,6 +171,8 @@ Use `start_backtest` with the MT5 account ID, symbol and UTC start and end times
 Replace the example IDs with your own. Use the saved version ID, which can differ from its display number. Playbooks mode uses each saved version's policy and packages. Omit the separate policy ID. For partial coverage, supply the reviewed fingerprint with `acceptPartialPlaybookCoverage` and `playbookCoverageFingerprint`.
 
 For an instructions-based replay, use `sourceMode` of `Instructions`, supply `instructions` and `dataAccessPolicyId`, and select any packages and skills. To pick a model, provide `aiProviderOverride`, `integrationTypeOverride` and `selectedModelOverride` together. For a replay you control in Cortiq, set `sessionType` to `Manual` and omit the source mode.
+
+Set `maxConcurrentTrades` to an integer from 1 to 50 for autonomous runs. Check the saved value with `get_backtest`. Manual runs use their existing order controls.
 
 By default, autonomous runs pause after 200 cycles. Choose 1 to 1,000. Learnings are off by default because current knowledge can include later information. Set `startingCapital` and `applyRiskManagement` to change the defaults of 10,000 and enabled. To reuse a saved risk setup, copy `riskConfigurationJson` from `get_backtest`. Omit it to load account defaults. Use a new idempotency key whenever you change settings.
 

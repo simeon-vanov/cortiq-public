@@ -39,6 +39,14 @@ To inspect the covered period first, open the lower **Review** tab. Select **Rev
 
 A rejected assessment with duplicate response fields can still appear in a backtest review. Open its decision details to see the recorded rejection. When the run passes on a setup, check which decisions the review examined and whether the reason came from a playbook rule, model judgment, or an order restriction.
 
+### Compare exits and pending entries
+
+For new autonomous backtests, ask Review how the original stop and target compared with a wider stop or a move to breakeven. When the data allows, Cortiq checks stops widened by 0.25, 0.5 and 1 ATR and moves to breakeven after price travels one or two times the initial risk. Each comparison uses the same initial price risk by adjusting the hypothetical size.
+
+For a pending order, Review can also check an immediate entry at the placement quote and whether price reached the target before the order filled. A target touch prompts reassessment under your saved rules. It does not automatically cancel an order.
+
+These estimates use up to four hours of one-minute candles from the decision, including candles after an actual exit. A missing quote, a gap or two levels touched in an unknown order can leave the outcome uncertain. The estimates exclude lot rounding, fees, swap, slippage and effects on other trades. Run a separate backtest to evaluate a different rule.
+
 ### Choose a session review scope
 
 1. Open the session's **Review** tab.
