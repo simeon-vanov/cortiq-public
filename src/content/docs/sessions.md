@@ -69,6 +69,8 @@ When an idea owns a pending order, Cortiq checks its saved cancellation conditio
 
 For discretionary entries, Cortiq can compare protection beyond nearby chart levels, recent volatility and the room to an opposing level after the spread allowance. These comparisons leave your stop and reward requirements in force. They add no minimum ATR distance.
 
+When a discretionary order needs another look, Cortiq can ask the model to reconsider the proposed bracket using the current quote and the first obstacle. A wider stop changes the reward-to-risk ratio and the size that would keep risk constant. If a pending entry qualifies for immediate execution under the existing rules, Review can show why the order type changed.
+
 An idea can cite an earlier completed candle as setup evidence. Cortiq checks
 the exact candle in the cited chart data. Any pending entry conditions still
 have to be met.

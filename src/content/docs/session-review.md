@@ -76,7 +76,9 @@ The wider-stop comparison keeps entry and target fixed and adds half an ATR to t
 
 Cancelled orders appear as unfilled and stay outside the win rate. Under **Waits and failed decisions**, check **Operational failures** for rejected assessments and management actions. Each needs its own assessment and decision citation before publication. A failed check alone cannot establish that an entry was missed.
 
-Review coverage counts orders and grouped periods. A completed review can use a sample of the individual decisions within those periods. Use **Review again** to include newly available diagnostics in a separate review.
+New backtest reviews send the reviewer a compact record of every decision in the selected period, including waits. The reviewer can request more candles and levels or the full original record for a particular decision. It can compare when a setup became eligible, which orders filled and how often the same direction or entry method appeared.
+
+Review coverage separates graded orders and grouped periods from compact decisions and full records delivered to the reviewer. Delivery shows what evidence was available. It cannot tell you how closely the model examined each decision. Use **Review again** to include new diagnostics in a separate review.
 
 Read the selected-item, delivered-evidence, reviewed-item, and gap information together. **Unread** counts selected items whose required evidence hasn't been fully delivered and confirmed. **Not reviewed** counts selected items without a saved reviewed declaration. Neither count means the evidence remains in Copilot's current context.
 
