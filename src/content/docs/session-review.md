@@ -70,6 +70,14 @@ Previously saved claims remain available. To add or change a finding, improvemen
 
 ### Check coverage and published Observations
 
+In a new backtest review, expand **Review trade** to compare placement and fill times, the stop distance in units of average true range (ATR), and clearance beyond the chart level. Clearance beyond the latest candle wick uses the last available primary candle at placement. The candle that originally established the setup can be older.
+
+The wider-stop comparison keeps entry and target fixed and adds half an ATR to the risk distance. It shows the resulting reward-to-risk ratio. It cannot tell you whether the order would have won. Target checks use available closed candles and the placement spread. Gaps and price moves inside a candle can leave the result uncertain.
+
+Cancelled orders appear as unfilled and stay outside the win rate. Under **Waits and failed decisions**, check **Operational failures** for rejected assessments and management actions. Each needs its own assessment and decision citation before publication. A failed check alone cannot establish that an entry was missed.
+
+Review coverage counts orders and grouped periods. A completed review can use a sample of the individual decisions within those periods. Use **Review again** to include newly available diagnostics in a separate review.
+
 Read the selected-item, delivered-evidence, reviewed-item, and gap information together. **Unread** counts selected items whose required evidence hasn't been fully delivered and confirmed. **Not reviewed** counts selected items without a saved reviewed declaration. Neither count means the evidence remains in Copilot's current context.
 
 **Complete** requires the host's evidence and coverage checks; a model's claim of completeness isn't enough. A useful assessment can remain **Partial**.

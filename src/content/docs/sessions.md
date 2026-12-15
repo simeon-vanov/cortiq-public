@@ -65,6 +65,10 @@ When you delegate order choice, Cortiq prefers a broker limit or stop order for 
 
 Preparing an order reduces the time price can move during an AI decision. A pending order can expire unfilled, and the price available for a market order can change before it fills.
 
+When an idea owns a pending order, Cortiq checks its saved cancellation conditions. If the chart objective trades before a fill, the owning idea can reassess the order. Reaching the objective only requires cancellation when the accepted rules say so.
+
+For discretionary entries, Cortiq can compare protection beyond nearby chart levels, recent volatility and the room to an opposing level after the spread allowance. These comparisons leave your stop and reward requirements in force. They add no minimum ATR distance.
+
 An idea can cite an earlier completed candle as setup evidence. Cortiq checks
 the exact candle in the cited chart data. Any pending entry conditions still
 have to be met.
