@@ -176,6 +176,14 @@ Set `maxConcurrentTrades` to an integer from 1 to 50 for autonomous runs. Check 
 
 By default, autonomous runs pause after 200 cycles. Choose 1 to 1,000. Learnings are off by default because current knowledge can include later information. Set `startingCapital` and `applyRiskManagement` to change the defaults of 10,000 and enabled. To reuse a saved risk setup, copy `riskConfigurationJson` from `get_backtest`. Omit it to load account defaults. Use a new idempotency key whenever you change settings.
 
+### Resume a backtest from MCP
+
+Keep Cortiq running. Call `get_backtest` with the saved run ID and check why it stopped. Resolve any provider or policy issue first. Use `resume_backtest` with the same `backtestId` and set `acknowledgeWarnings` to true only after accepting the replay approximations and any further AI costs.
+
+A paused standalone run or a failed autonomous run with a usable checkpoint before the end can continue. The run keeps its history and cycle count. If it reached its AI cycle cap, include a higher `maxAiCycles` total, up to 1,000. For example, 300 after 200 cycles allows 100 more. Otherwise omit the cap.
+
+Check `get_backtest` again to see progress, especially if confirmation was interrupted. Completed and cancelled runs cannot resume. Use the owning Task for a Task backtest.
+
 ## Verify the result
 
 Open the run from Backtests and check its status, period, warnings, and recorded coverage before interpreting P/L. `Completed` means replay reached its stopping condition; check whether the AI-cycle cap shortened it.
