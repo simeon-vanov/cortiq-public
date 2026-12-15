@@ -134,6 +134,17 @@ When a Task reopens a checked research draft, `get_task_research_draft` returns 
 
 Historical sentiment generation is unavailable. A backdated request cannot use today's web research as evidence for a past session. Preparation and profile history have different generation contracts; do not treat all supporting artifacts as interchangeable.
 
+### Read saved backtest reviews and Copilot replies
+
+A standalone MCP client can read saved assessments and Copilot replies across your local chats. Connect only a client you trust with that history. These reads start no new review and send no prompt to Cortiq's provider.
+
+1. Call `list_backtest_reviews`. Filter by `backtestId` or `symbol` to narrow the results.
+2. Pass the selected `workspaceId` to `read_backtest_review`. Each workspace keeps its own assessment, even if you reviewed the same run twice. An `unpublished` result means the workspace has no published assessment yet.
+3. Pass the review's `threadId` to `list_copilot_responses` to see replies in that conversation. Omit it to see recent replies across chats. Check `turnState` for replies still in progress.
+4. Pass a `messageId` to `get_copilot_response` to read the saved reply.
+
+For long assessments or replies, join the `content` pages in order. Pass `nextOffset` as `offset` and `contentHash` as `expectedContentHash` until `nextOffset` is null. If the review returns `nextDetailPage`, pass it as `detailPage` with `publicationContentHash` as `expectedPublicationContentHash`. Start each detail at offset zero without the previous page's hash. If you get `outdated`, start the read again.
+
 ### Keep notes
 
 A standalone connection can keep informal markdown notes in your Cortiq database, so an agent can find an idea again in a later conversation.
