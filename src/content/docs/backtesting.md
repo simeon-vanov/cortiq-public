@@ -152,6 +152,26 @@ The default Autonomous replay assessment can weigh the case for a different acti
 
 For a fixed stop and objective, the assessment can use the qualifying range of entry prices at the captured spread. Check that range when a plan calls for another close or a pullback. The approved entry conditions and simulated execution checks still apply.
 
+### Start a replay from an MCP client
+
+Use `start_backtest` with the MT5 account ID, symbol and UTC start and end times. Set `acknowledgeWarnings` to true only after accepting the replay approximations and any AI costs. For example, add these fields to run a saved playbook with Learnings and a 200-cycle cap.
+
+```json
+{
+  "sourceMode": "Playbooks",
+  "playbookIds": [10],
+  "playbookVersionIds": { "10": 61 },
+  "useLearnings": true,
+  "maxAiCycles": 200
+}
+```
+
+Replace the example IDs with your own. Use the saved version ID, which can differ from its display number. Playbooks mode uses each saved version's policy and packages. Omit the separate policy ID. For partial coverage, supply the reviewed fingerprint with `acceptPartialPlaybookCoverage` and `playbookCoverageFingerprint`.
+
+For an instructions-based replay, use `sourceMode` of `Instructions`, supply `instructions` and `dataAccessPolicyId`, and select any packages and skills. To pick a model, provide `aiProviderOverride`, `integrationTypeOverride` and `selectedModelOverride` together. For a replay you control in Cortiq, set `sessionType` to `Manual` and omit the source mode.
+
+By default, autonomous runs pause after 200 cycles. Choose 1 to 1,000. Learnings are off by default because current knowledge can include later information. Set `startingCapital` and `applyRiskManagement` to change the defaults of 10,000 and enabled. To reuse a saved risk setup, copy `riskConfigurationJson` from `get_backtest`. Omit it to load account defaults. Use a new idempotency key whenever you change settings.
+
 ## Verify the result
 
 Open the run from Backtests and check its status, period, warnings, and recorded coverage before interpreting P/L. `Completed` means replay reached its stopping condition; check whether the AI-cycle cap shortened it.
