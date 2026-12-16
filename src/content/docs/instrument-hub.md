@@ -53,6 +53,10 @@ Open **Knowledge** → **Observations** to browse all saved facts for the instru
 
 An outcome marked pending or unavailable is not a measured failure. Keep that distinction when reading counts or comparing evidence.
 
+### Decision Learnings track reasoning
+
+Open **Knowledge → Decision Learnings** to see decision checks for this instrument and shared checks. The reviewer records mistakes and counterexamples. Cortiq tracks evidence, comparisons and warning status automatically. See [Track recurring decision mistakes](/cortiq-public/session-review/#track-recurring-decision-mistakes).
+
 ### Learnings preserve conclusions and limitations
 
 A Learning states what the measured evidence supports. It can describe mixed behavior or no consistent response. There is no fixed occurrence minimum: read the sample size, missing outcomes, dependence, period, and limitations before deciding what the conclusion supports.

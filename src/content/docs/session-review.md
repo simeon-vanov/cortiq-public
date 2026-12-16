@@ -43,7 +43,20 @@ A rejected assessment with duplicate response fields can still appear in a backt
 
 Review can compare the Learnings supplied at a decision with the findings the AI cited and the reasons or mismatches it recorded. A supplied finding alone cannot establish that the AI used it or that it improved the result. Older decisions may have no use record.
 
-Check unanswered required considerations and repeated gaps. If a finding was missing, check its version and availability before starting another study. Use a proposed question in a research draft and verify the evidence before linking it to a playbook. Review does not publish a new Learning automatically.
+Check unanswered required considerations and repeated gaps. If a finding was missing, check its version and availability before starting another study. Use a proposed question in a research draft and verify the evidence before linking it to a playbook. Market Learnings still require research and confirmation.
+
+### Track recurring decision mistakes
+
+Open **Decision Learnings** in a published session or backtest review. The reviewer can match a reasoning issue to an existing check, record a new candidate, or point out a valid exception. When a complete review publishes, Cortiq saves the cited situations and updates the evidence automatically. A loss alone doesn't establish a mistake.
+
+- **Candidate** means a check still needs evidence. **Supported** means the reviewer identified the same problem at two or more distinct market times. Replaying a timestamp doesn't increase that count.
+- **Testing** means an evaluation is in progress. **Validated** requires improvement on at least three separate UTC days outside the discovery examples, with no regression in the current comparisons. **Inconclusive** means the evidence is mixed, insufficient or needs comparison. **Rejected** means harm occurred on at least three separate days without an improvement.
+- A validated warning stays inactive until you approve it. Cortiq can supply up to two matching warnings when Learnings are enabled. A warning cannot authorize an order. Evidence of harm or conflicting guidance can pause it automatically.
+- If the model handles the issue unaided across three separate evaluation days, Cortiq can suggest retirement. A quiet period, missing input or correct answer with help cannot establish recovery. Review can flag the mistake again later.
+
+Open a check to inspect its evidence or save another decision from the review. Choose **Evaluate situations** to test a warning with and without guidance. Each pair uses fresh responses and a separate AI assessment that sees the decision context and the criterion. It sees neither the original answer nor the later result. The grade measures decision quality against that criterion. It cannot establish profitability.
+
+Check the model and requested turns before starting. Provider charges and retries may apply. You can cancel and inspect saved responses. A partial comparison cannot validate a check. Earlier records with missing inputs may be available only for inspection.
 
 ### Compare exits and pending entries
 

@@ -74,6 +74,12 @@ Save the playbook to pin the conclusion. If a finding changes, review the new co
 
 Enable Learnings when starting a backtest to use either mode. A replay can include general research completed after its market dates. For comparisons, keep the same playbook version, library, model and replay settings. The AI can still make different decisions.
 
+### Evaluate saved situations
+
+Open **Evaluate saved situations** from the chart evaluation page. Select a Decision Learning and one or more review situations. Choose a model and repeats, then check the requested AI turns before starting. This uses saved context and sends no orders.
+
+You can also compare two models or, for a single compatible situation, change the text of the Playbook while keeping the original constraints. These exploratory comparisons do not validate a warning. See [Track recurring decision mistakes](/cortiq-public/session-review/#track-recurring-decision-mistakes).
+
 ### Evaluate a Playbook on a historical candle
 
 1. Select **Evaluate on chart** from a saved Playbook or from **New Playbook** or **Edit Playbook**. The workspace requires a Data Access Policy with one **Primary** timeframe. After setup loads, the chart opens on that timeframe and uses the first preferred symbol if the selected feed supports it.
