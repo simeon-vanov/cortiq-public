@@ -58,6 +58,8 @@ Open a check to inspect its evidence or save another decision from the review. C
 
 Check the model and requested turns before starting. Provider charges and retries may apply. You can cancel and inspect saved responses. A partial comparison cannot validate a check. Earlier records with missing inputs may be available only for inspection.
 
+If the original decision included charts, both answers and the grading model receive the same charts. When the saved numerical windows are shorter than the images, Cortiq checks the original historical feed against the saved candle hashes. If a chart can't be verified, the batch stops before sending any AI requests. Reconnect the original account or choose a different situation.
+
 ### Compare exits and pending entries
 
 For new autonomous backtests, ask Review how the original stop and target compared with a wider stop or a move to breakeven. When the data allows, Cortiq checks stops widened by 0.25, 0.5 and 1 ATR and moves to breakeven after price travels one or two times the initial risk. Each comparison uses the same initial price risk by adjusting the hypothetical size.
