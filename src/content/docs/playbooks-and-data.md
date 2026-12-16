@@ -57,6 +57,23 @@ On the current playbook’s detail page, use **Active** to change its availabili
 
 On a saved version, select **Generate Artifacts** to generate all its enabled linked packages in one request. Open the package to change its generation skills, recipe, or data policy. Each package reports its own outcome.
 
+### Prepare research for a setup
+
+In a new or edited playbook, open **Setups and research**. Leave it empty for discretionary decisions. To describe a recurring opportunity, enter a name and what would make it recognizable, then choose **Add setup**. You can define up to eight setups.
+
+Set one preferred symbol. Under **Apply to**, choose the entire playbook or a named setup. Cortiq suggests current Learnings using shared wording and the primary timeframe. Read the finding and its scope before choosing a role and selecting **Attach**. You can save up to 24 links.
+
+- **Context** describes the market background.
+- **Support** and **Caution** highlight evidence for and against the idea.
+- **Execution** highlights entry or management research.
+- **Required consideration** asks the AI to explain its use or a mismatch. Review can flag an unanswered request. This role cannot permit or block an order.
+
+Save the playbook to pin the conclusion. If a finding changes, review the new conclusion before removing the old links and attaching it again. Removing a setup removes its links from the draft. Earlier versions keep their references.
+
+**Attached first, then library matches** allows Cortiq to look for other relevant evidence. **Attached only** limits automatic selection and prevents additional AI library lookups for the decision. When multiple playbooks share a decision, the stricter mode applies. Cortiq prioritizes required considerations and supplies up to three initial findings within the packet size limit. A missing finding is unknown evidence. Select **Create research draft** to prepare a question you can edit before starting a study.
+
+Enable Learnings when starting a backtest to use either mode. A replay can include general research completed after its market dates. For comparisons, keep the same playbook version, library, model and replay settings. The AI can still make different decisions.
+
 ### Evaluate a Playbook on a historical candle
 
 1. Select **Evaluate on chart** from a saved Playbook or from **New Playbook** or **Edit Playbook**. The workspace requires a Data Access Policy with one **Primary** timeframe. After setup loads, the chart opens on that timeframe and uses the first preferred symbol if the selected feed supports it.

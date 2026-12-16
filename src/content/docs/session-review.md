@@ -39,6 +39,12 @@ To inspect the covered period first, open the lower **Review** tab. Select **Rev
 
 A rejected assessment with duplicate response fields can still appear in a backtest review. Open its decision details to see the recorded rejection. When the run passes on a setup, check which decisions the review examined and whether the reason came from a playbook rule, model judgment, or an order restriction.
 
+### Check how research affected decisions
+
+Review can compare the Learnings supplied at a decision with the findings the AI cited and the reasons or mismatches it recorded. A supplied finding alone cannot establish that the AI used it or that it improved the result. Older decisions may have no use record.
+
+Check unanswered required considerations and repeated gaps. If a finding was missing, check its version and availability before starting another study. Use a proposed question in a research draft and verify the evidence before linking it to a playbook. Review does not publish a new Learning automatically.
+
 ### Compare exits and pending entries
 
 For new autonomous backtests, ask Review how the original stop and target compared with a wider stop or a move to breakeven. When the data allows, Cortiq checks stops widened by 0.25, 0.5 and 1 ATR and moves to breakeven after price travels one or two times the initial risk. Each comparison uses the same initial price risk by adjusting the hypothetical size.
