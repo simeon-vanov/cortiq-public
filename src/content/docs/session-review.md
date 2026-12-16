@@ -85,6 +85,8 @@ Dates use your configured Cortiq timezone. If a local time doesn't exist or occu
 
 The review reads saved evidence. It doesn't collect new broker candles, advance replay, or start another report. Historical preparation, Sentiment reports, Learning inputs, and skill content appear when they were retained with the original activity. Missing historical content stays a stated gap.
 
+**Done** means Cortiq has published the completed review locally. If all records have been assessed but the review still says **Draft · ready to finish**, select **Finish review**. This sends another request to the Review model in the same conversation. Your saved grades stay in place. Decision Learnings become available after publication.
+
 ### Reopen an existing review
 
 1. Choose the selection under **Saved reviews**, then select **Open Copilot**.
