@@ -20,7 +20,7 @@ Playbooks pair with data access policies: the playbook says *what to look for*; 
 
 ## How to use it
 
-A pinned playbook version supplies operating rules to continuous assessment. Cortiq evaluates the fields together; the sections describe different responsibilities rather than a stepped execution pipeline:
+A pinned playbook version tells Cortiq which conditions you require and where the AI can use judgment. Cortiq reads the sections together.
 
 - **Market bias, primary/entry timeframes** — set the reasoning frame.
 - **Setup conditions** — describe the market context a valid setup needs.
@@ -29,7 +29,11 @@ A pinned playbook version supplies operating rules to continuous assessment. Cor
 - **Trade-management rules** — drive post-entry behavior.
 - **Invalidation conditions** — let the AI walk away.
 
-Keep setup conditions broader than entry conditions. Keep risk rules separate from management rules. Always define invalidation if the setup can lose its logic.
+For a discretionary playbook, describe what establishes a setup and which entry decisions you delegate. For example, you can require a failed breakout on M15 and let the AI decide whether to enter on rejection or wait for a retest. Label examples and preferences so the AI can distinguish them from requirements.
+
+In autonomous sessions and backtests, Cortiq asks the AI to compare scenarios and outline a provisional setup before choosing an action. A poor entry price can leave a setup worth tracking. If the setup still needs evidence, the AI can watch for it. If the setup exists and the next reaction determines the entry, the AI can create a Trade Idea for review.
+
+The AI can revisit the previous plan when new evidence arrives. The plan alone places no order and creates no alert. Check the recorded action, watches and Trade Ideas to see what Cortiq will follow.
 
 ## Sources, versions and evidence
 
