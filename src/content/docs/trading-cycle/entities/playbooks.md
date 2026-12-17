@@ -37,7 +37,11 @@ The AI can revisit the previous plan when new evidence arrives. The plan alone p
 
 Cortiq shortens long notes and uses the action reason when a plan lacks a decision. For an entry with a target in R, check Cortiq's calculated prices at the admission quote. The execution record shows the actual fill.
 
-If your playbook calls for a position review, specify how many primary candles to wait after the fill and what to reassess. Check the entry decision for the scheduled review. A time mentioned only in the AI's explanation creates no reminder. Cortiq counts completed candles after the fill and checks that the position is still open. Your management rules continue to apply.
+When only a measurable price condition remains, the AI can plan a mechanical entry with protection and cancellation rules. If the next reaction still needs judgment, the AI can ask to review the setup then. When the data is available, Cortiq shows the AI examples of stops at different ATR distances, targets and the prices that would leave room for the target. Your playbook and risk limits still apply.
+
+For a position review, specify what to reassess and whether to wait for elapsed time or a number of primary candle closes. Timing starts at the actual fill. On M15, a fill at 05:13 followed by a one-hour wait means the first close at or after 06:13, usually 06:15. Four closes would mean 06:00.
+
+Check the entry decision for the scheduled review. A time mentioned only in the AI's explanation creates no reminder. Cortiq checks that the position is still open. Your management rules continue to apply.
 
 ## Sources, versions and evidence
 
