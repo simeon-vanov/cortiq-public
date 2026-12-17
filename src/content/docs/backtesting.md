@@ -18,7 +18,7 @@ A backtest is a standalone replay for one MT5 account, one instrument, and one h
 
 Choose `Manual` when you want to reveal candles and place simulated trades yourself. Choose `Autonomous` when you want Cortiq to run AI assessments and execution decisions. Both modes allow you to start without a playbook.
 
-Autonomous replay requires a saved data access policy and an available AI model. Selected playbooks retain their order and pinned versions for the run. The policy controls the market data available to the AI; playbook requirements determine which preparation, sentiment, and instrument-profile inputs need coverage.
+Autonomous replay requires an available AI model. Choose **Instructions** to supply one data access policy and optional packages for the replay. Choose **Playbooks** to replay one or more pinned versions with their saved policies, packages, and windows.
 
 ## How it fits into Cortiq
 
@@ -41,7 +41,7 @@ Use [Research](/cortiq-public/research/) to measure recurring market behaviour a
 2. Select `New Backtest`.
 3. Choose `Manual` or `Autonomous`.
 4. Select the `MT5 Account` and one `Instrument`.
-5. Add compatible playbooks if you want them, then arrange their priority with the arrow controls.
+5. To add playbooks, select **Add playbook** and search by name. Use the arrow controls to arrange their priority.
 
 To replay historical rules, open the Playbook, select its saved version, then select **Backtest this version**. Setup shows that saved version and keeps it when you save or reopen the draft. A newer Playbook save cannot change the requested rules. A missing or mismatched version blocks launch instead of switching to latest.
 
@@ -49,30 +49,30 @@ In Autonomous setup, Cortiq shows missing or invalid **Required settings** for t
 
 Choosing an instrument creates a saved draft. Later setup changes save automatically, and the Backtests list lets you reopen the draft. Starting successfully replaces the draft with the run; a rejected start preserves it. Run acknowledgements must be selected again when needed.
 
-### 2. Choose the autonomous data policy
+### 2. Choose the autonomous inputs
 
-For Autonomous replay, the `Data access policy` section uses the selected playbooks' shared saved policy when they have one. To test a different policy, expand `Use a different policy for this backtest` and choose a `Policy override`.
-
-If the playbooks don't share one saved policy, or you haven't selected a playbook, choose the policy explicitly. `Use playbook policy` restores the inherited selection. Resolve any confirmed compatibility or required-input blockers before starting.
+In **Playbooks**, expand a selected version to inspect its inputs. Each playbook wakes in its own window and receives its own assessment. To change its data policy or package bindings, save an updated version and select it in the draft. In **Instructions**, choose a run-level policy and the relevant packages. Saved older drafts retain their original settings.
 
 Manual replay doesn't require a data access policy, AI model, or artifact coverage.
 
 ### 3. Set the period and fill required coverage
 
-Enter `Start` and `End` under `Backtest period` in your computer's local time. Cortiq converts them to UTC for replay. The artifact coverage grid labels its dates and expected windows in UTC.
+Enter `Start` and `End` under `Backtest period` in your computer's local time. In Playbooks mode, expand each playbook's coverage to see its packages and the eligible windows in its own time zone. Optional gaps leave the playbook eligible. If required gaps remain and another interval is covered, setup asks you to acknowledge the partial run.
 
-For Autonomous replay, select preparation, sentiment, and instrument-profile packages for the chosen instrument. Required packages and uncovered required intervals block launch. Optional gaps don't block it. These requirements come from the playbooks, rather than per-run requirement switches.
+If your playbook requires preparation for the same New York cash session, select a [package set to New York cash session](/cortiq-public/trading-cycle/entities/preparation-packages/#prepare-for-the-new-york-cash-session). The coverage grid checks the report's target session as well as its validity interval.
 
 The grid uses the selected account's recorded historical trading dates. Dates without recorded bars are excluded, while weekends remain when that market traded. A history-read failure leaves coverage unready; Cortiq doesn't treat it as a market closure.
 
 1. Inspect each missing cell's reason and expected coverage window.
-2. Select a missing cell to queue that package and date, or select `Generate all missing`.
-3. Wait for the required cells to become covered before starting.
+2. Select a missing cell to queue that package and window, or select **Generate all missing** to check every playbook. A shared package and cutoff use one generation job.
+3. Review the covered windows and any required gaps before starting. The saved run retains the admitted coverage and output selections for resume.
+
+Select the same Preparation package you use for current reports. When a historical report has input warnings, open the report to see which evidence was unavailable at its cutoff. The report can still cover the required interval when it meets the playbook's preparation and validity checks. [Preparation packages](/cortiq-public/trading-cycle/entities/preparation-packages/#use-preparation-in-execution-and-backtests)
 
 Generation runs sequentially in the background, with a limit of 90 package/date cells per attempt. You can append other missing cells while it runs. Progress and completed dates survive navigation; after an app restart, an interrupted attempt needs an explicit retry. Completed work is retained, so retrying targets the remaining gaps.
 
 :::note
-Historical sentiment generation is currently unavailable. A missing required historical sentiment report remains a launch blocker; the generator doesn't substitute today's news. Future artifact dates cannot be generated either.
+Historical sentiment generation is currently unavailable. A missing required sentiment report leaves that playbook's historical window uncovered. Historical generation uses supported package recipes and evidence available at the cutoff.
 :::
 
 ### 4. Set capital, risk, and AI guidance
@@ -93,10 +93,12 @@ Leave `Use Learnings` off when you want to evaluate decisions without your saved
 
 For Autonomous replay:
 
-1. Select the model and set `AI cycle cap`.
+1. Select the model and set `AI cycle cap`. To hold more than one trade on the instrument, turn on **Allow multiple concurrent trades** and set **Max concurrent trades** from 2 to 50.
 2. Select `Select skills` to attach enabled guidance for `Entry`, `Management`, or `Both`, then select `Apply skills`. Attachments are explicit; the actor does not search the global skill library.
 3. Add optional `Instructions` for strategy notes or special guidance. Cortiq retains these for assessments, later decisions, and resumed replay.
 4. Read the run summary and acknowledge the real-cost, candle-approximation, latency, SL-first, and historical-indicator warnings.
+
+The default is one trade. A pending order and an open position each use one slot across all playbooks. A fill keeps the same slot. A partial close also keeps it. Cancelling an order or closing a position in full frees the slot. The limit still applies when risk management is off. Risk rules and your playbook can restrict entries further. Resuming a run keeps its saved limit.
 
 Broker-cost warnings explain estimated results. They don't require a separate cost acknowledgement.
 
@@ -117,9 +119,24 @@ The page-header `Pause` stops the whole run and disables stepping and trading. `
 
 Chart drawings and the selected timeframe are saved with the run. Manual replay Copilot uses the revealed replay context and simulated book; its tools don't place live orders.
 
+When a saved plan calls for an exact retest, Copilot checks a completed
+candle that opens and closes on the stated side and trades through the
+level. A close through that level and a later retest can be tracked as
+separate conditions.
+
+Copilot can carry earlier analysis forward as you step through the same replay. After a rewind, the transcript still shows the original replies. New answers use analysis from the retained replay path. Use [candle selection](/cortiq-public/cortiq-copilot/#analyse-candles-in-manual-replay) to inspect an earlier close while keeping the cursor in place.
+
 ### 6. Monitor autonomous replay and recover interruptions
 
-Autonomous replay advances through historical M1 candles and runs assessments when its accepted local watches or scheduling conditions require them. Market understanding persists independently of individual opportunities; no initial global plan or replanning response is required before assessing an entry. During a provider turn, replay time stays fixed while the status shows the active work. A turn can take several minutes.
+After you start or resume an autonomous backtest, **Preparing replay** appears above the chart while Cortiq checks historical data and sets up the replay.
+
+When an interrupted replay can resume from a saved checkpoint, open positions and pending orders continue from that checkpoint. Check the final order history after the replay finishes. Closing a position at the actual end of the run is separate from reaching a stop or target.
+
+Session VWAP uses the closed one-minute candles MT5 returns within the configured session. The last minute of a session counts toward that session, even when it closes at midnight. Replay can continue across gaps when those candles are enough to calculate a value. The assessment shows the last candle used and flags intervals with unobserved minutes.
+
+Autonomous replay advances through historical M1 candles and runs assessments when its accepted local watches or scheduling conditions require them. The chart stays visible as replay advances. During an AI cycle, replay time holds and the current candle shows **AI thinking…**. The saved decision marker appears when Cortiq records the decision, and replay continues. A turn can take several minutes.
+
+Market understanding persists independently of individual opportunities. An entry assessment can start before the AI produces a global plan or replanning response.
 
 The AI receives available broker stop and freeze distances captured at the start of the run. These are the broker rules used for simulation. Historical costs can still be unknown. When enough prior candles have spread data, the AI also receives their median spread for comparison with the replay quote.
 
@@ -135,21 +152,56 @@ Provider rate limits and some bounded recovery conditions also pause autonomous 
 
 The default Autonomous replay assessment can weigh the case for a different action using the historical evidence available at the replay cutoff. When reviewing a decision, check what would have changed the action at that moment. The later outcome belongs to the replay results.
 
+For a fixed stop and objective, the assessment can use the qualifying range of entry prices at the captured spread. Check that range when a plan calls for another close or a pullback. The approved entry conditions and simulated execution checks still apply.
+
+### Start a replay from an MCP client
+
+Use `start_backtest` with the MT5 account ID, symbol and UTC start and end times. Set `acknowledgeWarnings` to true only after accepting the replay approximations and any AI costs. For example, add these fields to run a saved playbook with Learnings and a 200-cycle cap.
+
+```json
+{
+  "sourceMode": "Playbooks",
+  "playbookIds": [10],
+  "playbookVersionIds": { "10": 61 },
+  "useLearnings": true,
+  "maxAiCycles": 200
+}
+```
+
+Replace the example IDs with your own. Use the saved version ID, which can differ from its display number. Playbooks mode uses each saved version's policy and packages. Omit the separate policy ID. For partial coverage, supply the reviewed fingerprint with `acceptPartialPlaybookCoverage` and `playbookCoverageFingerprint`.
+
+For an instructions-based replay, use `sourceMode` of `Instructions`, supply `instructions` and `dataAccessPolicyId`, and select any packages and skills. To pick a model, provide `aiProviderOverride`, `integrationTypeOverride` and `selectedModelOverride` together. For a replay you control in Cortiq, set `sessionType` to `Manual` and omit the source mode.
+
+Set `maxConcurrentTrades` to an integer from 1 to 50 for autonomous runs. Check the saved value with `get_backtest`. Manual runs use their existing order controls.
+
+By default, autonomous runs pause after 200 cycles. Choose 1 to 1,000. Learnings are off by default because current knowledge can include later information. Set `startingCapital` and `applyRiskManagement` to change the defaults of 10,000 and enabled. To reuse a saved risk setup, copy `riskConfigurationJson` from `get_backtest`. Omit it to load account defaults. Use a new idempotency key whenever you change settings.
+
+### Resume a backtest from MCP
+
+Keep Cortiq running. Call `get_backtest` with the saved run ID and check why it stopped. Resolve any provider or policy issue first. Use `resume_backtest` with the same `backtestId` and set `acknowledgeWarnings` to true only after accepting the replay approximations and any further AI costs.
+
+A paused standalone run or a failed autonomous run with a usable checkpoint before the end can continue. The run keeps its history and cycle count. If it reached its AI cycle cap, include a higher `maxAiCycles` total, up to 1,000. For example, 300 after 200 cycles allows 100 more. Otherwise omit the cap.
+
+Check `get_backtest` again to see progress, especially if confirmation was interrupted. Completed and cancelled runs cannot resume. Use the owning Task for a Task backtest.
+
 ## Verify the result
 
 Open the run from Backtests and check its status, period, warnings, and recorded coverage before interpreting P/L. `Completed` means replay reached its stopping condition; check whether the AI-cycle cap shortened it.
 
 | View | What to inspect |
 | --- | --- |
-| `Overview` | Recorded performance, analysis metrics, and their evidence coverage or limitations. |
+| `Overview` | Live replay metrics while the run is active. Recorded performance, analysis metrics, and evidence coverage after the run ends. |
 | `Trade` | Open and pending simulated positions. Manual actions require an active Manual run. |
 | `History` | Closed trades, execution prices, net result, and cost evidence. |
+| `Trade Ideas` | Ideas recorded by Autonomous replay, with their thesis, lifecycle, and linked decisions through the current replay time. |
 | `Observations` | Saved observations and historical cycle-memory material; raw text alone isn't verified proof. |
 | `Warnings` | Replay approximations, missing evidence, and run limits. |
 | `AI Cycles` | Autonomous decisions, execution outcomes, and reasons an intended trade didn't open. |
 | `Settings` | Autonomous run settings, selected packages, model, and saved instructions. |
 
-Open **AI Cycles** to see each decision, its reason, and the recorded next check. Expand a group of repeated waits to inspect its individual decisions. A chart marker takes you to its exact decision. Select **Full decision record** for the recorded evidence and technical details.
+Open **AI Cycles** to see each decision, its reason, and the recorded next check. Expand a group of repeated waits to inspect its individual decisions. Select a chart marker to open its full decision record. Use **Previous** and **Next** to browse the run's recorded decisions.
+
+When a decision updates the market assessment, the saved assessment is also the one used by the next cycle. Check the decision's candle evidence for the setup stage and its reason for waiting or passing.
 
 ### Request a review
 

@@ -53,6 +53,10 @@ Open **Knowledge** → **Observations** to browse all saved facts for the instru
 
 An outcome marked pending or unavailable is not a measured failure. Keep that distinction when reading counts or comparing evidence.
 
+### Decision Learnings track reasoning
+
+Open **Knowledge → Decision Learnings** to see decision checks for this instrument and shared checks. The reviewer records mistakes and counterexamples. Cortiq tracks evidence, comparisons and warning status automatically. See [Track recurring decision mistakes](/cortiq-public/session-review/#track-recurring-decision-mistakes).
+
 ### Learnings preserve conclusions and limitations
 
 A Learning states what the measured evidence supports. It can describe mixed behavior or no consistent response. There is no fixed occurrence minimum: read the sample size, missing outcomes, dependence, period, and limitations before deciding what the conclusion supports.
@@ -65,15 +69,17 @@ A Learning states what the measured evidence supports. It can describe mixed beh
 
 The analysed sample and evidence awaiting analysis are shown separately. New evidence does not become part of the conclusion until it has been analysed.
 
-Open a Learning to review its statement, measurements, source, and examples. Use **Gather evidence** for more comparable occurrences, **Review observations** to inspect membership, or **Ask Copilot to improve** to discuss its definition. Current Learnings use conclusion readiness rather than the former Confirmed/Rejected verdict buttons.
+Open a Learning to read its finding, measurements, and scope. When the finding cites a single measured cohort, the page identifies the group and shows its count against the study total. **Small cohort** marks a group with fewer than 30 measured cases.
+
+Use **Gather evidence** for more comparable occurrences, **Review observations** to inspect membership, or **Ask Copilot** to discuss the finding.
 
 **Current** describes a research conclusion. It does not grant permission to trade or certify a profitable strategy.
 
 ### Check the evidence behind a claim
 
-Expand an example to inspect its candles and timestamped events. Read contrary examples alongside supporting ones. For Topic research, statistics use the measured population even when the page retains only a bounded set of chart examples.
+Read **Typical moves in this sample** for measured travel, variation, and timing. In **Examples**, select **Review** to inspect a saved example and its evidence. Compare contrary and supporting examples. The examples can come from across the study, while the headline measurements may describe a smaller cohort.
 
-Where price-path measurements exist, distinguish closing returns from movement reached during the window. A median excursion is not a tested entry or exit rule. See [Research results](/cortiq-public/research/) for the measurement vocabulary.
+Read **Limits and open questions** for caveats and **How we know** for the sample, method, source study, and provenance. Closing change compares the last close with the setup close. Deepest move shows the farthest price travelled from the setup close during the window. See [Research results](/cortiq-public/research/) for the measurement vocabulary.
 
 A saved Playbook version keeps links to the exact Learning conclusions used to draft it. Sources show **Current**, **Changed** or **Unavailable**. Changing a Learning does not rewrite old Playbook rules or silently refresh their sources; changed or missing evidence cannot support a current validation claim.
 

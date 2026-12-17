@@ -37,6 +37,37 @@ Select **Review** in the backtest header. Cortiq scrolls to the Review pane and 
 
 To inspect the covered period first, open the lower **Review** tab. Select **Review this backtest** when you're ready to start.
 
+A rejected assessment with duplicate response fields can still appear in a backtest review. Open its decision details to see the recorded rejection. When the run passes on a setup, check which decisions the review examined and whether the reason came from a playbook rule, model judgment, or an order restriction.
+
+### Check how research affected decisions
+
+Review can compare the Learnings supplied at a decision with the findings the AI cited and the reasons or mismatches it recorded. A supplied finding alone cannot establish that the AI used it or that it improved the result. Older decisions may have no use record.
+
+Check unanswered required considerations and repeated gaps. If a finding was missing, check its version and availability before starting another study. Use a proposed question in a research draft and verify the evidence before linking it to a playbook. Market Learnings still require research and confirmation.
+
+### Track recurring decision mistakes
+
+Open **Decision Learnings** in a published session or backtest review. The reviewer can match a reasoning issue to an existing check, record a new candidate, or point out a valid exception. When a complete review publishes, Cortiq saves the cited situations and updates the evidence automatically. A loss alone doesn't establish a mistake.
+
+- **Candidate** means a check still needs evidence. **Supported** means the reviewer identified the same problem at two or more distinct market times. Replaying a timestamp doesn't increase that count.
+- **Testing** means an evaluation is in progress. **Validated** requires improvement on at least three separate UTC days outside the discovery examples, with no regression in the current comparisons. **Inconclusive** means the evidence is mixed, insufficient or needs comparison. **Rejected** means harm occurred on at least three separate days without an improvement.
+- A validated warning stays inactive until you approve it. Cortiq can supply up to two matching warnings when Learnings are enabled. A warning cannot authorize an order. Evidence of harm or conflicting guidance can pause it automatically.
+- If the model handles the issue unaided across three separate evaluation days, Cortiq can suggest retirement. A quiet period, missing input or correct answer with help cannot establish recovery. Review can flag the mistake again later.
+
+Open a check to inspect its evidence or save another decision from the review. Choose **Evaluate situations** to test a warning with and without guidance. Each pair uses fresh responses and a separate AI assessment that sees the decision context and the criterion. It sees neither the original answer nor the later result. The grade measures decision quality against that criterion. It cannot establish profitability.
+
+Check the model and requested turns before starting. Provider charges and retries may apply. You can cancel and inspect saved responses. A partial comparison cannot validate a check. Earlier records with missing inputs may be available only for inspection.
+
+If the original decision included charts, both answers and the grading model receive the same charts. When the saved numerical windows are shorter than the images, Cortiq checks the original historical feed against the saved candle hashes. If a chart can't be verified, the batch stops before sending any AI requests. Reconnect the original account or choose a different situation.
+
+### Compare exits and pending entries
+
+For new autonomous backtests, ask Review how the original stop and target compared with a wider stop or a move to breakeven. When the data allows, Cortiq checks stops widened by 0.25, 0.5 and 1 ATR and moves to breakeven after price travels one or two times the initial risk. Each comparison uses the same initial price risk by adjusting the hypothetical size.
+
+For a pending order, Review can also check an immediate entry at the placement quote and whether price reached the target before the order filled. A target touch prompts reassessment under your saved rules. It does not automatically cancel an order.
+
+These estimates use up to four hours of one-minute candles from the decision, including candles after an actual exit. A missing quote, a gap or two levels touched in an unknown order can leave the outcome uncertain. The estimates exclude lot rounding, fees, swap, slippage and effects on other trades. Run a separate backtest to evaluate a different rule.
+
 ### Choose a session review scope
 
 1. Open the session's **Review** tab.
@@ -54,6 +85,8 @@ Dates use your configured Cortiq timezone. If a local time doesn't exist or occu
 
 The review reads saved evidence. It doesn't collect new broker candles, advance replay, or start another report. Historical preparation, Sentiment reports, Learning inputs, and skill content appear when they were retained with the original activity. Missing historical content stays a stated gap.
 
+**Done** means Cortiq has published the completed review locally. If all records have been assessed but the review still says **Draft · ready to finish**, select **Finish review**. This sends another request to the Review model in the same conversation. Your saved grades stay in place. Decision Learnings become available after publication.
+
 ### Reopen an existing review
 
 1. Choose the selection under **Saved reviews**, then select **Open Copilot**.
@@ -68,6 +101,16 @@ Previously saved claims remain available. To add or change a finding, improvemen
 
 ### Check coverage and published Observations
 
+In a new backtest review, expand **Review trade** to compare placement and fill times, the stop distance in units of average true range (ATR), and clearance beyond the chart level. Clearance beyond the latest candle wick uses the last available primary candle at placement. The candle that originally established the setup can be older.
+
+The wider-stop comparison keeps entry and target fixed and adds half an ATR to the risk distance. It shows the resulting reward-to-risk ratio. It cannot tell you whether the order would have won. Target checks use available closed candles and the placement spread. Gaps and price moves inside a candle can leave the result uncertain.
+
+Cancelled orders appear as unfilled and stay outside the win rate. Under **Waits and failed decisions**, check **Operational failures** for rejected assessments and management actions. Each needs its own assessment and decision citation before publication. A failed check alone cannot establish that an entry was missed.
+
+New backtest reviews send the reviewer a compact record of every decision in the selected period, including waits. The reviewer can request more candles and levels or the full original record for a particular decision. It can compare when a setup became eligible, which orders filled and how often the same direction or entry method appeared.
+
+Review coverage separates graded orders and grouped periods from compact decisions and full records delivered to the reviewer. Delivery shows what evidence was available. It cannot tell you how closely the model examined each decision. Use **Review again** to include new diagnostics in a separate review.
+
 Read the selected-item, delivered-evidence, reviewed-item, and gap information together. **Unread** counts selected items whose required evidence hasn't been fully delivered and confirmed. **Not reviewed** counts selected items without a saved reviewed declaration. Neither count means the evidence remains in Copilot's current context.
 
 **Complete** requires the host's evidence and coverage checks; a model's claim of completeness isn't enough. A useful assessment can remain **Partial**.
@@ -77,6 +120,10 @@ The **artifacts**, **shared bodies**, and **usages** counts describe historical 
 An unknown historical record identity and missing content are different limitations. Retain both disclosures when they apply. Neither an execution price alone nor an AI recollection proves a market Observation.
 
 Open an admitted Observation to inspect its instrument and supporting proof. Repeated captures of the same event aren't independent evidence. Discuss proposed rule changes and save them through the relevant editor.
+
+### Inspect a confirmation timing study
+
+In a session or backtest review, open **Confirmation timing study** and enter the receipt from the original Research run. The review accepts studies for the same instrument through its saved cutoff. Use the paired outcomes to discuss the trade-off between earlier entries and additional confirmation.
 
 ## Verify the review
 

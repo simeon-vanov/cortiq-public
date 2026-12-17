@@ -82,33 +82,56 @@ For a study using prior-day levels, check whether the question means the previou
 
 For a setup that forms before a later trigger, check where each lookback ends. For example, a retest can use trend measurements from before formation and record an interrupted search as unavailable when the question calls for that outcome.
 
+Ordinary setup measurements use the candles the broker provided. A gap does not by itself invalidate the setup. If your question requires every slot or the very next scheduled candle, choose an exact measurement. Its missing slots matter to that measurement. For a named-session study, check where coverage starts. A gap before the session opening only affects a calculation that uses the earlier candles.
+
 ### Review questions and approve the study
 
 1. Open **Questions** and select **Discuss/change in Copilot**. Ask for the changes you need. Copilot saves the ordered questions to this draft; wait for **Draft saved** and inspect the updated wording.
 2. Expand **How it will be answered** for each question. Check its population, windows, measurements, and treatment of missing data.
-3. Select **Complete preparation in Copilot**. Cortiq checks the measurements Copilot defines against the selected files or saved evidence. This check doesn't run discovery or outcome measurements, or call a separate Research AI.
+3. Select **Complete preparation in Copilot**. Cortiq checks the measurements Copilot defines against the selected files or saved evidence. A method repair can receive an independent review before research starts.
+
+   If preparation was interrupted before questions appeared in the draft, select **Complete preparation in Copilot** again. Copilot can recheck the saved preparation and tell you which inputs it still needs.
 
    If a selected file needs a missing column or earlier bars, Copilot can identify the affected file and the history needed for that question. In a research chat it asks whether to fix the selected file or prepare a separate file, unless you've already chosen. Extra bars provide reference history before the scoring period.
 
    When a build started by Copilot finishes, the result appears in the same chat. Once the chat is free, Copilot can use the verified preview to refresh the originating draft and check the same questions again. A failed build also returns to the chat for an explanation. Starting the study still requires its usual approval.
 
 4. Resolve failed checks. Changing a question or its scope requires another check. **Draft saved** and **Measurements checked** describe different states.
-5. Select **Review study**. Inspect the exact questions, evidence basis, primary input, session clocks, and any enabled comparison policy.
+
+   If a check needs clearer comparison groups, ask Copilot to identify which group contains the setup and which group provides the baseline. Review the revised question before checking again.
+
+5. Select **Review study**. Inspect the exact questions, evidence basis, primary input, session clocks, and any enabled comparison policy. For a clock-window measurement, check its time zone, opening-price reference and closing cutoff.
 6. Select **Approve and start research** yourself. Confirm that the result page shows the queued, running, or completed saved-evidence study.
 
 For a new occurrence search, Cortiq checks that each question can record the groups requested for its comparison. For example, a study comparing oscillator stretch with ordinary pullbacks might also keep an `Unknown` group for incomplete history. If a question definition leaves out a required group, Cortiq identifies the gap during preparation so the AI can correct the question and check it again before launch.
+
+If the AI names a column missing from a selected file, Cortiq sends the file and column back for correction during preparation. If the repair repeats the same gap, Cortiq shows which input is still needed.
+
+A re-run can also correct a saved question when a rebuilt file loses a column. Cortiq holds the other questions and the saved measurement settings in place while checking the correction. Review and approve the updated draft before starting.
+
+If Cortiq checks and rejects a correction in a standalone goal-driven draft, a new check can try to repair another requirement. The rejected requirement still shows as unresolved. An unconfirmed correction stays pending.
 
 In the results, check which groups had measured examples at the same horizon. A stretch-versus-ordinary comparison needs both stretch and ordinary examples. An `Unknown` label records incomplete history and can have zero examples. Cortiq records absent groups and shows when the sample supports only part of the requested comparison. Overall price measurements can remain available even if a group breakdown could not be verified. A completed scan that verified zero eligible setups is a valid result.
 
 For a standalone study, choose **Approve and start research** after checking the measurements. **Suggest next research** prepares a recommendation. Choose **Prepare research file** to reuse a suitable file or build one in the background. Cortiq checks the saved preview and posts the outcome to the same Copilot chat. Review the reported coverage and columns before starting a study separately.
 
-For a study assigned to a Task, Cortiq follows the Task's approved limits. With automatic approval, Cortiq queues the checked study when it can run. With **Ask before each research run**, open the checked draft from the Task's **Needs you** section and choose **Approve for Task**.
+You can also use a standalone MCP client with the desktop running. Read `get_research_guidance` for the same research instructions Copilot uses when planning questions and measurements. Check the managed data preview and use `research_a_topic` to save a new draft, or `get_research_draft` to review an existing one.
+
+With `CORTIQ_MCP_ALLOW_RESEARCH_STARTS=1` on that connection, you can ask the configured Research AI to review the saved questions through `prepare_research_questions`. This can use paid model capacity. Read the draft again to see the questions and measurements. If you need to interrupt preparation, use `stop_research_question_check` with the current draft ID, revision and operation ID.
+
+Preparation leaves the study unstarted. After you review and approve the plan, use `start_research_draft` with its exact saved revision. Follow the returned run ID with `get_knowledge_run_status` and inspect the evidence with `read_topic_research`.
+
+Use `get_research_summary` for the overall answer and its limitations. A partial summary covers only the listed questions. Check each answer and its measurements with `get_research_candidate_evidence`. If a goal-driven study has a failed question eligible for correction, use `open_research_correction` on an opted-in connection with the run and candidate IDs. It opens a linked draft and preserves the original study. Review the replacement method before starting it.
+
+For a study assigned to a Task, Cortiq follows the Task's approved limits. With automatic approval, Cortiq can queue a checked study as **Exploratory** when it has a usable method and coverage of the original request is still unverified. Review the saved method and the coverage notice before using these results. An exploratory result requires verified evidence before it can support a Learning. With **Ask before each research run**, open the checked draft from the Task's **Needs you** section and choose **Approve for Task**.
 
 ### Save a draft for later
 
 Select **Save for later** and reopen the draft from **Research drafts** on the instrument page. **Active** and **Archived** separate drafts in use from those you've put aside. **Archive** retains an idle draft's questions and conversation; **Restore draft** makes it editable again. Busy or approved studies cannot be archived.
 
 If another view has changed the draft, select **Review conflicting edits**, compare the saved and local versions, then choose **Reload saved plan** or **Save my edits**. Failed reads keep your local edits. An approved study retains its exact plan; use a follow-up or rerun for further changes.
+
+If Cortiq cannot verify the comparison or requirements in an older approved plan, select **Prepare corrected re-run**. Cortiq opens a new draft with the original questions. Check the measurements and approve the new plan before starting.
 
 ### Build on an earlier study
 
@@ -120,9 +143,17 @@ Choose the evidence basis deliberately. Re-reading saved measurements does not f
 
 The question plan separates the target, planned questions, answered questions, unavailable questions, failures, and pending work. A measured question isn't counted as answered until its AI answer passes validation. Each question has a separate AI context, and successful saved answers survive a failure in another question. A final synthesis combines the available answers.
 
+While a standalone study is checking a new detector, Cortiq can give the AI the failed check, try a different script and verify it again. It continues while the repair produces new work to check. Each script still runs under the same evidence and execution checks. A Task can also prepare a replacement file or revise failed measurements within its existing mandate. Completed questions stay available while the affected questions recover.
+
+When a Task uses all three detector rewrites for a question, the checked rejection and its evidence stay visible. The same run skips another rehearsal or scan of the rejected detector. A checked linked draft can continue the question within the Task's remaining limits.
+
 The AI writes a detector for each question. It reads the saved bars in time order and marks when the setup becomes recognizable. It also labels the event with the groups needed for comparison, such as a stretched or ordinary pullback. Cortiq then calculates the later price changes from the saved bars. You can inspect the detector under **Method & audit**.
 
+Cortiq reviews large evidence in batches under the same saved question. A clock-window response uses the opening price and the completed slots in the selected named window. A missing slot leaves the window's result unavailable. A missing history dependency can leave an individual setup field in its declared `Unknown` group while other supported measurements remain available.
+
 When a reviewer flags a setup, Cortiq checks its cited code or saved example against that question’s saved rules. When several questions each measure one group, their results together answer the study’s comparison. A confirmed code error goes back to the AI with the complete script and the failing example. If a question omits a group it was assigned, the repair needs a checked revision to that question. If the problem is in the input, the repair targets the affected file.
+
+If the detector review needs a checked example and the question offers **Open correction draft**, you can check built-in rules for that question using the original frozen data. Approve the replacement before it runs. The other answers stay with the original study. Questions that still require a detector need checked examples before another scan.
 
 For Topic and Gather research, use the action that matches the work you want to preserve:
 
@@ -131,11 +162,13 @@ For Topic and Gather research, use the action that matches the work you want to 
 | `Pause` | Stops at a safe stage boundary. A current provider response can finish and save first. |
 | `Continue` | Resumes the same saved study with its original intent, question target, period, frozen inputs, and completed stages. An unfinished provider response can need another call. |
 | `Re-run` | Opens a new saved draft with the original questions prefilled. Review its scope, check measurements, and approve it before starting. |
-| `Retry explanation` | Requests another AI explanation of retained measurements without repeating the measurements. |
+| `Retry explanation` | Starts a background retry using the saved measurements. The Research header shows the retry status. |
 | `Fix & continue` | Continues a repair using the saved failure. |
 | `Retry failed checks` | Checks the affected questions again using the study’s saved rules and frozen data. Keeps the measurements already saved. |
 
 After reopening Cortiq, interrupted Topic and Gather runs wait in `Paused` for `Continue`. Startup doesn't automatically restart AI calls. Closing the app stops local execution; continuing later uses the retained checkpoints.
+
+For a Topic study assigned to a Task, Cortiq automatically retries a failed explanation once when saved measurements are available. If an explanation still fails, the Task shows `Analysis incomplete`. Open the linked study to review the saved measurements and any validated answers.
 
 If Cortiq reports that the bundled Python sandbox is missing, use a desktop build that includes it. Then open the saved study and choose **Continue**. For an active Task with the same approved plan and no newer retry, Cortiq records the outcome on the existing Task without spending a retry slot.
 
@@ -153,9 +186,13 @@ Completed Topic studies open on `Results`; other execution states open on `Resea
 
 Read each result at its stated bar window. The results show how many setups were measured and give the saved reasons for unavailable outcomes. An additional window measured on the same setups appears as an exploratory result. If a question could not run, the failure explains what blocked it. Expand **Technical details** for the saved error.
 
+When a linked study uses a different date range or session setup, open it from **Research map** to read its own results. The goal summary carries an answer forward only when Cortiq can confirm that the study belongs to the same goal and covers the same scope. If the saved date range or the evidence linking the study to the goal is missing, that answer stays unavailable. Other verified answers remain visible.
+
 In **Results**, open **Input label counts** to see how often each saved label appears in the frozen file during the study period. The table counts observed bars by file and column, including excluded setups that never reached the measured results. Blank cells have their own count. A label absent from a fully counted column has zero observed rows. The date bounds show which bars were available, and later price-response windows have their own counts.
 
-For a completed M5 question about a prior UTC date’s high or a frozen Asia low, open **Method & audit** and select **Day-level audit**. A no-touch date has verified coverage for the relevant window. The audit also shows dates with incomplete coverage, unavailable references, or zero bars. For frozen Asia ranges, check the cutoff and reference bar times in UTC and London time alongside the opening cohort.
+For a question with a checked edge coverage rule, open **Method & audit** and select **Day-level audit**. Each edge has its own counts and date rows. The audit shows the first verified interaction where one occurred. A **No touch** result requires a verified level and complete coverage through the search cutoff. **Unknown** identifies missing bars, incomplete coverage, or an unavailable reference. Price responses are measured separately from these day counts.
+
+The day audit also supports older M5 questions about a prior UTC date’s high or a frozen Asia low. For those Asia range questions, it shows the cutoff and reference bars in UTC and London time alongside the opening cohort.
 
 ### Understand the numbers
 
@@ -170,6 +207,10 @@ Read the setup, horizon, units, and available count before interpreting a chart.
 Newer price-path studies also retain movement before each first extreme and the limits imposed by candle-level ordering. Any displayed reward/risk potential describes historical paths. It isn't trade expectancy, an assumed entry, or proof that a target beats a stop.
 
 Statistics use the complete eligible measured population. Browsable examples are a bounded selection, and missing outcome windows stay separate from measured responses. Counts across questions can overlap; adding them doesn't produce a count of independent trades. Review categorical groups and time-period variation alongside the pooled result.
+
+For a question that asks how many events occurred, Cortiq can verify the count once it checks the full scan interval and each event's recognition time. A recognized event still counts if its later price response is unavailable. A scan with incomplete coverage leaves the exact count unavailable.
+
+**Partially answered** means this study verified part of its goal. Open **Results** to see which requirements have evidence and which still need work. The study can keep a verified count even when every later price response is unavailable.
 
 Distributions retain extreme values in labeled tails. A small number of examples or a concentrated central chart doesn't establish that unusual outcomes are absent. Older studies retain their saved measurements and show unavailable fields where newer evidence wasn't recorded.
 
@@ -213,13 +254,21 @@ To change the question, files, or period, use `Start follow-up research`. The sa
 
 A **Current** Topic Learning offers **Draft Playbook**. Save a numbered version, then use **Research this strategy** on that Playbook to compare execution candidates. Research uses the complete archived population and verified original evidence, with one original input and a current causal execution file. Selected changed rules become a new version before later untouched Validation. Its proof belongs to that exact saved version; explicit validation publication remains separate. See [Testing a saved version](/cortiq-public/instrument-hub/#test-the-selected-saved-version) for the current limits.
 
+## Compare confirmation timing
+
+Open the completed Topic Research run that produced your saved Learning. Ask Copilot to compare timing, such as entering at the original setup versus waiting for a qualifying close or retest. Use a current managed file that reproduces the original research population. The comparison uses the original exposed period and applies the same order terms, protection, targets, and costs across the timing variants.
+
+Open **Confirmation timing study** and enter the saved study receipt. Compare the simulated fills, paired outcomes, avoided losses, and missed winners. **Unknown** includes setups for which a completed candle or an outcome is unavailable. Copilot can read the retained pairs by variant.
+
+To keep a result, ask Copilot to attach the study and chosen variant to a Learning draft for the original candidate. Review the Primary evidence and the attached timing result, then use **Save Learning**.
+
 ## Save a Learning
 
 Topic completion retains research evidence without automatically publishing Observations or a Learning. A Learning is a reviewed, plain-language conclusion backed by the saved measurements.
 
 1. Select `Draft a Learning with Copilot` and discuss the practical takeaway.
-2. Open `Saved Knowledge` in the study. Review the draft wording, citations, measurements, scope, and limitations. Edit or reject the draft if the evidence doesn't support the claim.
-3. Select `Save Learning` when the draft is eligible and represents the conclusion you want to retain.
+2. Select `Review Learning draft` on the Copilot card to open it in the study's `Saved Knowledge` view. Inspect the wording, citations, measurements, scope, and limitations. Edit or reject it if the evidence doesn't support the claim.
+3. Select `Save Learning` when the draft is eligible and represents the conclusion you want to retain. `Saving Learning…` appears while Cortiq checks the evidence and saves the Learning.
 4. Select `Open saved Learning` to review the published conclusion and its evidence.
 
 There is no fixed occurrence minimum for Learning review. Sample size, unavailable responses, overlapping evidence, and complete-population analysis determine how narrow the statement needs to be. Mixed directions or no consistent response can support a Learning; failed analysis or a proposed expectation cannot substitute for one.
@@ -236,7 +285,7 @@ Reopen the run from the instrument's research log. Confirm that the saved questi
 An edited definition or script no longer matches the published build, required custom columns need current build checks, or the requested dates exceed its coverage. Follow the file-specific launch message, rebuild, and inspect the preview.
 
 **Why are measurements visible but the explanation failed?**
-Measurement and interpretation are separate stages. Read the saved numbers and limitations, then use `Retry explanation` for another provider request. Successful question answers remain saved.
+Cortiq saves measurements and validated question answers as they finish. Open the saved study and select `Retry explanation` in the Research header. You can leave the page while Cortiq works. When you return, the header shows `Retrying explanation…` if the retry is still running. You can retry several studies at once. When a retry finishes, Cortiq sends a notification with its outcome and a link back to the study. If the study still has answers to recover, select `Retry explanation` again.
 
 **Can research trade on my account?**
 No. Research has a read-only tool surface. Generated data and setup-finder scripts run in a network-denied sandbox; the host supplies the historical data.

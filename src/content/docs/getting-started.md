@@ -48,7 +48,7 @@ Confirm these before installing:
 
 - 64-bit Windows 10 or Windows 11.
 - MetaTrader 5 installed on the same machine, for live trading.
-- A Cortiq activation key — a one-time €199 license that activates up to two machines. See [Licensing & support](/cortiq-public/licensing-and-support/) for what it includes and the 14-day refund.
+- A Cortiq activation key for up to two machines. See [Licensing & support](/cortiq-public/licensing-and-support/) for the trial, monthly and lifetime options.
 - A way to reach at least one supported AI provider — an API key, a local model endpoint, or a supported local agent (ACP) you can authenticate.
 - A clear answer to whether your first run is virtual or live (the section below explains why this matters).
 

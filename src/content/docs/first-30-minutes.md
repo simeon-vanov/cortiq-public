@@ -45,7 +45,7 @@ If activation fails, stop and resolve it before moving on — see [Installation 
 ### Minute 5–10 — Confirm MetaTrader 5 access
 
 1. Open MetaTrader 5 and confirm the correct terminal and account are running.
-2. Attach the `ZmqFacade` Expert Advisor to a chart with algorithmic trading allowed.
+2. Attach the `CortiqEA` Expert Advisor to a chart with algorithmic trading allowed.
 3. In Cortiq, open `Setup` → `MT5 Accounts` and confirm the right account is configured.
 4. Watch the topbar MT5 health indicator turn green.
 

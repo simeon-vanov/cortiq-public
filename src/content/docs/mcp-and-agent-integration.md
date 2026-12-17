@@ -126,7 +126,24 @@ The advertised tools depend on the connection's scope. Use the client's tool des
 
 Authoring follows the same compatibility rules as the app. A generated policy is a proposal until saved through the validated authoring path. Saving a draft does not establish launch readiness, and current source availability does not prove historical availability.
 
+Copilot can edit a saved Playbook creation draft from any page. An MCP client can find the draft with `list_playbook_drafts`, read its current fields and revision with `get_playbook_draft`, then save the requested fields with `update_playbook_draft`. If the revision has changed, read the draft again and review the new content before retrying. The result remains an editable draft in **My Playbooks**.
+
+`get_knowledge_run_status` shows the original goal, the current request, and the saved evidence for each research requirement. An unconfirmed method check appears at the goal level, alongside any verified evidence. When a requirement has more proof, call the tool again for the same run with its `id` as `goalRequirementId`, its `nextEvidenceOffset` as `goalEvidenceOffset`, and its `evidenceSha256` as `goalEvidenceSha256`. If the page has expired, read the first page again.
+
+When a Task reopens a checked research draft, `get_task_research_draft` returns `goalMethodCoverage` with the saved requirements and any measurement gaps. If `goalScopeLocked` is true, keep the current dates and session clocks when correcting the method. Ask the operator before changing the scope.
+
 Historical sentiment generation is unavailable. A backdated request cannot use today's web research as evidence for a past session. Preparation and profile history have different generation contracts; do not treat all supporting artifacts as interchangeable.
+
+### Read saved backtest reviews and Copilot replies
+
+A standalone MCP client can read saved assessments and Copilot replies across your local chats. Connect only a client you trust with that history. These reads start no new review and send no prompt to Cortiq's provider.
+
+1. Call `list_backtest_reviews`. Filter by `backtestId` or `symbol` to narrow the results.
+2. Pass the selected `workspaceId` to `read_backtest_review`. Each workspace keeps its own assessment, even if you reviewed the same run twice. An `unpublished` result means the workspace has no published assessment yet.
+3. Pass the review's `threadId` to `list_copilot_responses` to see replies in that conversation. Omit it to see recent replies across chats. Check `turnState` for replies still in progress.
+4. Pass a `messageId` to `get_copilot_response` to read the saved reply.
+
+For long assessments or replies, join the `content` pages in order. Pass `nextOffset` as `offset` and `contentHash` as `expectedContentHash` until `nextOffset` is null. If the review returns `nextDetailPage`, pass it as `detailPage` with `publicationContentHash` as `expectedPublicationContentHash`. Start each detail at offset zero without the previous page's hash. If you get `outdated`, start the read again.
 
 ### Keep notes
 

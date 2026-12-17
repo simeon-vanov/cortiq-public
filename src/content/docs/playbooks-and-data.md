@@ -24,7 +24,7 @@ The distinction matters when you investigate a decision. A rule can be clear whi
 | --- | --- | --- |
 | Playbook | Defines the trading rules and required supporting outputs. | `Preparation` → `My Playbooks` |
 | Execution policy | Defines access to the inputs used for assessment, entry, and management. | The playbook's `Execution policy` card, or `Tools` → `Data Access Policies` |
-| Indicator selection | Identifies the calculation, version, timeframe, parameters, and outputs. | The policy's `Indicators` section |
+| Indicator selection | Identifies the calculation, version, timeframe, parameters, outputs, and record count. | The policy's `Indicators` section |
 | Preparation package | Defines how a preparation report is generated, with its own policy and recipe. | The `Preparation` page |
 | Session or backtest | Applies the selected playbooks and actual effective policy to current or replay evidence. | [Sessions](/cortiq-public/sessions/) or [Backtesting](/cortiq-public/backtesting/) |
 
@@ -36,14 +36,106 @@ A saved policy can serve several playbooks and sessions. New session and backtes
 
 In a standard Copilot chat, describe the strategy and ask Copilot to create a playbook draft. Copilot saves the rules and any proposed execution policy as an editable draft while you stay on your current page.
 
+Copilot uses built-in guidance when you create, edit, or review a playbook. It helps you spell out what confirms a setup, what triggers entry, and what would make Cortiq wait or pass. For a saved playbook, you can ask, “Walk through an entry, a wait, and a pass. Which rule decides each one?”
+
 Open the draft under **My Playbooks** to review any open decisions. Use **Validate** to check policy coverage and **Save draft** to save the playbook as inactive.
+
+### Update a saved playbook with Copilot
+
+In a standard Copilot chat, name the saved playbook and ask Copilot to apply the specific changes. Review and approve the proposed update, then check the saved version Copilot reports. If you have unsaved edits open, the editor keeps them visible and tells you when a newer version is available.
+
+On the current playbook’s detail page, use **Active** to change its availability. The switch saves immediately and keeps the existing version.
 
 ### Author the rules and execution policy together
 
 1. Open or create a playbook in **My Playbooks**.
 2. Write the strategy rules and identify the required inputs.
 3. In **Execution policy**, select a saved policy or define the candle windows and indicator selections for this draft. Set exactly one timeframe to **Primary** and the remaining timeframes to **Secondary**.
-4. Select **Validate** and review the findings. **Save Playbook** saves the rules and policy together.
+4. Under **Inputs**, select the Preparation, Sentiment, and Instrument Profile packages the rules use. Mark required inputs as **Required**.
+5. Under **Schedule**, set the entry window in hours and minutes, the active days, and the time zone. Leave the hours empty for an all-day window. Use the optional first and last active dates to limit which days the playbook can open on.
+6. Select **Validate** and review the findings. **Save Playbook** pins the policy, package links, and schedule in the new version.
+
+On a saved version, select **Generate Artifacts** to generate all its enabled linked packages in one request. Open the package to change its generation skills, recipe, or data policy. Each package reports its own outcome.
+
+### Prepare research for a setup
+
+In a new or edited playbook, open **Setups and research**. Leave it empty for discretionary decisions. To describe a recurring opportunity, enter a name and what would make it recognizable, then choose **Add setup**. You can define up to eight setups.
+
+Set one preferred symbol. Under **Apply to**, choose the entire playbook or a named setup. Cortiq suggests current Learnings using shared wording and the primary timeframe. Read the finding and its scope before choosing a role and selecting **Attach**. You can save up to 24 links.
+
+- **Context** describes the market background.
+- **Support** and **Caution** highlight evidence for and against the idea.
+- **Execution** highlights entry or management research.
+- **Required consideration** asks the AI to explain its use or a mismatch. Review can flag an unanswered request. This role cannot permit or block an order.
+
+Save the playbook to pin the conclusion. If a finding changes, review the new conclusion before removing the old links and attaching it again. Removing a setup removes its links from the draft. Earlier versions keep their references.
+
+**Attached first, then library matches** allows Cortiq to look for other relevant evidence. **Attached only** limits automatic selection and prevents additional AI library lookups for the decision. When multiple playbooks share a decision, the stricter mode applies. Cortiq prioritizes required considerations and supplies up to three initial findings within the packet size limit. A missing finding is unknown evidence. Select **Create research draft** to prepare a question you can edit before starting a study.
+
+Enable Learnings when starting a backtest to use either mode. A replay can include general research completed after its market dates. For comparisons, keep the same playbook version, library, model and replay settings. The AI can still make different decisions.
+
+### Evaluate saved situations
+
+Open **Evaluate saved situations** from the chart evaluation page. Select a Decision Learning and one or more review situations. Choose a model and repeats, then check the requested AI turns before starting. This uses saved context and sends no orders.
+
+You can also compare two models or, for a single compatible situation, change the text of the Playbook while keeping the original constraints. These exploratory comparisons do not validate a warning. See [Track recurring decision mistakes](/cortiq-public/session-review/#track-recurring-decision-mistakes).
+
+### Evaluate a Playbook on a historical candle
+
+1. Select **Evaluate on chart** from a saved Playbook or from **New Playbook** or **Edit Playbook**. The workspace requires a Data Access Policy with one **Primary** timeframe. After setup loads, the chart opens on that timeframe and uses the first preferred symbol if the selected feed supports it.
+2. Pan left to load earlier candles, or use the chart toolbar to change the view. Select a closed candle and choose **Evaluate candle** beside **Trading model**. The button shows a spinner and stays disabled while the evaluation runs. The right price axis marks the selected close, and the chart dims the area after your selection. The assessment uses the Playbook's policy and data available through the selected close, with an empty simulated account.
+3. Read the result in Copilot. The chart draws the proposed entry, stop, target, or waiting conditions when the assessment supplies them. Expand **Evidence** to see and highlight the details. Expand **Inputs sent** to inspect what reached the trading model.
+4. Ask Copilot to change a Playbook rule in the working copy. Evaluate the same candle again and ask Copilot to compare the two runs.
+
+Ask Copilot to check a candle price or a time range on the selected feed. Give the date and time zone. Copilot can read additional completed candles through the selected close and distinguish them from the inputs used in the original evaluation. Select a later candle to ask about later data.
+
+To audit what the trading model saw, ask Copilot to review the inputs sent for an evaluation in the open workspace. It can read the captured system prompt, market and strategy data, and assessment schema for each round. It reports redacted text and omitted images when relevant.
+
+When you select a newer candle, the previous evaluation's cited price levels stay on the chart with their evaluation time until you evaluate the new candle.
+
+Use the back arrow to return to the Playbook. Edits from the workspace opened in **New Playbook** or **Edit Playbook** appear in that form. For a saved current version, choose **Save revision** to keep your evaluation edits as a new version. Historical versions support trying edits in the workspace.
+
+Each finished evaluation leaves a summary in the Playbook's Copilot chat. Reopen the chat to compare decisions across candles. If the evaluator kept waiting after a price level was crossed, ask which condition changed and where it came from.
+
+### Move to the next trigger on the chart
+
+1. Select a historical candle and choose **Evaluate candle**. Cortiq evaluates the draft at that close, including any unsaved edits.
+2. Choose **Move to trigger**. The chart advances using the same one-minute candles and host rules as an autonomous backtest. The candle on the displayed timeframe forms as those minutes are processed. Simulated orders, fills, stops, targets and exits carry forward.
+3. Check the trigger reason, the local and UTC times, and the chart when it stops. Choose **Evaluate trigger** when you're ready for the model to assess that moment.
+4. Choose a decision under **AI cycles** to revisit it. Open **AI cycle dialogue** to see the recorded inputs and response. Review **Simulated position events** for fills, stops, targets and other changes between decisions.
+
+If the available history ends first, Cortiq shows that no further trigger was reached and keeps the cycles you already evaluated. You can select a different closed candle to begin another scenario.
+
+For a watch that requires a close above or below a level, the chart shows the first price that qualifies at the feed's tick size. The original level stays in **Chart evidence**. For example, a reference at 3736.45 can require an M15 close of 3737.35 or higher after the volatility buffer. A forming candle can cross both prices without confirming the watch.
+
+Before moving to the trigger, check what the model plans to do if the setup confirms and when it would pass. Cortiq asks the model to prepare permitted entries early and explain what waiting could cost. Your Playbook's required confirmations still apply.
+
+In **AI cycle dialogue**, look for `costOfWaiting` in the inputs. When levels and space allow, it compares the room to a nearby chart level now and at the first qualifying close. It holds the spread constant and includes a spread reserve. A pullback can leave more room. A later close farther along the move can leave less. The example level is only a possible obstacle. The actual close, fill price and trade costs can differ.
+
+The historical **Daily Volume Profile** combines closed M1 data across the broker day at your selected bin width. At the maximum setting of 256 bins, Cortiq can process a wide day in batches. Smaller custom limits still apply to the entire day. Missing minutes can leave a replay snapshot incomplete.
+
+### Step through a saved Playbook with MCP
+
+Keep the desktop running with the historical feed connected. A standalone MCP client can use `playbook_evaluation` for one separate simulation without opening the chart workspace. The saved rules and any open chart evaluation stay unchanged.
+
+1. Use `prepare` with a new evaluation ID, the Playbook ID and current version number, account ID, symbol, and the starting close and end time in UTC. Use completed minutes. Keep the ID to check progress.
+2. Use `start` with the returned step token. The desktop uses the saved data policy and the configured trading model.
+3. Poll `status` while the state is `Running`. When it becomes `Ready`, use `move` with the latest token. The cursor advances without a model call. The previous decision keeps its original time.
+4. At `TriggerReady`, use `evaluate` with the new token to assess that trigger. If a response is interrupted, check `status` before retrying.
+5. Use `stop` to end the simulation. The desktop also stops it after 30 minutes without a request. After a desktop restart, prepare a new simulation.
+
+Each `start` and `evaluate` requires your approval for real AI usage. The replay approximates price movement from one-minute candles and may omit unavailable broker charges. All orders are simulated.
+
+### Try a rule change during replay
+
+Ask Copilot to change the working copy. For example, “Remove the second confirmation from the entry rule. Leave the stop and target rules unchanged.” Editing alone leaves the replay paused.
+
+- Choose **Reassess here** to test the revised rules at the current chart time. You can also ask Copilot to reassess here.
+- Once the chart has advanced, choose **Restart from first candle** to test the revised rules from your original selection. Step through the new triggers to see how the sequence changes.
+
+Both choices end the previous simulation, start with an empty simulated account and use trading model capacity for one assessment. The saved Playbook stays unchanged until you save a revision.
+
+Expand **Earlier draft at this close** to compare decisions when a previous draft was evaluated at the same time on this feed and instrument. Earlier positions, orders or settings may also have influenced the outcome. Selecting an earlier **AI cycle** only changes what you inspect. The chart time stays in place.
 
 ### Read compatibility and runtime status separately
 
@@ -59,7 +151,7 @@ Start and Resume check the actual effective policy against the selected playbook
 
 Cortiq calculates built-in indicators from MT5 OHLCV candles. It doesn't import arbitrary custom indicator buffers from your MT5 terminal.
 
-Select an exact catalogue version and configure its timeframe, parameters, outputs, `Required` or `Optional` status, and whether provisional values are allowed. Saved selections don't automatically switch to a newer version.
+Select an exact catalogue version and configure its timeframe, parameters, outputs, record count, `Required` or `Optional` status, and whether provisional values are allowed. Saved selections don't automatically switch to a newer version.
 
 Open `Tools` → `Indicators` to inspect an indicator's explanation, calculation requirements, outputs, and trading guidance. Prompt-presentation settings belong to that exact version and affect every policy referencing it. They change how values reach the AI, rather than the underlying calculation or chart series.
 

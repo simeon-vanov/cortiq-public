@@ -35,9 +35,25 @@ Copilot doesn't run an autonomous trading loop. [Sessions](/cortiq-public/sessio
 4. Inspect the answer, evidence cards, and any proposed action. Approve or save the specific change when required.
 5. Open the resulting entity or run to verify its saved state.
 
-Use the composer model and thinking-effort selector to choose settings for subsequent turns. A change doesn't alter an active request. Skills apply through explicit attachment; Copilot doesn't choose instructions from your entire skill library on its own.
+Use the composer model and thinking-effort selector to choose settings for subsequent turns. A change doesn't alter an active request. Attach skills from your library when you want Copilot to use them. Cortiq automatically supplies its built-in guidance when you [write or review a playbook](/cortiq-public/playbooks-and-data/#draft-a-playbook-with-copilot).
 
 Dedicated Review conversations use the configured Review model and verified maximum effort. Their saved scope and evidence tools remain pinned. See [Session review](/cortiq-public/session-review/) to prepare, start, or reopen one.
+
+### Look up information from a connection
+
+1. Open **Settings → General → Connections**. Choose **Add Open Market Journal** or **Add custom MCP server**.
+2. For Open Market Journal, create a personal access token in [Open Market Journal MCP access](https://openmarketjournal.com/puzzles/profile/mcp). Paste it into the bearer token field. For a custom server, use its public HTTPS Streamable HTTP endpoint and the authentication supplied by the server.
+3. Select **Test and discover** to review the available tools. Choose the lookups you want this connection to offer, then select **Save reviewed tools**.
+4. Open an ordinary Copilot chat with a supported AI connection. Select **Connections** beside **Skills** and choose the tools for this chat.
+5. Ask for the information you need. For example, ask Open Market Journal for Daily Context on a specific trading date. Read the endpoint and complete arguments on the approval card before selecting **Allow once**.
+
+The connected server receives the approved arguments. Your selected AI provider receives the returned excerpt. Credentials are stored on this Windows device. A local subscription adapter can still send the excerpt to its underlying AI provider. Check **External sources** in the chat for retrieval dates, available citations, and lookup outcomes.
+
+Custom servers can use no authentication, a bearer token, a named API key header, or OAuth with a registered public client and loopback callback. Use fixed URL parameters only for public values such as a region. Enter secrets in the credential or custom header fields. Open Market Journal uses its personal access token option in Cortiq.
+
+Connections are attached to a specific chat. Skills and page context cannot attach them. Dedicated Review, preparation, replay, and automated workflows do not offer these lookups. A change to the AI connection may require permission to share existing chat history. You can start a fresh chat if you want to keep those excerpts with the original provider.
+
+To pause a connection, select **Disable** in Settings. To clear its local credentials, select **Disconnect**. For a bearer token, you can also revoke the token on the service that issued it. Detaching or removing a connection does not remove citations already saved in a chat or recall data already sent.
 
 ### Keep the chat on the right context
 
@@ -109,11 +125,19 @@ If you want to report the issue, ask Copilot to prepare a bug report from the re
 
 Ask Copilot to find Learnings relevant to a setup, compare findings, or browse your saved library. Search covers indexed Learnings across the library; a chart or session limits market knowledge to its instrument. Copilot can inspect the supporting sections and look for conflicting findings before applying a conclusion.
 
+When a saved Research Learning is too large to read in full, Copilot can use a compact version. It keeps the finding, setup, case counts, closing results, price movement, limits and open questions together. Ask which group and time window match your chart. A search result alone doesn't mean the AI used the Learning.
+
+To check the cost of waiting, ask Research to compare two candle closes **on the same cases**. For example, how much movement remained between the first and fourth closes? New studies measure each change relative to the original setup price before taking the median. Check how many cases had both closes, the spread of results, and what happened after a higher or lower first close. Two separate medians can't answer this question.
+
+When reviewing a Learning draft, check which questions the finding covers and which remain open. Save the Learning to make it available to sessions. A draft stays with its study.
+
 For app questions, ask how to complete a task, such as “How do I pause a backtest?” Copilot searches the bundled official documentation and links to the relevant public page. Documentation explains the app; it doesn't provide market evidence.
 
 Indexing and semantic search run locally. Retrieved text is included in the request to your configured AI provider when Copilot uses it. An incomplete index or unavailable semantic search is reported, so an empty result doesn't prove your library contains no relevant finding.
 
-In a backtest, Learning access follows the run's `Use Learnings` setting. Enabled runs use current general knowledge, including later research, while individual examples and outcomes respect replay time. See [backtest setup](/cortiq-public/backtesting/) before interpreting those results.
+In **Evaluate on chart**, **Use Learnings** starts on. Turn it off before starting a replay to assess the Playbook without library context. Standalone MCP evaluations can opt in with `selection.useLearnings`. Check the decision for which Learnings were supplied and which the AI cited.
+
+In a backtest, Learning access follows the run's `Use Learnings` setting. Enabled runs and chart evaluations use current general knowledge, including later research, while individual examples and outcomes respect replay time. See [backtest setup](/cortiq-public/backtesting/) before interpreting those results.
 
 ### Inspect a research study
 
@@ -142,6 +166,12 @@ Check that **Planned work** has one research step per study. Use **Edit** if you
 
 The **Journal** shows milestones, questions, results, and failures. Expand **Copilot turn details** to see routine start and completion events.
 
+To change an unfinished Task's numeric limits, open **Budget and mandate → Edit limits**. For research, you can increase or decrease planned runs, retries, follow-ups, and questions per run. You can also change limits such as Copilot turns, attempts per step, and simultaneous long-running steps. The form shows the limits that apply to the Task's approved work.
+
+Choose **Review limits**, check the proposed changes and plan coverage, then choose **Save limits**. Used runs and turns remain charged. If the Task is paused, choose **Resume** when you're ready. Copilot revisits unresolved research that has room for another attempt and checks the repair before queuing it. Completed studies and earlier attempts stay in the Task history.
+
+For a stopped Task, choose **Budget and mandate → Edit limits and reopen**. Adjust the limits and select **Save and reopen** after reviewing the changes. The same Task returns to **Paused** with its study history and run charges. Select **Resume** when you're ready to continue.
+
 After a Copilot turn makes no progress, Cortiq retries once if the Task stays **Running** and idle for two minutes with approved work pending. The **Journal** records the retry, which uses one Copilot turn from the Task’s budget. If the retry fails or also makes no progress, open **Needs you** to give Copilot direction.
 
 Task Copilot can inspect and reuse suitable managed research data. If a shared file needs changes, the Task can create its own file for the planned study within the approved dates. When a retry needs a file build, it can first prepare the linked draft, then build or repair its own file and collect the required earlier bars. The Task journal shows the build result. Copilot checks the preview and rechecks the study with the repaired inputs.
@@ -169,6 +199,14 @@ The standalone chart remains an analytical workspace without trade execution eve
 For saved trading history, ask for a concrete period and comparison, such as “Compare my closed-trade results by day this week.” Copilot can use recorded trade analytics and inline charts where those tools are available. Check the included accounts, time range, and source before interpreting a total.
 
 In a live chat, paste a public URL and ask Copilot to read it. For market data, ask for the source's observation date as well as the value. Historical replay uses evidence bounded by the replay time.
+
+### Analyse candles in Manual replay
+
+Select **Mark candles for Copilot** in the replay chart, then select a completed candle to add it to the composer. The draft shows the candle's UTC opening time and the chart's local time. Send the message when you're ready.
+
+An earlier candle uses the evidence available by its close. Your replay stays where it is. Chart changes and simulated orders are unavailable during that inspection. Return to the current view for those actions and to continue the active plan.
+
+Add several candles to inspect each at its own close. Start the message with `/compare-candles` to see how those readings changed through the latest selected close. If the replay view moved while you were drafting, clear the selection and add the candles from the current view.
 
 ### Request an independent debate
 

@@ -24,7 +24,7 @@ Preparation generation uses a separate policy and recipe. Its output can become 
 
 - Write the playbook rules you want to support, including indicator parameters and required report types.
 - Configure an AI connection for explicit compatibility reviews or AI policy generation.
-- Connect the default MT5 account if you want to inspect a live payload with `Test Data`.
+- Connect the default MT5 account if you want to preview the AI-facing market data with `Test Data`.
 - Identify other playbooks or runs using a saved policy before editing it. Use a separate policy when you want an independent experiment.
 
 ## How to use it
@@ -57,11 +57,13 @@ Generation resolves concrete candle and indicator requirements against Cortiq's 
 
 To start independently, open `Tools` → `Data Access Policies` and select `New Data Access Policy` or `From Template`. Name the policy, configure its inputs, and create it. A standalone policy without connected playbooks uses configuration checks; it doesn't need an AI model merely to save.
 
+To update a saved policy through Copilot, open its detail page or name the policy in a standard chat. Describe the change and ask Copilot to save it. If two policies share a name, specify the saved policy ID.
+
 ### 3. Choose timeframes and history
 
 Set exactly one timeframe to `Primary` and the others to `Secondary`. Give each timeframe a reason to exist: structural context, setup evidence, or entry confirmation.
 
-Set `Candle Count` to cover both the rule's lookback and the indicator's calculation requirements. Indicator details show lookback and warm-up needs; parameter choices can change those needs. A larger number isn't useful if the strategy never uses that history.
+Set `Candle Count` to cover the raw candle history the rules need. Cortiq fetches the calculation history for each indicator automatically.
 
 Every autonomous assessment receives the configured rolling numeric history for every permitted timeframe, including unchanged history when no new candle has closed. `Primary` supplies scheduling context; `Secondary` does not mean that timeframe disappears from continuing assessments. Accepted watches and runtime conditions govern meaningful wakes. `Legacy feed health timeframe` is a feed-recovery fallback.
 
@@ -69,19 +71,23 @@ Required history beyond the supported collection limit or evidence budget is a c
 
 ### 4. Bind exact Cortiq indicators
 
-1. Add the indicator's timeframe to the policy.
-2. Select `Add indicator`.
-3. Find the calculation in the catalogue and inspect its purpose and outputs.
-4. Set the timeframe and parameters.
-5. Choose the outputs the rules use.
-6. Select `Required` or `Optional`, and choose whether to `Allow provisional values`.
-7. Select `Add indicator` or `Save indicator` in the dialog.
+1. Select `Add indicator` and find the calculation in the catalogue.
+2. Set its timeframe and parameters. You can pick a timeframe that has no raw candle delivery.
+3. Choose the outputs the rules use and enter the number of records to send to the AI.
+4. Select `Required` or `Optional`, and choose whether to `Allow provisional values`.
+5. Select `Add indicator` or `Save indicator` in the dialog.
+
+Select `Full details` in the picker to open the exact indicator version. Use the back action on the indicator page to return to your policy draft and continue editing.
 
 Use `Required` for an input the rule cannot evaluate without. A failed required calculation blocks that use; an optional failure remains a visible warning. Provisional values describe a calculation that can still change, so they don't satisfy a rule requiring confirmed closed-candle evidence.
 
 Cortiq computes these values from MT5 candles using its built-in catalogue. Arbitrary custom MT5 indicator buffers aren't policy inputs. Stored selections retain the exact version, parameters, and outputs instead of automatically adopting a later version.
 
-Indicator details also hold shared AI presentation settings, such as inline values, a separate indicator section, duplicate removal, and trading guidance. Changing those settings affects every policy using that exact version. It doesn't change raw calculations, chart values, or research data.
+Select `Active FX Session Levels` for a separate table of the current Asia, London, and New York levels. The table shows both sessions during an overlap. Choose which levels the AI needs, such as the high and low. Cortiq needs candles from the session opening to calculate those levels.
+
+ZigZag swings appear in a separate prompt section with the pivot time, swing high or low, price, and confirmation time. Ask for 10 records to send the latest 10 confirmed swings when history supports it. If `Remove adjacent duplicate values` is enabled in the exact indicator version's settings, Cortiq filters repeats before counting records.
+
+Daily Volume Profile sends one snapshot for the MT5 broker day with the point of control (POC) and the low and high of the 70% value area (VAL and VAH). During live trading, the profile counts MT5 price ticks from broker midnight through the observation time. For backtests, historical days, and preparation, Cortiq groups each closed one-minute candle's tick volume at its typical price. The preview shows the anchor and observation times on the MT5 clock. If the broker clock or live tick history is unavailable, Cortiq reports the profile as unavailable.
 
 ### 5. Choose context and budget
 
@@ -107,9 +113,9 @@ Use `Fix with AI` for proposed editor repairs. Its changes remain unsaved until 
 
 Reopen the saved playbook's `Execution policy` card. Check that it shows the intended saved policy and matching review, then expand `View full policy configuration` for counts, versions, parameters, outputs, and limits. Opening the card doesn't start another AI review.
 
-For a collection check, open the saved policy and select `Test Data`. Choose a message tier and symbol, then select `Run Test`. The dialog displays the live payload or an explicit error using the default MT5 account. `Preview Tokens` estimates size; neither action proves historical coverage or validates a trade signal.
+For a collection check, open the saved policy and select `Test Data`. Choose a message tier and symbol, then select `Run Test`. The dialog formats data from the default MT5 account as it appears in the AI's market data message. It shows the retained candle and indicator records and any available policy context. The live token estimate uses the displayed text. Use historical coverage and backtest checks to evaluate past data and trade signals.
 
-`Initial`, `Stream`, and `Analysis` in `Test Data` describe that collection preview. They don't describe the current autonomous assessment's rolling-history delivery.
+`Initial`, `Stream`, and `Analysis` in `Test Data` set the scope of the live sample. For the rolling windows used during autonomous assessments, see [Candle windows](/cortiq-public/trading-cycle/entities/data-packages/#candle-windows).
 
 When a session or backtest runs, inspect `Input checks and data requests` for what actually arrived at its cutoff. Successful configuration review and successful current delivery are separate checks. Required report coverage and expiry still apply, especially in historical replay.
 
