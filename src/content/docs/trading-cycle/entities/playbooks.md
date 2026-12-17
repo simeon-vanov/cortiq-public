@@ -35,6 +35,10 @@ In autonomous sessions and backtests, Cortiq asks the AI to compare scenarios an
 
 The AI can revisit the previous plan when new evidence arrives. The plan alone places no order and creates no alert. Check the recorded action, watches and Trade Ideas to see what Cortiq will follow.
 
+Cortiq shortens long notes and uses the action reason when a plan lacks a decision. For an entry with a target in R, check Cortiq's calculated prices at the admission quote. The execution record shows the actual fill.
+
+If your playbook calls for a position review, specify how many primary candles to wait after the fill and what to reassess. Check the entry decision for the scheduled review. A time mentioned only in the AI's explanation creates no reminder. Cortiq counts completed candles after the fill and checks that the position is still open. Your management rules continue to apply.
+
 ## Sources, versions and evidence
 
 Open a Current Learning and select **Draft Playbook**, or start independently from **New Playbook**. A draft may link several current conclusions for the same instrument. Save a numbered Draft version before strategy research.
