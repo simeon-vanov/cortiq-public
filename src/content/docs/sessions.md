@@ -61,6 +61,12 @@ The session agent chooses how each idea follows the setup.
   The idea can set later watches and derive the entry, stop and target
   when the evidence is ready. Cortiq validates the order before submission.
 
+When a setup has several possible outcomes, the AI can save up to three alternative market entries together. For example, a short on rejection and a long after a breakout and retest can compete for one entry. Once Cortiq accepts one entry for submission, the others end. A later broker rejection does not activate a backup trade.
+
+Each alternative can wait for up to two conditions in order, then a fresh Bid inside a price zone. A Bid threshold includes a touch. A candle must close strictly beyond a closing threshold. After a Bid touch, a confirming candle must open at or after the touch. In a backtest, a wick through the zone between sampled quotes can go unfilled.
+
+Cortiq uses the primary timeframe’s ATR at planning time to buffer the chosen stop level. It can narrow the zone to leave room for the requested reward after spread. It checks the current quote again before submitting. An early touch of the objective or expiry ends the alternative. The AI can make a cancellation by candle close apply from the start or only after confirmation.
+
 When you delegate order choice, Cortiq prefers a broker limit or stop order for an entry at a prepared price. If entry depends on a condition Cortiq can detect locally, it can arm a market order in advance. Once the condition and execution checks pass, Cortiq can submit without waiting for another AI response. Your specified order type, entry timing, and any required review or approval take precedence.
 
 Preparing an order reduces the time price can move during an AI decision. A pending order can expire unfilled, and the price available for a market order can change before it fills.
