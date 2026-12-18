@@ -50,7 +50,9 @@ Select **Suggest trade ideas** in Copilot to request up to three setups for the 
 
 For a new idea, Copilot uses the timeframe you specify or defaults to the open session chart. If the entry depends on candles and the chart timeframe is unavailable, Copilot asks which timeframe to use. It also asks when an unclear entry or confirmation rule would change when the idea can trade.
 
-When you or Copilot enter exact prices, Cortiq checks the broker's stop and freeze distances, tick size, and spread-adjusted reward/risk against the effective limits. The proposal or planner shows conflicts while you can still edit the draft. An idea with a confirmed price conflict stays in draft until you resolve it. For setups that depend on a future fill, Cortiq identifies the checks that have to wait for that price.
+For an R target, Cortiq multiplies the distance from the executable entry to the stop by the requested multiple and rounds the target outward to a broker tick. For example, a buy at 100.20 Ask with a stop at 99.20 Bid has a 1R target of 101.20 Bid. The spread is already in those prices. Commissions, slippage and other charges can change the realized result.
+
+When you or Copilot enter exact prices, Cortiq checks the broker's stop and freeze distances, tick size, and reward/risk against the effective limits. The proposal or planner shows conflicts while you can still edit the draft. An idea with a confirmed price conflict stays in draft until you resolve it. For setups that depend on a future fill, Cortiq identifies the checks that have to wait for that price.
 
 With an idea open on the session chart, select **Plan** to show its price levels. The labels identify the trigger, pending order, stop, target, cancellation, and zone bounds when the plan defines them.
 
