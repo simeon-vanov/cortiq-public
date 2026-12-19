@@ -157,6 +157,10 @@ When an idea still needs a decision, Cortiq can wait for Bid or Ask to be inside
 
 If your playbook permits a mechanical entry, specify which conditions complete the decision and what would cancel it. A confirming close can move the price beyond your entry range. Cortiq can show the AI when the same stop and target would then require another pullback.
 
+For example, after a confirmed rejection, you can ask for a short on a return to a price range. Say whether to cancel on an observed Bid reaching a level above the range or wait for a completed candle to close above it. A one-minute replay can miss a brief move between observed quotes.
+
+For extra room beyond a swing, specify a distance in price units or a multiple of the primary timeframe's ATR. The swing can still invalidate the setup before entry. Playbook Evaluation and order preparation use the same stop calculation.
+
 ### Monitor and stop a session
 
 Open the session to read its live chart, trades, decisions, recorded runs, settings, alerts, and reviews. Use `Manual Order` to reveal the chart's order ticket. The [charting guide](/cortiq-public/charting/) explains drawings, indicators, and decision markers.
