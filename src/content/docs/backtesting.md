@@ -154,6 +154,10 @@ The default Autonomous replay assessment can weigh the case for a different acti
 
 For a fixed stop and objective, the assessment can use the qualifying range of entry prices at the captured spread. Check that range when a plan calls for another close or a pullback. The approved entry conditions and simulated execution checks still apply.
 
+An AI Trade Idea can ask for a review as price approaches a level. The review may happen before the planned entry price is available. It gives the AI time to check the setup and leaves the order conditions unchanged.
+
+When candle data is available, the AI can compare levels the last candle crossed and closed back through, the entry prices that leave room for 1R or 1.5R, and how often recent pullbacks reached a given distance during a candle or at its close. A candle can touch a level without closing there. Those counts describe recent price movement and cannot tell you whether an order would have filled.
+
 ### Start a replay from an MCP client
 
 Use `start_backtest` with the MT5 account ID, symbol and UTC start and end times. Set `acknowledgeWarnings` to true only after accepting the replay approximations and any AI costs. For example, add these fields to run a saved playbook with Learnings and a 200-cycle cap.
