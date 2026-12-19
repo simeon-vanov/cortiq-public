@@ -98,6 +98,8 @@ If a market idea is waiting for an entry plan, a fresh candle close strictly bey
 
 When a setup requires a price touch followed by a separate candle confirmation, the confirming candle must open after the touch. A bearish retest of a swing high must close below that high. A bullish retest of a swing low must close above that low.
 
+When the relevant prices and candles are available, Cortiq can show the AI how much room a close would leave for an entry. For example, if a buy needs a Bid close above 100.00 and the last price that fits 1.5R is 100.02, a tick size of 0.01 leaves two possible closes. A close at 100.03 would confirm the move but leave too little room for that reward. This comparison uses an example stop, objective and spread. Your playbook and the checks at the actual entry still apply.
+
 Check the idea's current lifecycle and approval status after edits. Copilot draft preparation does not grant permission to enable it. See [Agent permissions](/cortiq-public/agent-permissions/) for the approval boundaries.
 
 ### Position sizing
