@@ -36,6 +36,8 @@ Don't use trade ideas as a replacement for your core playbook library. If the lo
 
 An autonomous session can create an idea once the setup from a pinned playbook is established. The idea waits for its remaining entry conditions and follows its own invalidation or expiry. For example, a trend pullback idea records the trend evidence at creation and watches for the pullback and confirmation.
 
+When a decision proposes a group of entry scenarios, Cortiq checks for steps that would trigger an active cancellation or reach the objective before entry. For example, with a tick size of 0.01, the first possible close above 107.99 is 108. If a buy scenario ends at 108, that close would end the idea. Cortiq flags the conflict and leaves the group unarmed. A brief touch can still be valid when only a candle close would cancel the idea.
+
 Before entry, the idea’s saved invalidation still applies when Cortiq checks whether the setup qualifies. If the specified price or candle close invalidates the setup, the idea ends. A time-limited idea can also expire at its deadline.
 
 A market entry has a protective stop for the resulting position. If Cortiq submits a pending Limit or Stop order, a separate cancellation rule can cancel that order while it is unfilled. The pending order also has a finite broker expiry.
