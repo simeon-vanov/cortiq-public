@@ -151,6 +151,10 @@ While an autonomous session waits, it can watch for evidence that could change i
 
 Live sessions, Autonomous backtests, and approved automated Trade Ideas share this assessment workflow. Their data cutoffs, execution authority, approvals, and risk checks remain specific to their context. A chart price alert only notifies you; it does not create an assessment watch or authorize a trade.
 
+If two market questions expire close together, Cortiq can review them together or include them in an upcoming scheduled review. On primary timeframes of 15 minutes or less, Cortiq can wait up to one primary candle for that review while monitoring is available. Price triggers and position checks keep their own timing.
+
+If your playbook permits a mechanical entry, specify which conditions complete the decision and what would cancel it. A confirming close can move the price beyond your entry range. Cortiq can show the AI when the same stop and target would then require another pullback.
+
 ### Monitor and stop a session
 
 Open the session to read its live chart, trades, decisions, recorded runs, settings, alerts, and reviews. Use `Manual Order` to reveal the chart's order ticket. The [charting guide](/cortiq-public/charting/) explains drawings, indicators, and decision markers.
