@@ -100,6 +100,8 @@ When a setup requires a price touch followed by a separate candle confirmation, 
 
 When the relevant prices and candles are available, Cortiq can show the AI how much room a close would leave for an entry. For example, if a buy needs a Bid close above 100.00 and the last price that fits 1.5R is 100.02, a tick size of 0.01 leaves two possible closes. A close at 100.03 would confirm the move but leave too little room for that reward. This comparison uses an example stop, objective and spread. Your playbook and the checks at the actual entry still apply.
 
+The last-candle example puts the stop one tick beyond the buffered boundary when that boundary falls exactly on a tick. For example, a buy with a candle low of 100.00, a one-ATR buffer of 2.00 and a tick size of 0.01 has an example stop of 97.99. Cortiq uses its primary timeframe Wilder ATR for this buffer. A chart indicator may show a different value, and broker rules can require a wider stop.
+
 Check the idea's current lifecycle and approval status after edits. Copilot draft preparation does not grant permission to enable it. See [Agent permissions](/cortiq-public/agent-permissions/) for the approval boundaries.
 
 ### Position sizing
