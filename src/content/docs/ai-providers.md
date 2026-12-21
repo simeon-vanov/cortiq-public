@@ -12,7 +12,7 @@ Cortiq uses your own AI accounts. Configure the connection first, then choose th
 
 A model selection includes three parts: the provider, the connection type, and the model. Cortiq uses the selected combination and reports a failure when it cannot run. It does not switch to another provider to hide the failure.
 
-The current connections are `API` and `Subscription`. Subscription connects to a locally installed, authenticated Codex or Claude agent through ACP. Legacy CLI and browser selections are not supported routes for current AI workflows.
+The current connections are `API` and `Subscription`. Subscription connects to a locally installed, authenticated Codex, Claude, or Antigravity agent through ACP. Legacy CLI and browser selections are not supported routes for current AI workflows.
 
 An external MCP client is a different workflow: your outside client calls Cortiq tools. Cortiq does not invoke that client as an AI provider. See [MCP and agent integration](/cortiq-public/mcp-and-agent-integration/).
 
@@ -22,6 +22,7 @@ An external MCP client is a different workflow: your outside client calls Cortiq
 | --- | --- | --- |
 | ChatGPT / OpenAI | Your OpenAI API key. | Your authenticated Codex connection. |
 | Claude | Your Anthropic API key. | Your authenticated Claude connection. |
+| Antigravity / Google | Unavailable. | Your authenticated Antigravity CLI (`agy`) connection. |
 | Gemini | Your Google API key. | Unavailable. |
 | OpenRouter / compatible endpoint | Your key and compatible endpoint. | Unavailable. |
 | Local Model | A local OpenAI-compatible endpoint. | Unavailable. |
@@ -42,9 +43,9 @@ Use `Local Model` for a service running on your computer or private network. Ope
 
 ### Configure a subscription connection
 
-1. Open the ChatGPT or Claude provider and choose `Subscription`.
-2. Use the connection setup controls to install or repair the supported local runtime when required.
-3. Authenticate directly with the provider using `Re-authenticate`.
+1. Open the ChatGPT, Claude, or Antigravity provider and choose `Subscription`.
+2. For ChatGPT and Claude, use the connection setup controls to install or repair the supported local runtime when required. For Antigravity, install Google's official Antigravity CLI (`agy`) and restart Cortiq.
+3. Authenticate directly with the provider using `Re-authenticate` (or `agy login` for Antigravity).
 4. Load the available models and select a `Subscription model`.
 5. Save the selection and verify the connection.
 
@@ -108,6 +109,7 @@ Sentiment generation first gathers current web evidence through the selected pro
 | Claude API or Subscription | Supported. |
 | Gemini API | Supported. |
 | OpenRouter API | Supported. |
+| Antigravity Subscription | No verified live-search source-URL adapter. |
 | Local Model | No verified live-search adapter. |
 
 Research charges and limits belong to the selected provider account. Cortiq does not require a separate search-service key for these supported paths. If research fails, the report is not saved and another provider is not used automatically.
