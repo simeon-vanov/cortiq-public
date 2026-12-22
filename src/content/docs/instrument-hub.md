@@ -23,6 +23,7 @@ The Hub connects research to trading without treating a research finding as an e
 | **Overview** | Read the market's current summary, review activity and playbook maturity, and open supporting context. |
 | **Knowledge** | Browse Observations, Learnings and Playbooks, or gather observations separately. |
 | **Data** | Build and manage the historical data files used by research. |
+| **Benchmarks** | Save personal decision sets for this instrument and rerun them after Playbook or Learning changes. |
 
 Select **Research a topic** to create a saved study draft, or the research-run count to open the instrument's research history. See [Research](/cortiq-public/research/) for launch settings, data requirements, saved answers, and continuation.
 

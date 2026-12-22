@@ -80,6 +80,18 @@ Open **Evaluate saved situations** from the chart evaluation page. Select a Deci
 
 You can also compare two models or, for a single compatible situation, change the text of the Playbook while keeping the original constraints. These exploratory comparisons do not validate a warning. See [Track recurring decision mistakes](/cortiq-public/session-review/#track-recurring-decision-mistakes).
 
+### Build and rerun personal decision benchmarks
+
+Save specific historical decision cutoffs into a personal benchmark when you want to see how a Playbook or Learning edit changes decisions on the exact same situations.
+
+1. Select **Add to benchmark** from **Evaluate on chart**, a **Backtest** cycle, **Speed-1** mechanical results, or a **Review** decision, or use **Import batch** inside a benchmark to preview and import a validated local JSON set. Saving spends no model capacity and sends no orders.
+2. Open the benchmark from the Instrument Hub **Benchmarks** tab, the sidebar **Benchmarks** page, or the linked benchmarks card on a Playbook, Learning, or Research detail page.
+3. Select **Run baseline** to evaluate every saved cutoff independently and pin the first complete run as your reference.
+4. Edit and save a new Playbook version, or review and save a Learning. Cortiq flags linked benchmarks with specific badges such as **Entry rule changed**, **Research ready to review**, **Research may have changed**, or **Pinned finding changed**.
+5. Select **Run again** to rerun every saved case with frozen launch-time Playbook and Learning snapshots.
+
+The comparison opens on **Changed** decisions first so you see what moved beside the frozen pre-decision chart. Behavior changes (action, direction, levels, management, trader agreement, and expected behavior) stay separate from fixed-trade historical payoff and cost of filtering (losses avoided, gains missed, and net R change). Stored historical outcomes stay hidden from the model and stay collapsed in the report until you select **Reveal outcome**. Incomplete runs withhold full-set totals and cannot be promoted to reference until resumed or retried.
+
 ### Evaluate a Playbook on a historical candle
 
 1. Select **Evaluate on chart** from a saved Playbook or from **New Playbook** or **Edit Playbook**. The workspace requires a Data Access Policy with one **Primary** timeframe. After setup loads, the chart opens on that timeframe and uses the first preferred symbol if the selected feed supports it.
