@@ -92,6 +92,8 @@ Save specific historical decision cutoffs into a personal benchmark when you wan
 
 The comparison opens on **Changed** decisions first so you see what moved beside the frozen pre-decision chart. Behavior changes (action, direction, levels, management, trader agreement, and expected behavior) stay separate from fixed-trade historical payoff and cost of filtering (losses avoided, gains missed, and net R change). Stored historical outcomes stay hidden from the model and stay collapsed in the report until you select **Reveal outcome**. Incomplete runs withhold full-set totals and cannot be promoted to reference until resumed or retried.
 
+You can also inspect, create, capture, import, compare, and launch Decision Benchmarks from Cortiq Copilot or external MCP clients (for example `list_decision_benchmarks`, `compare_decision_benchmark_runs`, `import_decision_benchmark_cases`, and `start_decision_benchmark_run`). Read tools keep protected outcomes hidden unless `includeProtectedOutcomes` is explicitly enabled, and benchmark runs execute through the running desktop app so the single active-run slot and progress banner stay synchronized.
+
 ### Evaluate a Playbook on a historical candle
 
 1. Select **Evaluate on chart** from a saved Playbook or from **New Playbook** or **Edit Playbook**. The workspace requires a Data Access Policy with one **Primary** timeframe. After setup loads, the chart opens on that timeframe and uses the first preferred symbol if the selected feed supports it.
