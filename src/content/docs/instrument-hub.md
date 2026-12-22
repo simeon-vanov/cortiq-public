@@ -37,6 +37,10 @@ Select **Research a topic** to create a saved study draft, or the research-run c
 
 Verify the result by opening the saved Learning and following its source research and evidence. A completed study and a saved Learning are separate outcomes.
 
+## Historical price precision
+
+The data preview and CSV export keep finer decimal places in historical open, high, low and close prices when the file contains them. If a broker changed its quote precision, export the file again before using an older, rounded CSV for research. An export can't recover digits already missing from the source.
+
 ## Use Learnings and Playbooks
 
 **Learnings** save conclusions about measured market behavior. **Playbooks** contain the trading rules you develop and test. **Observations** keeps the facts behind your research and reviews visible alongside them; you can browse each view independently.

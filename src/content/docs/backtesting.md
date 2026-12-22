@@ -219,7 +219,9 @@ Follow the dedicated Copilot chat and inspect the assessment and its coverage in
 
 Replay results depend on the historical data and broker evidence available to Cortiq.
 
-- **Candle fills are approximate.** M1 OHLC doesn't reconstruct tick order, intraminute spread movement, or actual slippage. Ambiguous exits use conservative SL-first ordering after available lower-timeframe evidence.
+- **Check historical tick coverage.** Install and reload the current Cortiq EA on the selected MT5 account. Manual and autonomous replay use the last recorded bid and ask inside a completed candle for a decision at its close. Pending orders and open positions use the quotes in time order. Buys open at the ask and close at the bid. Sells use the opposite sides.
+- **If tick history is incomplete**, synchronize the instrument's tick history in MT5 or choose a period with coverage. Cortiq can't determine an old spread from the current number of decimal places alone. Earlier saved results stay unchanged. Rerun a study to reassess its fills.
+- **Execution is simulated.** A quote touching a stop or target triggers the simulated exit at the planned level. Actual slippage and liquidity can differ. Archived studies use recorded bid and ask ranges. When finer evidence can't establish which level came first, the conservative stop-first rule still applies.
 - **Costs can be estimates.** Spread is included in execution prices. Commission, swap, and separate broker fees appear as explicit charges when calculable. Missing charges are omitted with a reason and an estimated-net label; they aren't proof of zero cost. Open `Trade costs` to inspect the evidence.
 - **Broker rules are captured at run start.** Current specifications and commission rules don't reproduce every historical broker schedule.
 - **Historical account state isn't reconstructed.** Starting capital and replay trades determine simulated equity and risk results, rather than the account's actual past balance or margin.
