@@ -126,7 +126,9 @@ Set stage on the selected current version's detail page. Saving changes starts a
 
 ## Group broker aliases
 
-Use **Alternative symbols** on **Overview** to group names such as `GOLD` and `XAUUSD` under one canonical instrument.
+When you add an instrument from **My Instruments** or **Home** and already track at least one market, Cortiq checks whether the new broker symbol matches an existing instrument (such as `XAUUSD.L` matching `GOLD`) using your configured Copilot AI route, with a local check when AI is unavailable. If Cortiq finds a match, you can link it as an alternative symbol under the existing hub or add it as a separate instrument to keep its broker data and archive isolated.
+
+You can also use **Alternative symbols** on **Overview** at any time to add or remove broker names under one canonical instrument.
 
 The list collapses the group into one market, and the Hub aggregates its existing artifacts. Historical records keep their original symbol names. Confirm that aliases identify the same market before grouping them.
 
