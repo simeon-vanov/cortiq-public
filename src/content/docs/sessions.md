@@ -61,6 +61,12 @@ The session agent chooses how each idea follows the setup.
   The idea can set later watches and derive the entry, stop and target
   when the evidence is ready. Cortiq validates the order before submission.
 
+When a setup has several possible outcomes, the AI can save up to three alternative market entries together. For example, a short on rejection and a long after a breakout and retest can compete for one entry. Once Cortiq accepts one entry for submission, the others end. A later broker rejection does not activate a backup trade.
+
+Each alternative can wait for up to two conditions in order, then a fresh Bid inside a price zone. A Bid threshold includes a touch. A candle must close strictly beyond a closing threshold. After a Bid touch, a confirming candle must open at or after the touch. In a backtest, a wick through the zone between sampled quotes can go unfilled.
+
+Cortiq uses the primary timeframe’s ATR at planning time to buffer the chosen stop level. It can narrow the zone to leave room for the requested reward after spread. It checks the current quote again before submitting. An early touch of the objective or expiry ends the alternative. The AI can make a cancellation by candle close apply from the start or only after confirmation.
+
 When you delegate order choice, Cortiq prefers a broker limit or stop order for an entry at a prepared price. If entry depends on a condition Cortiq can detect locally, it can arm a market order in advance. Once the condition and execution checks pass, Cortiq can submit without waiting for another AI response. Your specified order type, entry timing, and any required review or approval take precedence.
 
 Preparing an order reduces the time price can move during an AI decision. A pending order can expire unfilled, and the price available for a market order can change before it fills.
@@ -144,6 +150,16 @@ Your session instructions can specify how Cortiq evaluates a setup. For example,
 While an autonomous session waits, it can watch for evidence that could change its next decision. Cortiq checks these conditions locally. For example, a reclaim watch can wait for price to sweep a level and for a candle to close back across it before asking the model to reassess. A price crossing alone can request review when it invalidates the current view or changes a position decision. A watch with a stated deadline stops monitoring at that time.
 
 Live sessions, Autonomous backtests, and approved automated Trade Ideas share this assessment workflow. Their data cutoffs, execution authority, approvals, and risk checks remain specific to their context. A chart price alert only notifies you; it does not create an assessment watch or authorize a trade.
+
+If two market questions expire close together, Cortiq can review them together or include them in an upcoming scheduled review. On primary timeframes of 15 minutes or less, Cortiq can wait up to one primary candle for that review while monitoring is available. Price triggers and position checks keep their own timing.
+
+When an idea still needs a decision, Cortiq can wait for Bid or Ask to be inside a price range. Both edges count. If the quote jumps past the range, Cortiq waits for a return while the idea and watch remain valid. Reaching the range prompts a review. It doesn't place an order.
+
+If your playbook permits a mechanical entry, specify which conditions complete the decision and what would cancel it. A confirming close can move the price beyond your entry range. Cortiq can show the AI when the same stop and target would then require another pullback.
+
+For example, after a confirmed rejection, you can ask for a short on a return to a price range. Say whether to cancel on an observed Bid reaching a level above the range or wait for a completed candle to close above it. A one-minute replay can miss a brief move between observed quotes.
+
+For extra room beyond a swing, specify a distance in price units or a multiple of the primary timeframe's ATR. The swing can still invalidate the setup before entry. Playbook Evaluation and order preparation use the same stop calculation.
 
 ### Monitor and stop a session
 

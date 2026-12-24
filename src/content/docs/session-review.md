@@ -49,6 +49,8 @@ Check unanswered required considerations and repeated gaps. If a finding was mis
 
 Open **Decision Learnings** in a published session or backtest review. The reviewer can match a reasoning issue to an existing check, record a new candidate, or point out a valid exception. When a complete review publishes, Cortiq saves the cited situations and updates the evidence automatically. A loss alone doesn't establish a mistake.
 
+If Cortiq rejects a finding, the reviewer can correct the field Cortiq identifies and save again using the same evidence. For example, a setup key needs its playbook version. A rejected finding doesn't change your Decision Learnings.
+
 - **Candidate** means a check still needs evidence. **Supported** means the reviewer identified the same problem at two or more distinct market times. Replaying a timestamp doesn't increase that count.
 - **Testing** means an evaluation is in progress. **Validated** requires improvement on at least three separate UTC days outside the discovery examples, with no regression in the current comparisons. **Inconclusive** means the evidence is mixed, insufficient or needs comparison. **Rejected** means harm occurred on at least three separate days without an improvement.
 - A validated warning stays inactive until you approve it. Cortiq can supply up to two matching warnings when Learnings are enabled. A warning cannot authorize an order. Evidence of harm or conflicting guidance can pause it automatically.

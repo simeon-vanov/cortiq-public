@@ -36,6 +36,8 @@ Don't use trade ideas as a replacement for your core playbook library. If the lo
 
 An autonomous session can create an idea once the setup from a pinned playbook is established. The idea waits for its remaining entry conditions and follows its own invalidation or expiry. For example, a trend pullback idea records the trend evidence at creation and watches for the pullback and confirmation.
 
+When a decision proposes a group of entry scenarios, Cortiq checks for steps that would trigger an active cancellation or reach the objective before entry. For example, with a tick size of 0.01, the first possible close above 107.99 is 108. If a buy scenario ends at 108, that close would end the idea. Cortiq flags the conflict and leaves the group unarmed. A brief touch can still be valid when only a candle close would cancel the idea.
+
 Before entry, the idea’s saved invalidation still applies when Cortiq checks whether the setup qualifies. If the specified price or candle close invalidates the setup, the idea ends. A time-limited idea can also expire at its deadline.
 
 A market entry has a protective stop for the resulting position. If Cortiq submits a pending Limit or Stop order, a separate cancellation rule can cancel that order while it is unfilled. The pending order also has a finite broker expiry.
@@ -50,7 +52,9 @@ Select **Suggest trade ideas** in Copilot to request up to three setups for the 
 
 For a new idea, Copilot uses the timeframe you specify or defaults to the open session chart. If the entry depends on candles and the chart timeframe is unavailable, Copilot asks which timeframe to use. It also asks when an unclear entry or confirmation rule would change when the idea can trade.
 
-When you or Copilot enter exact prices, Cortiq checks the broker's stop and freeze distances, tick size, and spread-adjusted reward/risk against the effective limits. The proposal or planner shows conflicts while you can still edit the draft. An idea with a confirmed price conflict stays in draft until you resolve it. For setups that depend on a future fill, Cortiq identifies the checks that have to wait for that price.
+For an R target, Cortiq multiplies the distance from the executable entry to the stop by the requested multiple and rounds the target outward to a broker tick. For example, a buy at 100.20 Ask with a stop at 99.20 Bid has a 1R target of 101.20 Bid. The spread is already in those prices. Commissions, slippage and other charges can change the realized result.
+
+When you or Copilot enter exact prices, Cortiq checks the broker's stop and freeze distances, tick size, and reward/risk against the effective limits. The proposal or planner shows conflicts while you can still edit the draft. An idea with a confirmed price conflict stays in draft until you resolve it. For setups that depend on a future fill, Cortiq identifies the checks that have to wait for that price.
 
 With an idea open on the session chart, select **Plan** to show its price levels. The labels identify the trigger, pending order, stop, target, cancellation, and zone bounds when the plan defines them.
 
@@ -93,6 +97,12 @@ An armed market idea keeps watching its approved candle-close threshold through 
 If a market idea is waiting for an entry plan, a fresh candle close strictly beyond its approved threshold prompts another assessment before expiry. Any later entry still requires an armed setup and must meet your minimum reward/risk.
 
 When a setup requires a price touch followed by a separate candle confirmation, the confirming candle must open after the touch. A bearish retest of a swing high must close below that high. A bullish retest of a swing low must close above that low.
+
+When the relevant prices and candles are available, Cortiq can show the AI how much room a close would leave for an entry. For example, if a buy needs a Bid close above 100.00 and the last price that fits 1.5R is 100.02, a tick size of 0.01 leaves two possible closes. A close at 100.03 would confirm the move but leave too little room for that reward. This comparison uses an example stop, objective and spread. Your playbook and the checks at the actual entry still apply.
+
+The comparison also shows how far price has moved from the example level in ATR units and whether the current quote or a return to that level would leave room for 1R and 1.5R. A touch can fit even when waiting for a close would use up the remaining room. If your playbook requires confirmation, the AI still needs that evidence before entry.
+
+The last-candle example puts the stop one tick beyond the buffered boundary when that boundary falls exactly on a tick. For example, a buy with a candle low of 100.00, a one-ATR buffer of 2.00 and a tick size of 0.01 has an example stop of 97.99. Cortiq uses its primary timeframe Wilder ATR for this buffer. A chart indicator may show a different value, and broker rules can require a wider stop.
 
 Check the idea's current lifecycle and approval status after edits. Copilot draft preparation does not grant permission to enable it. See [Agent permissions](/cortiq-public/agent-permissions/) for the approval boundaries.
 

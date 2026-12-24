@@ -20,7 +20,7 @@ Playbooks pair with data access policies: the playbook says *what to look for*; 
 
 ## How to use it
 
-A pinned playbook version supplies operating rules to continuous assessment. Cortiq evaluates the fields together; the sections describe different responsibilities rather than a stepped execution pipeline:
+A pinned playbook version tells Cortiq which conditions you require and where the AI can use judgment. Cortiq reads the sections together.
 
 - **Market bias, primary/entry timeframes** — set the reasoning frame.
 - **Setup conditions** — describe the market context a valid setup needs.
@@ -29,7 +29,19 @@ A pinned playbook version supplies operating rules to continuous assessment. Cor
 - **Trade-management rules** — drive post-entry behavior.
 - **Invalidation conditions** — let the AI walk away.
 
-Keep setup conditions broader than entry conditions. Keep risk rules separate from management rules. Always define invalidation if the setup can lose its logic.
+For a discretionary playbook, describe what establishes a setup and which entry decisions you delegate. For example, you can require a failed breakout on M15 and let the AI decide whether to enter on rejection or wait for a retest. Label examples and preferences so the AI can distinguish them from requirements.
+
+In autonomous sessions and backtests, Cortiq asks the AI to compare scenarios and outline a provisional setup before choosing an action. A poor entry price can leave a setup worth tracking. If the setup still needs evidence, the AI can watch for it. If the setup exists and the next reaction determines the entry, the AI can create a Trade Idea for review.
+
+The AI can revisit the previous plan when new evidence arrives. The plan alone places no order and creates no alert. Check the recorded action, watches and Trade Ideas to see what Cortiq will follow.
+
+Cortiq shortens long notes and uses the action reason when a plan lacks a decision. For an entry with a target in R, check Cortiq's calculated prices at the admission quote. The execution record shows the actual fill.
+
+When only a measurable price condition remains, the AI can plan a mechanical entry with protection and cancellation rules. If the next reaction still needs judgment, the AI can ask to review the setup then. When the data is available, Cortiq shows the AI examples of stops at different ATR distances, targets and the prices that would leave room for the target. Your playbook and risk limits still apply.
+
+For a position review, specify what to reassess and whether to wait for elapsed time or a number of primary candle closes. An automatic trade idea can carry its own review question and timing. A price alert alone only asks the AI to reconsider the entry. Timing for a position review starts at the actual fill. On M15, a fill at 05:13 followed by a one-hour wait means the first close at or after 06:13, usually 06:15. Four closes would mean 06:00.
+
+Check the entry decision for the scheduled review. A time mentioned only in the AI's explanation creates no reminder. Cortiq checks that the position is still open. Your management rules continue to apply.
 
 ## Sources, versions and evidence
 

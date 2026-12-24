@@ -23,6 +23,7 @@ The Hub connects research to trading without treating a research finding as an e
 | **Overview** | Read the market's current summary, review activity and playbook maturity, and open supporting context. |
 | **Knowledge** | Browse Observations, Learnings and Playbooks, or gather observations separately. |
 | **Data** | Build and manage the historical data files used by research. |
+| **Benchmarks** | Save personal decision sets for this instrument and rerun them after Playbook or Learning changes. |
 
 Select **Research a topic** to create a saved study draft, or the research-run count to open the instrument's research history. See [Research](/cortiq-public/research/) for launch settings, data requirements, saved answers, and continuation.
 
@@ -36,6 +37,10 @@ Select **Research a topic** to create a saved study draft, or the research-run c
 6. Review a proposed Learning before saving it into **Knowledge**.
 
 Verify the result by opening the saved Learning and following its source research and evidence. A completed study and a saved Learning are separate outcomes.
+
+## Historical price precision
+
+The data preview and CSV export keep finer decimal places in historical open, high, low and close prices when the file contains them. If a broker changed its quote precision, export the file again before using an older, rounded CSV for research. An export can't recover digits already missing from the source.
 
 ## Use Learnings and Playbooks
 
@@ -121,7 +126,9 @@ Set stage on the selected current version's detail page. Saving changes starts a
 
 ## Group broker aliases
 
-Use **Alternative symbols** on **Overview** to group names such as `GOLD` and `XAUUSD` under one canonical instrument.
+When you add an instrument from **My Instruments** or **Home** and already track at least one market, Cortiq checks whether the new broker symbol matches an existing instrument (such as `XAUUSD.L` matching `GOLD`) using your configured Copilot AI route, with a local check when AI is unavailable. If Cortiq finds a match, you can link it as an alternative symbol under the existing hub or add it as a separate instrument to keep its broker data and archive isolated.
+
+You can also use **Alternative symbols** on **Overview** at any time to add or remove broker names under one canonical instrument.
 
 The list collapses the group into one market, and the Hub aggregates its existing artifacts. Historical records keep their original symbol names. Confirm that aliases identify the same market before grouping them.
 

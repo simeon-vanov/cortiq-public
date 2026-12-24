@@ -154,6 +154,10 @@ The default Autonomous replay assessment can weigh the case for a different acti
 
 For a fixed stop and objective, the assessment can use the qualifying range of entry prices at the captured spread. Check that range when a plan calls for another close or a pullback. The approved entry conditions and simulated execution checks still apply.
 
+An AI Trade Idea can ask for a review as price approaches a level. The review may happen before the planned entry price is available. It gives the AI time to check the setup and leaves the order conditions unchanged.
+
+When candle data is available, the AI can compare levels the last candle crossed and closed back through, the entry prices that leave room for 1R or 1.5R, and how often recent pullbacks reached a given distance during a candle or at its close. A candle can touch a level without closing there. Those counts describe recent price movement and cannot tell you whether an order would have filled.
+
 ### Start a replay from an MCP client
 
 Use `start_backtest` with the MT5 account ID, symbol and UTC start and end times. Set `acknowledgeWarnings` to true only after accepting the replay approximations and any AI costs. For example, add these fields to run a saved playbook with Learnings and a 200-cycle cap.
@@ -215,7 +219,8 @@ Follow the dedicated Copilot chat and inspect the assessment and its coverage in
 
 Replay results depend on the historical data and broker evidence available to Cortiq.
 
-- **Candle fills are approximate.** M1 OHLC doesn't reconstruct tick order, intraminute spread movement, or actual slippage. Ambiguous exits use conservative SL-first ordering after available lower-timeframe evidence.
+- **Execution uses historical candle spreads across each bar.** Manual and autonomous replay build executable Bid and Ask prices from each closed M1 candle and the run-start symbol point unit (`Ask = Bid + candle spread`). Buys open at the ask and close at the bid; sells use the opposite sides. Pending order activation and protective stops or targets apply that candle spread consistently throughout the bar intrabar without requiring MT5 tick history. Older history recorded before a broker changed instrument digits uses the current symbol point unit.
+- **Execution is simulated.** A candle range touching a stop or target triggers the simulated exit at the planned level. Intra-minute tick order, actual slippage, and fill liquidity aren't reconstructed. Speed-1 archives apply the candle's historical spread across each bar, refine ambiguous paths with available finer bars, and retain conservative stop-first ordering when the sequence remains unknown. Missing, zero-encoded, or Last-only spreads without Bid/Ask evidence stay unavailable in strict mode. Earlier saved results stay unchanged.
 - **Costs can be estimates.** Spread is included in execution prices. Commission, swap, and separate broker fees appear as explicit charges when calculable. Missing charges are omitted with a reason and an estimated-net label; they aren't proof of zero cost. Open `Trade costs` to inspect the evidence.
 - **Broker rules are captured at run start.** Current specifications and commission rules don't reproduce every historical broker schedule.
 - **Historical account state isn't reconstructed.** Starting capital and replay trades determine simulated equity and risk results, rather than the account's actual past balance or margin.
