@@ -49,6 +49,17 @@ Open a Current Learning and select **Draft Playbook**, or start independently fr
 
 On Playbook detail, select the saved version to read its rules and evidence together. **Backtest this version** opens replay setup on those rules. **Research this strategy** explores declared candidates; changed selected rules become a new saved version before untouched Validation. Results stay with the exact version and policy tested.
 
+In **Execution**, exact version counts include only records that saved
+that version. A replay link opens its backtest. A paper trade link opens
+its session. Two additional groups can help explain older activity.
+
+- **Same rules** lists completed Speed-1 runs with matching compiled
+  rules. Several versions can share the same run. **Holdout** identifies
+  a reserved test. Its presence alone does not mean the test passed.
+- **Paper history** shows older trades whose saved signals match the
+  session's pinned version. The original trade did not record its version,
+  so these matches stay separate from the exact counts.
+
 Learning sources show Current, Changed or Unavailable. Source changes do not silently rewrite saved rules or refresh historical proof. Combined runs remain combined-context evidence, and current-Learning replay is disclosed. Mechanical-policy validation covers its declared subset; it does not certify discretionary AI execution or future returns.
 
 Storage cleanup preserves an unchanged Learning's source links in saved versions and unfinished drafts. Review a source again when its conclusion or evidence changes.

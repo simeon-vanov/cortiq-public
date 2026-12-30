@@ -160,11 +160,18 @@ or a smaller size. Both modes still apply execution and risk checks.
    engine. A missed condition and missing data have different outcomes.
    **Armed** means the setup matched. The next step is an entry check.
    When a time limit applies, the panel shows when the window ends.
+   A later step can cancel a setup while it waits. For example, a new
+   low can invalidate a previously captured range before entry.
 4. **Recent signals** shows up to eight signals across runs, including
    the order outcome and a trade ticket when Cortiq can link the fill.
    On a next-close paper order, the signal waits for a later close on
    the specified timeframe. A missing quote, invalid price or risk limit
-   can prevent a fill. A restart cancels the outstanding paper order.
+   can prevent a fill. A changed playbook version also blocks the order.
+   A restart cancels the outstanding paper order.
+5. For **Entry blocked by the position limit**, check open trades from
+   earlier runs. A session set to one trade at a time needs a confirmed
+   exit before another entry can qualify. A blocked signal is never
+   queued to open later.
 
 Counts start again when the engine starts. Historical candles prepare
 indicators and do not count as new decisions. Multiple timeframes closing
@@ -172,9 +179,15 @@ at the same instant count once. Earlier checks are available only if the
 app saved them at the time.
 
 Paper trades are simulations. They use market data from the linked
-account and do not place orders with the broker. If a saved position
-shows **Management suspended**, check the open trade and its protection
-before relying on automated management after a restart.
+account and do not place orders with the broker. After a restart, Cortiq
+can resume a simple stop-and-target position if the saved entry, size,
+protection, signal and pinned playbook still match. If a position shows
+**Management suspended**, check that trade and its protection. A recent
+poll only tells you when the engine last checked for updates.
+
+For older paper fills, open the pinned playbook version and look under
+**Execution**. [Playbook evidence](/cortiq-public/trading-cycle/entities/playbooks/)
+explains how to distinguish a recorded version from a rule match.
 
 ### Understand continuous assessment
 
