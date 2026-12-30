@@ -20,7 +20,8 @@ Cortiq offers two session types: `Autonomous` and `Manual`. New sessions default
 
 | Choice | What runs |
 | --- | --- |
-| Autonomous | Cortiq's decision engine updates market understanding, evaluates opportunities, and manages exposure within the session's authority and risk limits. |
+| Autonomous with continuous assessment | AI assessments update the market view and evaluate opportunities within the session's authority and risk limits. |
+| Autonomous with playbook rules | Cortiq checks closed candles locally. Open **Rule activity** to see which conditions matched. |
 | Manual | You trade from the chart, with Copilot available when requested. No general autonomous session cycle runs. |
 | Manual with External MCP client | An outside client uses Cortiq's data and permissioned trade tools. Cortiq does not run a decision cycle for that client. |
 
@@ -141,9 +142,43 @@ When a playbook's entry window closes, the session stays `Running`. New entries 
 
 On a live Autonomous session, **Market closed** means MT5 reports a closure for your instrument. If the broker schedule still shows open and quotes go quiet, Cortiq shows **Waiting for quotes**. The session stays `Running` and resumes assessment when a fresh quote arrives. If required data is still missing once quotes return, Cortiq shows the input issue again.
 
+### Follow a rules session
+
+Open the session and find **Rule activity**. In **Local rules** mode the
+playbook makes the entry decision, so there is no AI assessment to open.
+With **Catalyst Governor**, a qualifying signal can also receive a veto
+or a smaller size. Both modes still apply execution and risk checks.
+
+1. Check when the engine last polled the market and when each timeframe
+   last closed. A market poll can return the same candle. If candles are
+   unavailable or the status is out of date, the panel flags the gap.
+2. Expand **Playbook conditions and execution settings** to see the setup,
+   entry, filters, stop and target. An H1 setup can wait for an hourly
+   close while M5 updates every five minutes. A passing context filter
+   alone cannot create a signal.
+3. Read **Recent rule checks** for the last 24 decisions saved by the
+   engine. A missed condition and missing data have different outcomes.
+   **Armed** means the setup matched. The next step is an entry check.
+   When a time limit applies, the panel shows when the window ends.
+4. **Recent signals** shows up to eight signals across runs, including
+   the order outcome and a trade ticket when Cortiq can link the fill.
+   On a next-close paper order, the signal waits for a later close on
+   the specified timeframe. A missing quote, invalid price or risk limit
+   can prevent a fill. A restart cancels the outstanding paper order.
+
+Counts start again when the engine starts. Historical candles prepare
+indicators and do not count as new decisions. Multiple timeframes closing
+at the same instant count once. Earlier checks are available only if the
+app saved them at the time.
+
+Paper trades are simulations. They use market data from the linked
+account and do not place orders with the broker. If a saved position
+shows **Management suspended**, check the open trade and its protection
+before relying on automated management after a restart.
+
 ### Understand continuous assessment
 
-Autonomous sessions retain market understanding separately from individual opportunities. An assessment updates that understanding, evaluates available opportunities, and sets meaningful local watches for changes that need attention. A global plan or an active opportunity is not required before the next assessment.
+Sessions using continuous assessment retain market understanding separately from individual opportunities. An assessment updates that understanding, evaluates available opportunities, and sets meaningful local watches for changes that need attention. A global plan or an active opportunity is not required before the next assessment.
 
 Your session instructions can specify how Cortiq evaluates a setup. For example, if you want it to compare two possible actions before deciding, describe that comparison in your instructions or a pinned playbook. Open **Decision Details** to see the action it chose and the evidence it cited.
 
@@ -188,7 +223,7 @@ Starting again preserves earlier recorded runs. An enabled automatic restart rem
 
 ### Approval boundaries
 
-For Autonomous sessions, `Trade approval` has three choices: inherit the global default, require approval before opening, or full auto. The opening approval setting does not suspend authorized management of an existing position.
+For Autonomous sessions, `Trade approval` can inherit the global default, require approval before opening, or allow full auto. The opening policy leaves authorized management of an existing position in place. In a rules session, **None pending** means there is no order to review. A pending broker order shows an approval request. Rule-based paper fills run automatically.
 
 Manual order submission does not use that Autonomous pending-trade approval workflow. Copilot and external tools have separate permission and execution checks; Manual mode does not bypass them. See [Agent permissions](/cortiq-public/agent-permissions/).
 

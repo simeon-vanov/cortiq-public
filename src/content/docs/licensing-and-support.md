@@ -45,9 +45,11 @@ Activate the key from the signup email. Cortiq sends a reminder before the first
 
 ### Understand the license gate
 
-Cortiq checks license validity two ways: a local check on the stored record, and a periodic re-verify against the licensing backend.
+Cortiq checks the license saved on your computer and periodically verifies it online. The **License** page shows the current status. A session can still show the time of an earlier failed check.
 
-The re-verify is **fail-open with a 14-day grace window**. If the backend is temporarily unreachable, an otherwise-valid license keeps working for 14 days since its last successful verification. After 14 days without a successful re-verify, the license is treated as invalid and licensed starts are blocked.
+If the service is unreachable or Cortiq cannot identify this computer, the last confirmed status stays in place. Paid licenses can work offline for up to 14 days after verification. Trials allow up to 24 hours. Neither window extends an expiry date or overrides a confirmed denial.
+
+If a session stopped for a license check, open **License** and select **Recheck license**. If Cortiq cannot identify your computer, try again shortly. Once access is confirmed, check whether the session restarted and review any open positions. A successful license check alone does not confirm that a session is running.
 
 :::caution
 Activate a valid license before starting a session, backtest, research run, or data-file build. A historical simulation still uses a licensed start path even though it sends no broker order.
