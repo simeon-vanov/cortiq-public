@@ -38,10 +38,10 @@ Before starting, configure an MT5 account and activate your license. For an Auto
 1. Open `Library` → `Sessions` and select `New Session`.
 2. Enter a name, choose the MT5 account, and select one instrument.
 3. Choose `Autonomous` or `Manual`.
-4. For Autonomous, choose **Instructions** or **Playbooks**. In Instructions, write what Cortiq should assess and select its data access policy and optional packages. In Playbooks, select one or more saved versions and review their inputs and windows.
-5. For Autonomous, choose an available `AI Model`. For Manual, enable `External MCP client` only when an outside client will control the session.
+4. For Autonomous, choose how decisions are made. **Local playbook rules** and **Catalyst Governor** use a playbook. With **AI Continuous Assessment**, choose **Instructions** or **Playbooks**. In Instructions, write what Cortiq should assess and select its data access policy and optional packages. In Playbooks, select one or more saved versions and review their inputs and windows.
+5. For AI Continuous Assessment or Catalyst Governor, choose an available `AI Model`. Local playbook rules run without an AI provider. For Manual, enable `External MCP client` only when an outside client will control the session.
 6. Turn on `Virtual Mode` if you want simulated orders. It is off by default.
-7. Review trade approval, concurrent-trade limits, and the applicable risk settings, then create the session.
+7. Review trade approval when available, concurrent-trade limits and risk settings, then create the session.
 8. Select `Start` and confirm that the status becomes `Running`.
 
 Manual sessions can use saved playbooks and a data access policy as reference context.
@@ -173,6 +173,10 @@ or a smaller size. Both modes still apply execution and risk checks.
    exit before another entry can qualify. A blocked signal is never
    queued to open later.
 
+Open **Decision Log** to see all saved rule checks and recent signals
+together. Compare the signal time with the fill time to see when a paper
+trade actually opened.
+
 Counts start again when the engine starts. Historical candles prepare
 indicators and do not count as new decisions. Multiple timeframes closing
 at the same instant count once. Earlier checks are available only if the
@@ -240,7 +244,9 @@ Starting again preserves earlier recorded runs. An enabled automatic restart rem
 
 ### Approval boundaries
 
-For Autonomous sessions, `Trade approval` can inherit the global default, require approval before opening, or allow full auto. The opening policy leaves authorized management of an existing position in place. In a rules session, **None pending** means there is no order to review. A pending broker order shows an approval request. Rule-based paper fills run automatically.
+For Autonomous sessions, `Trade approval` can inherit the global default, require approval before opening, or allow full auto. The opening policy leaves authorized management of an existing position in place. In a rules session, **None pending** means there is no order to review. A pending broker order shows an approval request.
+
+For rule-based paper trades, **Virtual Mode** hides the approval setting and preserves your broker choice. Paper fills run automatically.
 
 Manual order submission does not use that Autonomous pending-trade approval workflow. Copilot and external tools have separate permission and execution checks; Manual mode does not bypass them. See [Agent permissions](/cortiq-public/agent-permissions/).
 
