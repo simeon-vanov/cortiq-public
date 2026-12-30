@@ -181,9 +181,13 @@ app saved them at the time.
 Paper trades are simulations. They use market data from the linked
 account and do not place orders with the broker. After a restart, Cortiq
 can resume a simple stop-and-target position if the saved entry, size,
-protection, signal and pinned playbook still match. If a position shows
-**Management suspended**, check that trade and its protection. A recent
-poll only tells you when the engine last checked for updates.
+protection, signal and pinned playbook still match. A recent poll only
+tells you when the engine last checked for updates.
+
+If a position shows **Management suspended**, check the trade and its
+protection. For example, two versions with identical rules may have
+existed when an older trade opened. If Cortiq cannot confirm which
+version opened it, the position still counts toward the trade limit.
 
 For older paper fills, open the pinned playbook version and look under
 **Execution**. [Playbook evidence](/cortiq-public/trading-cycle/entities/playbooks/)

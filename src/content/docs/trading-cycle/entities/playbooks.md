@@ -56,6 +56,9 @@ its session. Two additional groups can help explain older activity.
 - **Same rules** lists completed Speed-1 runs with matching compiled
   rules. Several versions can share the same run. **Holdout** identifies
   a reserved test. Its presence alone does not mean the test passed.
+  The market overview can show a completed test even when the sample
+  is too small to graduate. Check the validation receipt for a passing
+  result on the independent holdout check (G3).
 - **Paper history** shows older trades whose saved signals match the
   session's pinned version. The original trade did not record its version,
   so these matches stay separate from the exact counts.
