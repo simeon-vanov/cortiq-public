@@ -246,6 +246,8 @@ Starting again preserves earlier recorded runs. An enabled automatic restart rem
 
 For Autonomous sessions, `Trade approval` can inherit the global default, require approval before opening, or allow full auto. The opening policy leaves authorized management of an existing position in place. In a rules session, **None pending** means there is no order to review. A pending broker order shows an approval request.
 
+If you switch sessions and see **Could not load this session**, select **Reload session**. Check the market and account again before responding to an order. Only requests still pending in the open session can be approved or rejected there.
+
 For rule-based paper trades, **Virtual Mode** hides the approval setting and preserves your broker choice. Paper fills run automatically.
 
 Manual order submission does not use that Autonomous pending-trade approval workflow. Copilot and external tools have separate permission and execution checks; Manual mode does not bypass them. See [Agent permissions](/cortiq-public/agent-permissions/).
